@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHS Mathematics Portal | Self-Study & Interactive Tools</title>
+  <!-- Custom PHS Crimson, Gold & White Coordinate/Maths SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23990000'/%3E%3Cpath d='M12 32h40M32 12v40' stroke='%23FFFFFF' stroke-opacity='0.45' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='5.5' fill='%23EAB932' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ctext x='15' y='52' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3E%CF%80%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            crimson: {
+              DEFAULT: '#990000',
+              dark: '#720000',
+              light: '#B91C1C',
+              50: '#FEF2F2'
+            },
+            gold: {
+              DEFAULT: '#EAB932',
+              dark: '#C99A18',
+              light: '#FEF9C3',
+              text: '#785600'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .app-footer {
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #5A5A5A;
+      background: #FFFFFF;
+      border-top: 2px solid #EAB932;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body class="bg-[#FAFAFA] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP HEADER BAR -->
+  <header class="bg-crimson text-white shadow-md sticky top-0 z-30 border-b-4 border-gold">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-xl shadow-inner border-2 border-white">
+          π
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">PHS Mathematics Self-Study Hub</h1>
+          <p class="text-xs text-amber-200 font-semibold">CfE BGE Question Generators &amp; Interactive Tools</p>
+        </div>
+      </div>
+
+      <!-- Quick Top Navigation -->
+      <nav class="flex flex-wrap items-center bg-crimson-dark p-1 rounded-xl border border-white/20 text-xs sm:text-sm font-semibold gap-1">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-gold text-crimson-dark font-bold shadow transition">Home</a>
+        <a href="s1.html" class="px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition">S1</a>
+        <a href="s2.html" class="px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition">S2</a>
+        <a href="s3.html" class="px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition">S3</a>
+        <a href="symmetry-studio.html" class="px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition">Symmetry Studio</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN PORTAL CONTENT -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+
+    <!-- Hero Banner -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-t-4 border-t-crimson">
+      <div class="max-w-3xl">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wider mb-3">
+          Welcome to PHS Maths
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Choose your year group or interactive tool
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+          Practise unlimited freshly generated questions tailored to your CfE BGE level, take timed 40-mark block tests, track your confidence checklist, or explore geometric symmetry.
+        </p>
+      </div>
+    </section>
+
+    <!-- Year Group Question Generators Grid -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">BGE Question Generators</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- S1 CARD -->
+        <a href="s1.html" class="group bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-crimson hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-crimson text-white font-extrabold text-xl flex items-center justify-center border-2 border-gold shadow-xs group-hover:scale-105 transition">
+                S1
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Active
+              </span>
+            </div>
+            <h4 class="text-lg font-extrabold text-slate-900 group-hover:text-crimson transition">
+              S1 Mathematics
+            </h4>
+            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+              Whole numbers, BODMAS, decimals, angles, coordinates, fractions &amp; percentages, algebra, and measurement.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-crimson">
+            <span>Open S1 Generator</span>
+            <span class="group-hover:translate-x-1 transition">→</span>
+          </div>
+        </a>
+
+        <!-- S2 CARD -->
+        <a href="s2.html" class="group bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-crimson hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-crimson text-white font-extrabold text-xl flex items-center justify-center border-2 border-gold shadow-xs group-hover:scale-105 transition">
+                S2
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Active
+              </span>
+            </div>
+            <h4 class="text-lg font-extrabold text-slate-900 group-hover:text-crimson transition">
+              S2 Mathematics
+            </h4>
+            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+              Decimals, money &amp; finance, powers &amp; roots, factors &amp; multiples, integers, FDP, measurement, algebra, angles, and ratio.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-crimson">
+            <span>Open S2 Generator</span>
+            <span class="group-hover:translate-x-1 transition">→</span>
+          </div>
+        </a>
+
+        <!-- S3 CARD -->
+        <a href="s3.html" class="group bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-crimson hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-crimson text-white font-extrabold text-xl flex items-center justify-center border-2 border-gold shadow-xs group-hover:scale-105 transition">
+                S3
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300">
+                3rd / 4th Level
+              </span>
+            </div>
+            <h4 class="text-lg font-extrabold text-slate-900 group-hover:text-crimson transition">
+              S3 Mathematics
+            </h4>
+            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+              Scientific notation, surds &amp; indices, expanding &amp; factorising, Pythagoras, trigonometry, straight line, and statistics.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-crimson">
+            <span>Open S3 Generator</span>
+            <span class="group-hover:translate-x-1 transition">→</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive Tools Section -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">Interactive Mathematics Labs</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- SYMMETRY STUDIO CARD -->
+        <a href="symmetry-studio.html" class="group bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-l-4 border-l-gold hover:border-crimson hover:shadow-md transition flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-gold text-crimson-dark font-extrabold text-2xl flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition">
+            🔄
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-lg font-extrabold text-slate-900 group-hover:text-crimson transition">
+                Symmetry Studio
+              </h4>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                Interactive Tool
+              </span>
+            </div>
+            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+              Explore line reflection, rotational symmetry order, and geometric patterns on an interactive canvas.
+            </p>
+            <div class="mt-4 text-xs font-extrabold text-crimson flex items-center gap-1">
+              <span>Launch Symmetry Studio</span>
+              <span class="group-hover:translate-x-1 transition">→</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PERSISTENT FOOTER -->
+  <footer class="app-footer">
+    PHS | acamapps 2026 | v1.0
+  </footer>
+
+</body>
+</html>

@@ -108,7 +108,7 @@
         <a href="symmetry-studio.html" class="px-2.5 py-1.5 rounded-lg bg-gold text-crimson-dark font-bold shadow transition">Symmetry Studio</a>
       </nav>
 
-      <!-- Score, Streak & Pupil Session Controls -->
+      <!-- Score, Streak & Save Card Controls -->
       <div class="flex flex-wrap items-center gap-2">
         <div class="flex items-center gap-1.5 bg-crimson-dark/90 border border-white/20 px-2.5 py-1.5 rounded-xl text-xs">
           <span class="font-semibold text-amber-100">Score:</span>
@@ -116,15 +116,6 @@
           <span class="mx-1 text-white/25">|</span>
           <span class="font-semibold text-amber-100">Streak:</span>
           <span id="streak-display" class="font-extrabold text-gold">0 🔥</span>
-        </div>
-
-        <!-- Locked Pupil Badge & Reset -->
-        <div id="active-pupil-badge" class="hidden sm:flex items-center gap-1.5 bg-crimson-dark/90 border border-white/20 px-2.5 py-1.5 rounded-xl text-xs">
-          <span class="text-amber-200">👤</span>
-          <span id="header-pupil-name" class="font-bold text-white max-w-[120px] truncate">Pupil</span>
-          <button id="reset-session-btn" class="ml-1 text-[11px] font-bold text-gold hover:text-amber-200 underline" title="Reset score to 0 and switch pupil">
-            Switch
-          </button>
         </div>
 
         <button id="open-cert-modal-btn" class="px-3 py-1.5 rounded-xl bg-gold hover:bg-gold-dark active:scale-[0.98] text-crimson-dark text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 border border-amber-300" title="Save progress card for Google Classroom">
@@ -414,7 +405,7 @@
   <!-- PERSISTENT PHS FOOTER -->
   <footer class="app-footer">
     <button id="open-verify-modal-btn" type="button" class="hover:text-crimson transition cursor-pointer" title="Teacher Verification Checker">
-      PHS | acamapps 2026 | v2.0
+      PHS | acamapps 2026 | v2.2
     </button>
   </footer>
 
@@ -473,66 +464,13 @@
     </div>
   </div>
 
-  <!-- Start-of-Session Pupil Sign-In Lock Modal -->
-  <div id="signin-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-crimson shadow-2xl max-w-md w-full p-6 animate-pop">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-11 h-11 rounded-xl bg-crimson text-gold flex items-center justify-center shadow-sm shrink-0 border-2 border-gold">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="12" y1="2" x2="12" y2="22" stroke="#EAB932" stroke-dasharray="3 2" />
-            <polygon points="4,7 9,7 9,17 4,17" fill="rgba(255,255,255,0.35)" stroke="white" stroke-width="1.8" />
-            <polygon points="20,7 15,7 15,17 20,17" fill="none" stroke="white" stroke-width="1.8" />
-          </svg>
-        </div>
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">Welcome to PHS Symmetry Studio</h2>
-          <p class="text-xs text-slate-500">Enter your details to lock your session before starting.</p>
-        </div>
-      </div>
-
-      <div class="space-y-3 mb-5">
-        <div>
-          <label for="signin-name-input" class="block text-xs font-semibold text-slate-700 mb-1">Pupil Full Name <span class="text-crimson">*</span></label>
-          <input type="text" id="signin-name-input" placeholder="e.g. Callum MacLeod" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson" />
-        </div>
-        <div>
-          <label for="signin-class-input" class="block text-xs font-semibold text-slate-700 mb-1">Maths Class (Optional)</label>
-          <input type="text" id="signin-class-input" placeholder="e.g. 2M1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson" />
-        </div>
-        <p id="signin-error-msg" class="hidden text-xs font-semibold text-crimson">Please enter your full name to begin.</p>
-      </div>
-
-      <button id="start-session-btn" class="w-full py-2.5 px-4 rounded-xl bg-crimson hover:bg-crimson-dark active:scale-[0.99] text-white font-bold text-sm shadow-sm transition">
-        Start Symmetry Activity
-      </button>
-    </div>
-  </div>
-
-  <!-- Switch Pupil / Reset Confirmation Modal -->
-  <div id="reset-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-crimson shadow-xl max-w-sm w-full p-6 animate-pop">
-      <h3 class="text-base font-extrabold text-slate-900 mb-1.5">Switch Pupil &amp; Reset Session?</h3>
-      <p class="text-xs text-slate-600 leading-relaxed mb-5">
-        This will reset the current score, streak, and level progress back to <strong>0</strong> so a new pupil can sign in. Make sure you have saved your PNG progress card first!
-      </p>
-      <div class="flex items-center justify-end gap-2">
-        <button id="cancel-reset-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
-          Cancel
-        </button>
-        <button id="confirm-reset-btn" class="px-3.5 py-2 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-xs shadow-sm transition">
-          Reset to 0 &amp; Switch
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Pupil Progress Card / Certificate Modal -->
+  <!-- Pupil Progress Card / Certificate Modal (Enter Name & Class at Export Time) -->
   <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-crimson shadow-xl max-w-md w-full p-6 animate-pop">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div>
           <h3 class="text-lg font-extrabold text-slate-900">Save Progress Card</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Download your PNG summary card to upload to Google Classroom.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Enter your details to download a PNG card for Google Classroom.</p>
         </div>
         <button id="close-cert-modal-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-crimson hover:bg-slate-100 transition" aria-label="Close modal">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -541,14 +479,17 @@
         </button>
       </div>
 
-      <!-- Locked Pupil Identity Display -->
-      <div class="bg-crimson-50 rounded-xl border border-crimson/25 p-3.5 mb-4 flex items-center justify-between gap-2">
+      <!-- Pupil Name & Class Inputs -->
+      <div class="space-y-3 mb-4">
         <div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">Locked Session Pupil</div>
-          <div id="modal-locked-name" class="text-sm font-extrabold text-slate-900 mt-0.5">Pupil Name</div>
-          <div id="modal-locked-class" class="text-xs font-medium text-slate-600"></div>
+          <label for="cert-name-input" class="block text-xs font-semibold text-slate-700 mb-1">Pupil Full Name <span class="text-crimson">*</span></label>
+          <input type="text" id="cert-name-input" placeholder="e.g. Callum MacLeod" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson" />
         </div>
-        <span class="px-2 py-1 rounded-lg bg-white border border-crimson/25 text-[11px] font-bold text-crimson">🔒 Locked</span>
+        <div>
+          <label for="cert-class-input" class="block text-xs font-semibold text-slate-700 mb-1">Maths Class (Optional)</label>
+          <input type="text" id="cert-class-input" placeholder="e.g. 2M1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson" />
+        </div>
+        <p id="cert-error-msg" class="hidden text-xs font-semibold text-crimson">Please enter your full name before downloading your card.</p>
       </div>
 
       <!-- Live Summary Preview Box -->
@@ -571,21 +512,16 @@
         </div>
       </div>
 
-      <div class="flex items-center justify-between gap-2">
-        <button id="modal-switch-pupil-btn" class="text-xs font-semibold text-crimson hover:text-crimson-dark underline">
-          Wrong name? Reset session
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancel-cert-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
+          Keep Practising
         </button>
-        <div class="flex items-center gap-2">
-          <button id="cancel-cert-btn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
-            Keep Practising
-          </button>
-          <button id="download-cert-btn" class="px-4 py-2 rounded-xl bg-gold hover:bg-gold-dark text-crimson-dark font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 border border-amber-400">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            <span>Download PNG</span>
-          </button>
-        </div>
+        <button id="download-cert-btn" class="px-4 py-2 rounded-xl bg-gold hover:bg-gold-dark text-crimson-dark font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 border border-amber-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Download PNG</span>
+        </button>
       </div>
     </div>
   </div>
@@ -914,7 +850,7 @@
             id: 's3-2',
             title: 'Crossing Diamond Dart',
             mirrors: [{ type: 'diag-pos', c: 0 }],
-            polygon: [[4, 2], [5, 4], [6, 5], [4, 7]]
+            polygon: [[4, 2], [6, 4], [6, 5], [4, 7]]
           },
           {
             id: 's3-3',
@@ -987,7 +923,7 @@
             id: 'xmas-5',
             title: '⭐ Diagonal Star Point',
             mirrors: [{ type: 'diag-pos', c: 0 }],
-            polygon: [[4, 1], [5, 3], [7, 3], [5, 4], [4, 4]]
+            polygon: [[3, 1], [5, 3], [7, 2], [5, 4], [4, 4]]
           },
           {
             id: 'xmas-6',
@@ -1900,7 +1836,7 @@
         const code = computeVerificationCode(pupilName, state.score, state.solvedCount, dateStr);
         c.fillStyle = '#64748b';
         c.font = '600 14px Inter, sans-serif';
-        c.fillText('PHS | acamapps 2026 | v2.0', 44, 510);
+        c.fillText('PHS | acamapps 2026 | v2.1', 44, 510);
 
         c.textAlign = 'right';
         c.fillStyle = '#990000';
@@ -1919,55 +1855,19 @@
       // 8. MODAL & BUTTON EVENT LISTENERS
       // ==========================================
       function openCertModal() {
-        if (!state.pupilName) {
-          document.getElementById('signin-modal').classList.remove('hidden');
-          document.getElementById('signin-name-input').focus();
-          return;
-        }
-        document.getElementById('modal-locked-name').textContent = state.pupilName;
-        document.getElementById('modal-locked-class').textContent = state.pupilClass ? `Class: ${state.pupilClass}` : 'No class entered';
+        document.getElementById('cert-name-input').value = state.pupilName;
+        document.getElementById('cert-class-input').value = state.pupilClass;
+        document.getElementById('cert-error-msg').classList.add('hidden');
         document.getElementById('modal-stat-score').textContent = `${state.score} pts`;
         document.getElementById('modal-stat-solved').textContent = `${state.solvedCount}`;
         document.getElementById('modal-stat-streak').textContent = `${state.bestStreak}`;
         document.getElementById('modal-stat-levels').textContent = getPractisedLevelsSummary();
         document.getElementById('cert-modal').classList.remove('hidden');
+        document.getElementById('cert-name-input').focus();
       }
 
       function closeCertModal() {
         document.getElementById('cert-modal').classList.add('hidden');
-      }
-
-      function lockSessionPupil(name, cls) {
-        state.pupilName = name;
-        state.pupilClass = cls;
-        document.getElementById('header-pupil-name').textContent = cls ? `${name} (${cls})` : name;
-        document.getElementById('active-pupil-badge').classList.remove('hidden');
-        document.getElementById('signin-modal').classList.add('hidden');
-      }
-
-      function resetEntireSession() {
-        state.pupilName = '';
-        state.pupilClass = '';
-        state.score = 0;
-        state.streak = 0;
-        state.bestStreak = 0;
-        state.solvedCount = 0;
-        state.solvedQuestionIds.clear();
-        state.levelWins = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-        state.questionNumber = 1;
-
-        document.getElementById('score-display').textContent = '0';
-        document.getElementById('streak-display').textContent = '0 🔥';
-        document.getElementById('active-pupil-badge').classList.add('hidden');
-        document.getElementById('signin-name-input').value = '';
-        document.getElementById('signin-class-input').value = '';
-        document.getElementById('signin-error-msg').classList.add('hidden');
-
-        closeCertModal();
-        document.getElementById('reset-confirm-modal').classList.add('hidden');
-        document.getElementById('signin-modal').classList.remove('hidden');
-        selectLevel(1);
-        document.getElementById('signin-name-input').focus();
       }
 
       document.getElementById('open-cert-modal-btn').addEventListener('click', openCertModal);
@@ -1975,40 +1875,25 @@
       document.getElementById('close-cert-modal-btn').addEventListener('click', closeCertModal);
       document.getElementById('cancel-cert-btn').addEventListener('click', closeCertModal);
 
-      document.getElementById('start-session-btn').addEventListener('click', () => {
-        const nameVal = document.getElementById('signin-name-input').value.trim();
-        const classVal = document.getElementById('signin-class-input').value.trim();
-        if (!nameVal) {
-          document.getElementById('signin-error-msg').classList.remove('hidden');
-          document.getElementById('signin-name-input').focus();
-          return;
-        }
-        document.getElementById('signin-error-msg').classList.add('hidden');
-        lockSessionPupil(nameVal, classVal);
+      document.getElementById('cert-name-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') document.getElementById('download-cert-btn').click();
       });
-
-      document.getElementById('signin-name-input').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') document.getElementById('start-session-btn').click();
+      document.getElementById('cert-class-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') document.getElementById('download-cert-btn').click();
       });
-      document.getElementById('signin-class-input').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') document.getElementById('start-session-btn').click();
-      });
-
-      document.getElementById('reset-session-btn').addEventListener('click', () => {
-        document.getElementById('reset-confirm-modal').classList.remove('hidden');
-      });
-      document.getElementById('modal-switch-pupil-btn').addEventListener('click', () => {
-        closeCertModal();
-        document.getElementById('reset-confirm-modal').classList.remove('hidden');
-      });
-      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
-        document.getElementById('reset-confirm-modal').classList.add('hidden');
-      });
-      document.getElementById('confirm-reset-btn').addEventListener('click', resetEntireSession);
 
       document.getElementById('download-cert-btn').addEventListener('click', () => {
-        if (!state.pupilName) return;
-        generateAndDownloadProgressCard(state.pupilName, state.pupilClass);
+        const nameVal = document.getElementById('cert-name-input').value.trim();
+        const classVal = document.getElementById('cert-class-input').value.trim();
+        if (!nameVal) {
+          document.getElementById('cert-error-msg').classList.remove('hidden');
+          document.getElementById('cert-name-input').focus();
+          return;
+        }
+        document.getElementById('cert-error-msg').classList.add('hidden');
+        state.pupilName = nameVal;
+        state.pupilClass = classVal;
+        generateAndDownloadProgressCard(nameVal, classVal);
         closeCertModal();
       });
 
@@ -2173,7 +2058,6 @@
       // ==========================================
       window.addEventListener('load', () => {
         selectLevel(1);
-        document.getElementById('signin-name-input').focus();
       });
     })();
   </script>

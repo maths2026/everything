@@ -76,7 +76,7 @@
 </head>
 <body class="bg-[#FAFAFA] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- TOP HEADER BAR (PHS Crimson, Gold & Crisp White) -->
+<!-- TOP HEADER BAR (PHS Crimson, Gold & Crisp White) -->
   <header class="bg-crimson text-white shadow-md sticky top-0 z-30 no-print border-b-4 border-gold">
       <!-- Shared PHS Portal Top Strip -->
       <div class="bg-crimson-dark border-b border-white/15">
@@ -94,12 +94,17 @@
 
       <!-- Main S2 Header -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-lg shadow-inner border-2 border-white">
-          S2
-        </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">S2 Mathematics Question Generator</h1>
-          <p class="text-xs text-amber-200 font-semibold">PHS • CfE BGE Self-Study Database</p>
+        <div class="flex items-center gap-3">
+          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-crimson-dark hover:bg-gold hover:text-crimson-dark transition" aria-label="Open Topics Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="w-10 h-10 rounded-xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-lg shadow-inner border-2 border-white">
+            S2
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">S2 Mathematics Question Generator</h1>
+            <p class="text-xs text-amber-200 font-semibold">PHS • CfE BGE Self-Study Database</p>
+          </div>
         </div>
 
         <!-- Study Mode Switcher -->

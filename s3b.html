@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S3B Mathematics Self-Study & Question Generator | PHS</title>
+  <!-- Custom PHS Crimson, Gold & White Coordinate/Maths SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23990000'/%3E%3Cpath d='M12 32h40M32 12v40' stroke='%23FFFFFF' stroke-opacity='0.45' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='5.5' fill='%23EAB932' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ctext x='15' y='52' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3E%CF%80%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            crimson: {
+              DEFAULT: '#990000',
+              dark: '#720000',
+              light: '#B91C1C',
+              50: '#FEF2F2'
+            },
+            gold: {
+              DEFAULT: '#EAB932',
+              dark: '#C99A18',
+              light: '#FEF9C3',
+              text: '#785600'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .app-footer {
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #5A5A5A;
+      background: #FFFFFF;
+      border-top: 2px solid #EAB932;
+      margin-top: auto;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding-bottom: 42px; }
+      .print-break { page-break-inside: avoid; }
+      .app-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        border-top: 1px solid #CBD5E1;
+      }
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-[#FAFAFA] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP HEADER BAR (PHS Crimson, Gold & Crisp White) -->
+  <header class="bg-crimson text-white shadow-md sticky top-0 z-30 no-print border-b-4 border-gold">
+      <!-- Shared PHS Portal Top Strip -->
+      <div class="bg-crimson-dark border-b border-white/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-amber-200 tracking-wide">PHS Mathematics Portal</span>
+          <nav class="flex flex-wrap items-center gap-1 font-semibold">
+            <a href="index.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Home</a>
+            <a href="s1.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">S1</a>
+            <a href="s2.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">S2</a>
+            <a href="s3.html" class="px-2.5 py-1 rounded-md bg-gold text-crimson-dark font-extrabold shadow-xs">S3B</a>
+            <a href="symmetry-studio.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Symmetry Studio</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Main S3B Header -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-crimson-dark hover:bg-gold hover:text-crimson-dark transition" aria-label="Open Topics Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="w-11 h-10 rounded-xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-base shadow-inner border-2 border-white">
+            S3B
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">S3B Mathematics Question Generator</h1>
+            <p class="text-xs text-amber-200 font-semibold">PHS • CfE Level 3 / Level 4 · Nat 4 &amp; Nat 5 Apps Pathway</p>
+          </div>
+        </div>
+
+        <!-- Study Mode Switcher -->
+        <div class="flex flex-wrap items-center bg-crimson-dark p-1 rounded-xl border border-white/20 text-xs sm:text-sm font-semibold gap-0.5">
+          <button onclick="switchMode('practice')" id="tab-practice" class="px-3 py-1.5 rounded-lg bg-gold text-crimson-dark font-bold shadow transition">
+            Topic Practice
+          </button>
+          <button onclick="switchMode('drill')" id="tab-drill" class="px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition">
+            Infinite Drill
+          </button>
+          <button onclick="switchMode('test')" id="tab-test" class="px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition">
+            40-Mark Block Test
+          </button>
+          <button onclick="switchMode('checklist')" id="tab-checklist" class="px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition flex items-center gap-1.5">
+            <span>My Progress Checklist</span>
+            <span id="checklistBadgeCount" class="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20 text-amber-200 font-bold">0</span>
+          </button>
+        </div>
+
+        <!-- Live Progress Stats -->
+        <div class="hidden md:flex items-center gap-4 bg-crimson-dark/90 px-3.5 py-1.5 rounded-xl border border-white/20 text-xs">
+          <div>
+            <span class="text-amber-100">Solved:</span>
+            <span id="statSolved" class="font-bold text-white ml-1">0</span>
+          </div>
+          <div class="h-4 w-px bg-white/20"></div>
+          <div>
+            <span class="text-amber-100">Accuracy:</span>
+            <span id="statAccuracy" class="font-bold text-gold ml-1">—</span>
+          </div>
+          <div class="h-4 w-px bg-white/20"></div>
+          <div>
+            <span class="text-amber-100">Streak:</span>
+            <span id="statStreak" class="font-bold text-amber-200 ml-1">0 🔥</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex flex-col lg:flex-row">
+
+    <!-- SIDEBAR NAVIGATION (Topic -> Subtopic -> Level 3 / Level 4) -->
+    <aside id="sidebar" class="no-print fixed inset-y-0 left-0 z-40 w-80 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 lg:static lg:block transition-transform duration-200 ease-in-out overflow-y-auto shadow-xl lg:shadow-none">
+      <div class="p-4 border-b-2 border-gold flex items-center justify-between lg:hidden bg-crimson text-white">
+        <span class="font-bold">PHS S3B Curriculum Topics</span>
+        <button id="closeSidebarBtn" class="p-1.5 rounded-lg hover:bg-crimson-dark">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- CfE Level Filter (Level 3 & Level 4 / N5 Apps) -->
+      <div class="p-4 bg-amber-50/40 border-b border-slate-200">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">CfE Level &amp; Pathway</label>
+        <div class="grid grid-cols-2 gap-1.5 text-xs font-semibold">
+          <button onclick="setBgeFilter('ALL')" data-bge="ALL" class="bge-btn col-span-2 py-1.5 px-2.5 rounded-lg bg-crimson text-white text-center transition shadow-sm">
+            All Levels (L3 &amp; L4)
+          </button>
+          <button onclick="setBgeFilter('Third Level')" data-bge="Third Level" class="bge-btn py-1.5 px-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-sky-500 transition flex items-center justify-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span> Level 3 (Nat 4)
+          </button>
+          <button onclick="setBgeFilter('Fourth Level')" data-bge="Fourth Level" class="bge-btn py-1.5 px-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-amber-500 transition flex items-center justify-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span> Level 4 (N5 Apps)
+          </button>
+        </div>
+      </div>
+
+      <!-- Hierarchical Topic & Subtopic Tree -->
+      <div class="p-3">
+        <!-- Topic Visibility Manager Button -->
+        <div class="mb-2.5 flex items-center justify-between gap-1.5">
+          <button onclick="toggleTopicManager()" class="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-crimson-dark font-bold text-xs flex items-center justify-between transition shadow-2xs">
+            <span class="flex items-center gap-1.5">
+              <span>👁️</span>
+              <span>Show / Hide Topics</span>
+            </span>
+            <span id="visibleTopicsCountPill" class="px-2 py-0.5 rounded-full bg-crimson text-white text-[10px] font-extrabold">9/17</span>
+          </button>
+        </div>
+
+        <!-- Collapsible Topic Visibility Drawer -->
+        <div id="topicVisibilityDrawer" class="hidden mb-3 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">Active S3B Course Filter</span>
+            <button onclick="toggleTopicManager()" class="text-xs text-slate-400 hover:text-crimson font-bold">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+            <button onclick="applyTopicPreset('COVERED')" class="py-1.5 px-2 rounded-lg bg-crimson text-white hover:bg-crimson-dark transition text-center shadow-2xs">
+              Covered So Far
+            </button>
+            <button onclick="applyTopicPreset('ALL')" class="py-1.5 px-2 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition text-center">
+              Full Year (All)
+            </button>
+          </div>
+          <div id="topicVisibilityCheckboxes" class="max-h-56 overflow-y-auto space-y-1 pr-1 text-xs"></div>
+        </div>
+
+        <button onclick="selectTopic('ALL', 'ALL')" id="topic-btn-ALL" class="w-full text-left px-3 py-2.5 rounded-xl font-bold text-sm mb-2 flex items-center justify-between bg-crimson text-white shadow-sm transition">
+          <span id="allTopicsBtnLabel">📚 All 9 Active S3B Topics</span>
+          <span class="text-xs bg-gold text-crimson-dark font-extrabold px-2 py-0.5 rounded-full">∞</span>
+        </button>
+        <div id="topicTree" class="space-y-1.5"></div>
+      </div>
+
+      <!-- Reset Stats -->
+      <div class="p-4 border-t border-slate-200 mt-4">
+        <button onclick="confirmResetProgress()" id="resetStatsBtn" class="w-full py-2 px-3 rounded-xl border border-crimson/30 text-crimson hover:bg-crimson-50 text-xs font-semibold transition">
+          Reset Session Statistics
+        </button>
+      </div>
+    </aside>
+
+    <!-- MOBILE BACKDROP -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+
+      <!-- ==================== MODE 1: TOPIC PRACTICE GENERATOR ==================== -->
+      <div id="view-practice" class="space-y-6">
+        <!-- Selection & Batch Generator Header -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-crimson">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-crimson mb-1">
+                <span id="crumbTopic">All Active S3B Topics</span>
+                <span class="text-gold">›</span>
+                <span id="crumbSubtopic">All Subtopics</span>
+                <span class="text-gold">›</span>
+                <span id="crumbBge" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">All Levels (L3 &amp; L4)</span>
+              </div>
+              <h2 id="viewTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">All Active S3B Topics</h2>
+              <p id="viewSubtitle" class="text-sm text-slate-500 mt-0.5">Pitched at CfE Level 3 and Level 4 to build confidence toward National 4 and National 5 Applications of Mathematics.</p>
+            </div>
+
+            <!-- Batch Generation Controls -->
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
+                <span class="px-2 text-slate-500">Batch:</span>
+                <button onclick="setBatchSize(5)" id="batch-5" class="batch-btn px-2.5 py-1.5 rounded-lg bg-crimson text-white transition">5</button>
+                <button onclick="setBatchSize(10)" id="batch-10" class="batch-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-crimson transition">10</button>
+                <button onclick="setBatchSize(20)" id="batch-20" class="batch-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-crimson transition">20</button>
+              </div>
+
+              <button onclick="generateFreshSet()" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-dark text-crimson-dark font-extrabold text-sm shadow-sm transition flex items-center gap-2 border border-amber-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                New Set
+              </button>
+
+              <button onclick="appendMoreQuestions(5)" class="px-3.5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-sm transition">
+                +5 More
+              </button>
+
+              <button onclick="window.print()" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                Print Worksheet
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Cards Container -->
+        <div id="questionsContainer" class="space-y-4"></div>
+
+        <!-- Bottom Append Bar -->
+        <div class="flex justify-center pt-2 no-print">
+          <button onclick="appendMoreQuestions(5)" class="px-6 py-3 rounded-2xl bg-white border-2 border-dashed border-crimson/40 hover:border-crimson text-crimson font-bold text-sm transition flex items-center gap-2 shadow-sm">
+            <span>➕ Generate 5 More Questions for this Filter</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== MODE 2: INFINITE RAPID DRILL ==================== -->
+      <div id="view-drill" class="hidden max-w-2xl mx-auto space-y-6">
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 border-t-4 border-t-gold">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">Infinite Rapid-Fire Drill</span>
+              <h2 class="text-lg font-extrabold text-slate-900" id="drillScopeLabel">All S3B Topics • L3 &amp; L4</h2>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-400 font-semibold">Current Streak</div>
+              <div class="text-xl font-extrabold text-crimson" id="drillStreakBig">0 🔥</div>
+            </div>
+          </div>
+
+          <div id="drillCardMount"></div>
+        </div>
+      </div>
+
+      <!-- ==================== MODE 3: 40-MARK BLOCK TEST ==================== -->
+      <div id="view-test" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-crimson flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold text-crimson-dark font-extrabold text-xs mb-1">PHS S3B Assessment Simulation</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">40-Mark S3B Block Test</h2>
+            <p class="text-sm text-slate-500">20 freshly generated questions (2 marks each) balanced across your active S3B Block 1 &amp; Block 2 topics.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button onclick="startNewBlockTest()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition">
+              New Test Paper
+            </button>
+            <button onclick="gradeBlockTest()" id="submitTestBtn" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-sm transition">
+              Submit &amp; Mark Test
+            </button>
+          </div>
+        </div>
+
+        <!-- Test Score Banner (Hidden until graded) -->
+        <div id="testResultBanner" class="hidden bg-crimson text-white rounded-2xl p-6 shadow-lg border-2 border-gold">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-gold font-extrabold">Block Test Result</div>
+              <div class="text-3xl font-extrabold mt-1"><span id="testScoreMarks">0</span> / 40 Marks (<span id="testScorePct">0%</span>)</div>
+              <p id="testFeedbackText" class="text-sm text-amber-100 mt-1"></p>
+            </div>
+            <button onclick="startNewBlockTest()" class="px-4 py-2.5 rounded-xl bg-gold text-crimson-dark hover:bg-amber-300 font-extrabold text-sm transition self-start sm:self-center">
+              Try Another 40-Mark Paper
+            </button>
+          </div>
+        </div>
+
+        <div id="testQuestionsContainer" class="space-y-4"></div>
+      </div>
+
+      <!-- ==================== MODE 4: PUPIL SELF-ASSESSMENT CHECKLIST ==================== -->
+      <div id="view-checklist" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-t-4 border-t-crimson">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold text-crimson-dark font-extrabold text-xs mb-1">PHS Pupil Self-Reflection</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">My S3B Mathematics Progress Checklist</h2>
+              <p class="text-sm text-slate-500 mt-0.5">Rate your confidence for each skill. Your ratings are saved automatically on this device, and you can jump straight into targeted practice.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <label class="flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-100 px-3 py-2 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="checkbox" id="checklistFilterHiddenToggle" checked onchange="renderChecklistView()" class="rounded text-crimson focus:ring-crimson">
+                <span>Only show active topics</span>
+              </label>
+              <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition">
+                Print Checklist
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary Confidence Counters -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-5 border-t border-slate-100">
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs font-bold text-emerald-800">🟢 Confident</div>
+              <div class="text-2xl font-extrabold text-emerald-700 mt-0.5" id="count-confident">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="text-xs font-bold text-amber-800">🟡 Getting There</div>
+              <div class="text-2xl font-extrabold text-amber-700 mt-0.5" id="count-developing">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+              <div class="text-xs font-bold text-rose-800">🔴 Need More Practice</div>
+              <div class="text-2xl font-extrabold text-rose-700 mt-0.5" id="count-practice">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-slate-600">⚪ Not Rated Yet</div>
+              <div class="text-2xl font-extrabold text-slate-700 mt-0.5" id="count-unrated">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="checklistTopicsContainer" class="space-y-4"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- PERSISTENT FOOTER -->
+  <footer class="app-footer">
+    PHS | acamapps 2026 | v1.0
+  </footer>
+
+  <!-- JAVASCRIPT CURRICULUM & PROCEDURAL QUESTION ENGINE -->
+  <script>
+    // =========================================================================
+    // 1. S3B CURRICULUM TAXONOMY (Level 3 & Level 4 / Nat 4 & Nat 5 Apps Pathway)
+    //    Everything up to "Block test here" is marked coveredSoFar: true.
+    // =========================================================================
+    const CURRICULUM = [
+      // --- COVERED SO FAR (UP TO BLOCK TEST) ---
+      {
+        id: 's3b_fractions',
+        code: 'U1',
+        coveredSoFar: true,
+        name: 'Fractions',
+        icon: '🍕',
+        subtopics: [
+          { id: 'frac_simplify_mixed', name: 'Simplifying Fractions & Mixed / Improper Conversions' },
+          { id: 'frac_of_quantity', name: 'Fraction of a Quantity in Context' },
+          { id: 'frac_add_sub', name: 'Adding & Subtracting Fractions (Including Mixed Numbers)' },
+          { id: 'frac_mult_div', name: 'Multiplying & Dividing Fractions' }
+        ]
+      },
+      {
+        id: 's3b_decimals',
+        code: 'U2',
+        coveredSoFar: true,
+        name: 'Decimals',
+        icon: '🎯',
+        subtopics: [
+          { id: 'dec_rounding_dp_sf', name: 'Rounding to Decimal Places & Significant Figures' },
+          { id: 'dec_four_ops', name: 'Decimal Calculations (+, −, ×, ÷)' },
+          { id: 'dec_powers_10', name: 'Multiplying & Dividing Decimals by 10, 100, 1000 & Multiples' }
+        ]
+      },
+      {
+        id: 's3b_percentages',
+        code: 'U3',
+        coveredSoFar: true,
+        name: 'Percentages',
+        icon: '💯',
+        subtopics: [
+          { id: 'pct_non_calc', name: 'Non-Calculator Percentages (10%, 5%, 25%, 75%, 1%)' },
+          { id: 'pct_inc_dec', name: 'Percentage Increase & Decrease (Multipliers & Two-Step)' },
+          { id: 'pct_express_change', name: 'Expressing as a Percentage & Percentage Profit/Loss' }
+        ]
+      },
+      {
+        id: 's3b_fdp',
+        code: 'U4',
+        coveredSoFar: true,
+        name: 'Fractions, Decimals & Percentages',
+        icon: '🔁',
+        subtopics: [
+          { id: 'fdp_convert_all', name: 'Converting Between Fractions, Decimals & Percentages' },
+          { id: 'fdp_compare_order', name: 'Comparing & Ordering Fractions, Decimals & Percentages' }
+        ]
+      },
+      {
+        id: 's3b_number',
+        code: 'U5',
+        coveredSoFar: true,
+        name: 'Number (Integers, Powers & BODMAS)',
+        icon: '🔢',
+        subtopics: [
+          { id: 'num_integers_ops', name: 'Positive & Negative Integers (+, −, ×, ÷)' },
+          { id: 'num_bodmas_powers', name: 'BODMAS, Squares, Cubes & Square Roots' },
+          { id: 'num_hcf_lcm_factors', name: 'Factors, Multiples, HCF & LCM' }
+        ]
+      },
+      {
+        id: 's3b_area_perimeter',
+        code: 'U6',
+        coveredSoFar: true,
+        name: 'Area & Perimeter',
+        icon: '📐',
+        subtopics: [
+          { id: 'ap_perimeter_units', name: 'Perimeter of Polygons & Metric Unit Conversions' },
+          { id: 'ap_triangles_quads', name: 'Area of Rectangles, Triangles, Parallelograms & Kites' },
+          { id: 'ap_composite_shapes', name: 'Area & Perimeter of Composite Shapes' }
+        ]
+      },
+      {
+        id: 's3b_circles',
+        code: 'U7',
+        coveredSoFar: true,
+        name: 'Area & Circumference of Circles',
+        icon: '⭕',
+        subtopics: [
+          { id: 'circ_circumference', name: 'Circumference of a Circle (C = πd)' },
+          { id: 'circ_area', name: 'Area of a Circle (A = πr²)' },
+          { id: 'circ_semi_quarter', name: 'Semicircles, Quarter Circles & Finding Diameter/Radius' }
+        ]
+      },
+      {
+        id: 's3b_sdt',
+        code: 'U8',
+        coveredSoFar: true,
+        name: 'Time, Distance & Speed',
+        icon: '⏱️',
+        subtopics: [
+          { id: 'sdt_time_intervals', name: 'Time Intervals & Converting Hours/Minutes to Decimals' },
+          { id: 'sdt_calc_d_s_t', name: 'Calculating Distance, Speed & Time (D = S × T)' }
+        ]
+      },
+      {
+        id: 's3b_ratio_prop',
+        code: 'U9',
+        coveredSoFar: true,
+        name: 'Ratio & Proportion',
+        icon: '⚖️',
+        subtopics: [
+          { id: 'rp_simplify_share', name: 'Simplifying Ratios & Sharing in a Given Ratio' },
+          { id: 'rp_direct_proportion', name: 'Direct Proportion (Unitary Method & Best Value)' }
+        ]
+      },
+
+      // --- UPCOMING TOPICS (AFTER BLOCK TEST) ---
+      {
+        id: 's3b_pythagoras',
+        code: 'U10',
+        coveredSoFar: false,
+        name: 'Pythagoras’ Theorem',
+        icon: '🔺',
+        subtopics: [
+          { id: 'pyth_hypotenuse', name: 'Calculating the Hypotenuse (c² = a² + b²)' },
+          { id: 'pyth_shorter_side', name: 'Calculating a Shorter Side (a² = c² − b²)' }
+        ]
+      },
+      {
+        id: 's3b_pythagoras_n5apps',
+        code: 'U11',
+        coveredSoFar: false,
+        name: 'Pythagoras (N5 Apps Contexts)',
+        icon: '🏗️',
+        subtopics: [
+          { id: 'pyth_n5_contexts', name: 'Applied Problems (Ladders, Ramps, Isosceles Triangles & Distances)' }
+        ]
+      },
+      {
+        id: 's3b_volume',
+        code: 'U12',
+        coveredSoFar: false,
+        name: 'Volume',
+        icon: '📦',
+        subtopics: [
+          { id: 'vol_cuboids_prisms', name: 'Volume of Cubes, Cuboids & Triangular Prisms' },
+          { id: 'vol_cylinders_litres', name: 'Volume of Cylinders (V = πr²h) & Capacity (ml / Litres)' }
+        ]
+      },
+      {
+        id: 's3b_fin_income',
+        code: 'U13',
+        coveredSoFar: false,
+        name: 'Finance – Income',
+        icon: '💷',
+        subtopics: [
+          { id: 'fin_wages_overtime', name: 'Hourly Pay, Annual Salary & Overtime (Time & a Half / Double Time)' },
+          { id: 'fin_payslips_deductions', name: 'Gross Pay, Deductions (Tax, NI, Pension) & Net Pay' }
+        ]
+      },
+      {
+        id: 's3b_fin_budgeting',
+        code: 'U14',
+        coveredSoFar: false,
+        name: 'Finance – Budgeting',
+        icon: '🧾',
+        subtopics: [
+          { id: 'fin_income_expenditure', name: 'Monthly Income vs Expenditure, Surplus & Deficit' },
+          { id: 'fin_saving_goals', name: 'Planning Savings & Weekly/Monthly Cash Flow' }
+        ]
+      },
+      {
+        id: 's3b_fin_best_deals',
+        code: 'U15',
+        coveredSoFar: false,
+        name: 'Finance – Best Deals',
+        icon: '🏷️',
+        subtopics: [
+          { id: 'fin_unit_cost_deals', name: 'Unit Pricing, Multi-Buy Offers & Percentage Discounts' },
+          { id: 'fin_foreign_exchange', name: 'Foreign Currency Exchange & Commission' }
+        ]
+      },
+      {
+        id: 's3b_fin_money_matters',
+        code: 'U16',
+        coveredSoFar: false,
+        name: 'Finance – Money Matters & Consolidation',
+        icon: '🏦',
+        subtopics: [
+          { id: 'fin_interest_loans', name: 'Simple Interest, Savings Accounts & Hire Purchase' },
+          { id: 'fin_consolidation', name: 'Finance Consolidation & Multi-Step Money Problems' }
+        ]
+      },
+      {
+        id: 's3b_data_prob',
+        code: 'U17',
+        coveredSoFar: false,
+        name: 'Data Analysis & Probability',
+        icon: '📊',
+        subtopics: [
+          { id: 'stat_mean_med_mode_range', name: 'Mean, Median, Mode & Range (Comparing Data Sets)' },
+          { id: 'stat_charts_tables', name: 'Interpreting Frequency Tables, Bar Graphs & Pie Charts' },
+          { id: 'prob_theoretical_exp', name: 'Calculating Probability & Expected Frequency' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE (with S3B LocalStorage persistence)
+    // =========================================================================
+    const STORAGE_VISIBLE_KEY = 'phs_s3b_visible_topics_v1';
+    const STORAGE_CHECKLIST_KEY = 'phs_s3b_pupil_checklist_v1';
+
+    function loadSavedVisibleTopics() {
+      try {
+        const raw = localStorage.getItem(STORAGE_VISIBLE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return CURRICULUM.filter(t => t.coveredSoFar).map(t => t.id);
+    }
+
+    function loadSavedChecklist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CHECKLIST_KEY);
+        if (raw) return JSON.parse(raw) || {};
+      } catch (e) {}
+      return {};
+    }
+
+    const state = {
+      mode: 'practice',
+      visibleTopics: loadSavedVisibleTopics(),
+      checklist: loadSavedChecklist(),
+      selectedTopic: 'ALL',
+      selectedSubtopic: 'ALL',
+      selectedBge: 'ALL',
+      batchSize: 5,
+      questions: [],
+      drillQuestion: null,
+      testQuestions: [],
+      stats: {
+        solved: 0,
+        correct: 0,
+        streak: 0
+      },
+      resetConfirmPending: false
+    };
+
+    function saveVisibleTopics() {
+      try { localStorage.setItem(STORAGE_VISIBLE_KEY, JSON.stringify(state.visibleTopics)); } catch (e) {}
+    }
+
+    function saveChecklist() {
+      try { localStorage.setItem(STORAGE_CHECKLIST_KEY, JSON.stringify(state.checklist)); } catch (e) {}
+    }
+
+    function getActiveTopics() {
+      const list = CURRICULUM.filter(t => state.visibleTopics.includes(t.id));
+      return list.length > 0 ? list : CURRICULUM;
+    }
+
+    // =========================================================================
+    // 3. MATH & RANDOM HELPERS
+    // =========================================================================
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; };
+    const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+    const roundTo = (num, dp) => Math.round((num + Number.EPSILON) * Math.pow(10, dp)) / Math.pow(10, dp);
+
+    // =========================================================================
+    // 4. S3B PROCEDURAL QUESTION GENERATORS (Level 3 & Level 4 / N5 Apps)
+    // =========================================================================
+    function chooseEffectiveBge(requestedBge) {
+      if (requestedBge !== 'ALL') return requestedBge;
+      return pick(['Third Level', 'Third Level', 'Fourth Level']);
+    }
+
+    function generateQuestion(topicId = 'ALL', subtopicId = 'ALL', requestedBge = 'ALL') {
+      const bge = chooseEffectiveBge(requestedBge);
+      const activeList = getActiveTopics();
+      let topicObj = topicId === 'ALL'
+        ? pick(activeList)
+        : (CURRICULUM.find(t => t.id === topicId) || pick(activeList));
+      let subObj = subtopicId === 'ALL'
+        ? pick(topicObj.subtopics)
+        : topicObj.subtopics.find(s => s.id === subtopicId) || pick(topicObj.subtopics);
+
+      const qData = buildQuestionBySubtopic(topicObj.id, subObj.id, bge);
+
+      return {
+        uid: 'q_' + Math.random().toString(36).slice(2, 10),
+        topicId: topicObj.id,
+        topicName: topicObj.name,
+        subtopicId: subObj.id,
+        subtopicName: subObj.name,
+        bge,
+        ...qData
+      };
+    }
+
+    function buildQuestionBySubtopic(topicId, subId, bge) {
+      // -------------------- U1: FRACTIONS --------------------
+      if (subId === 'frac_simplify_mixed') {
+        if (bge === 'Third Level') {
+          const baseNum = pick([2, 3, 4, 5]);
+          const baseDen = pick([5, 6, 7, 8, 9].filter(d => d > baseNum && gcd(baseNum, d) === 1));
+          const mult = randInt(3, 6);
+          return {
+            prompt: `Write the fraction <strong>${baseNum * mult}/${baseDen * mult}</strong> in its simplest form.`,
+            answer: `${baseNum}/${baseDen}`,
+            acceptable: [`${baseNum}/${baseDen}`],
+            placeholder: 'e.g. 3/5',
+            hint: `Divide both the top and bottom numbers by their highest common factor (${mult}).`,
+            worked: `Divide numerator and denominator by ${mult}: ${baseNum * mult}÷${mult} / ${baseDen * mult}÷${mult} = <strong>${baseNum}/${baseDen}</strong>.`
+          };
+        } else {
+          const whole = randInt(2, 5);
+          const den = pick([3, 4, 5, 6, 8]);
+          const num = randInt(1, den - 1);
+          const impNum = whole * den + num;
+          return {
+            prompt: `Convert the mixed number <strong>${whole} ${num}/${den}</strong> into an <strong>improper (top-heavy) fraction</strong>.`,
+            answer: `${impNum}/${den}`,
+            acceptable: [`${impNum}/${den}`],
+            placeholder: 'e.g. 11/4',
+            hint: `Multiply the whole number (${whole}) by the denominator (${den}), then add the numerator (${num}).`,
+            worked: `(${whole} × ${den} + ${num}) / ${den} = (${whole * den} + ${num}) / ${den} = <strong>${impNum}/${den}</strong>.`
+          };
+        }
+      }
+
+      if (subId === 'frac_of_quantity') {
+        const den = pick([4, 5, 6, 8, 10]);
+        const num = randInt(2, den - 1);
+        const unit = randInt(6, 18);
+        const total = den * unit;
+        const ans = num * unit;
+        return {
+          prompt: `A school trip costs <strong>£${total}</strong>. Callum has paid <strong>${num}/${den}</strong> of the total cost so far. How much has he paid?`,
+          answer: `£${ans}`,
+          acceptable: [`£${ans}`, `£${ans}.00`, String(ans)],
+          placeholder: 'e.g. £45',
+          hint: `Divide £${total} by the denominator (${den}) to find 1/${den}, then multiply by ${num}.`,
+          worked: `1/${den} of £${total} = £${unit}. Then ${num} × £${unit} = <strong>£${ans}</strong>.`
+        };
+      }
+
+      if (subId === 'frac_add_sub') {
+        const bank = [
+          { q: '2/3 + 1/4', ans: '11/12', acc: ['11/12'], work: '8/12 + 3/12 = 11/12' },
+          { q: '3/5 + 1/2', ans: '11/10', acc: ['11/10', '1 1/10'], work: '6/10 + 5/10 = 11/10 (or 1 1/10)' },
+          { q: '3/4 − 1/3', ans: '5/12', acc: ['5/12'], work: '9/12 − 4/12 = 5/12' },
+          { q: '4/5 − 1/2', ans: '3/10', acc: ['3/10'], work: '8/10 − 5/10 = 3/10' },
+          { q: '5/6 − 1/4', ans: '7/12', acc: ['7/12'], work: '10/12 − 3/12 = 7/12' }
+        ];
+        const item = pick(bank);
+        return {
+          prompt: `Calculate (write as a fraction in simplest form): <strong>${item.q}</strong>`,
+          answer: item.ans,
+          acceptable: item.acc,
+          placeholder: 'e.g. 5/12',
+          hint: 'Find a common denominator first using the LCM of the bottom numbers.',
+          worked: `${item.q} = <strong>${item.work}</strong>.`
+        };
+      }
+
+      if (subId === 'frac_mult_div') {
+        if (bge === 'Third Level') {
+          const bank = [
+            { q: '2/3 × 3/5', ans: '2/5', work: '6/15 simplifies to 2/5' },
+            { q: '3/4 × 2/5', ans: '3/10', work: '6/20 simplifies to 3/10' },
+            { q: '4/5 × 1/2', ans: '2/5', work: '4/10 simplifies to 2/5' },
+            { q: '3/8 × 4/9', ans: '1/6', work: '12/72 simplifies to 1/6' }
+          ];
+          const item = pick(bank);
+          return {
+            prompt: `Calculate and simplify: <strong>${item.q}</strong>`,
+            answer: item.ans,
+            acceptable: [item.ans],
+            placeholder: 'e.g. 2/5',
+            hint: 'Multiply numerators together and denominators together, then simplify.',
+            worked: `${item.q} = <strong>${item.work}</strong>.`
+          };
+        } else {
+          const bank = [
+            { q: '3/4 ÷ 1/2', ans: '3/2', acc: ['3/2', '1 1/2', '1.5'], work: '3/4 × 2/1 = 6/4 = 3/2 (or 1 1/2)' },
+            { q: '2/3 ÷ 4/5', ans: '5/6', acc: ['5/6'], work: '2/3 × 5/4 = 10/12 = 5/6' },
+            { q: '3/5 ÷ 3/10', ans: '2', acc: ['2', '2/1'], work: '3/5 × 10/3 = 30/15 = 2' },
+            { q: '5/6 ÷ 2/3', ans: '5/4', acc: ['5/4', '1 1/4', '1.25'], work: '5/6 × 3/2 = 15/12 = 5/4 (or 1 1/4)' }
+          ];
+          const item = pick(bank);
+          return {
+            prompt: `Calculate and simplify: <strong>${item.q}</strong>`,
+            answer: item.ans,
+            acceptable: item.acc,
+            placeholder: 'e.g. 5/6',
+            hint: 'Keep the first fraction, change ÷ to ×, and flip the second fraction (Keep-Change-Flip).',
+            worked: `${item.q} = <strong>${item.work}</strong>.`
+          };
+        }
+      }
+
+      // -------------------- U2: DECIMALS --------------------
+      if (subId === 'dec_rounding_dp_sf') {
+        if (bge === 'Third Level') {
+          const raw = roundTo(randInt(5, 42) + randInt(114, 889) / 1000, 3);
+          const ans = roundTo(raw, 2).toFixed(2);
+          return {
+            prompt: `Round <strong>${raw.toFixed(3)}</strong> to <strong>2 decimal places</strong>.`,
+            answer: ans,
+            acceptable: [ans, String(Number(ans))],
+            placeholder: 'e.g. 14.38',
+            hint: 'Check the 3rd digit after the decimal point: 5 or more rounds up.',
+            worked: `Looking at the thousandths digit, ${raw.toFixed(3)} rounds to <strong>${ans}</strong>.`
+          };
+        } else {
+          const d1 = randInt(2, 8);
+          const d2 = randInt(1, 9);
+          const d3 = randInt(1, 9);
+          const num = d1 * 1000 + d2 * 100 + d3 * 10 + randInt(1, 9);
+          const ans = Math.round(num / 100) * 100;
+          return {
+            prompt: `Round <strong>${num.toLocaleString()}</strong> to <strong>2 significant figures</strong>.`,
+            answer: String(ans),
+            acceptable: [String(ans), ans.toLocaleString()],
+            placeholder: 'e.g. 4700',
+            hint: 'Keep the first 2 non-zero digits, check the 3rd digit to round, and fill remaining places with zeros.',
+            worked: `The first two significant digits are ${d1} and ${d2}. Rounding gives <strong>${ans.toLocaleString()}</strong>.`
+          };
+        }
+      }
+
+      if (subId === 'dec_four_ops') {
+        const a = roundTo(randInt(14, 48) + randInt(15, 85) / 100, 2);
+        const b = roundTo(randInt(3, 12) + randInt(1, 9) / 10, 1);
+        const ans = roundTo(a - b, 2).toFixed(2);
+        return {
+          prompt: `Calculate: <strong>${a.toFixed(2)} − ${b.toFixed(1)}</strong>`,
+          answer: ans,
+          acceptable: [ans, String(Number(ans))],
+          placeholder: 'e.g. 18.45',
+          hint: 'Line up the decimal points vertically and add a placeholder zero to the second number.',
+          worked: `${a.toFixed(2)} − ${b.toFixed(2)} = <strong>${ans}</strong>.`
+        };
+      }
+
+      if (subId === 'dec_powers_10') {
+        const a = roundTo(randInt(2, 16) + randInt(14, 88) / 100, 2);
+        const pow = pick([10, 100, 1000]);
+        const multDigit = bge === 'Fourth Level' ? pick([2, 3, 4]) : 1;
+        const factor = pow * multDigit;
+        const ans = roundTo(a * factor, 2);
+        return {
+          prompt: `Calculate: <strong>${a} × ${factor.toLocaleString()}</strong>`,
+          answer: String(ans),
+          acceptable: [String(ans), ans.toFixed(2)],
+          placeholder: 'Enter answer',
+          hint: multDigit > 1 ? `Multiply ${a} by ${multDigit} first, then shift ${Math.log10(pow)} place(s) left.` : `Move digits ${Math.log10(pow)} place(s) to the left.`,
+          worked: `${a} × ${factor.toLocaleString()} = <strong>${ans}</strong>.`
+        };
+      }
+
+      // -------------------- U3: PERCENTAGES --------------------
+      if (subId === 'pct_non_calc') {
+        const pct = bge === 'Third Level' ? pick([10, 20, 25, 50, 75]) : pick([15, 35, 45, 65]);
+        const amount = pick([60, 80, 120, 160, 240, 320]);
+        const ans = (pct / 100) * amount;
+        return {
+          prompt: `Without a calculator, find <strong>${pct}%</strong> of <strong>£${amount}</strong>.`,
+          answer: `£${ans}`,
+          acceptable: [`£${ans}`, `£${ans.toFixed(2)}`, String(ans)],
+          placeholder: 'e.g. £36',
+          hint: 'Find 10% (divide by 10) and 5% (half of 10%), then build up the percentage.',
+          worked: `10% of £${amount} = £${amount / 10}. Building ${pct}% gives <strong>£${ans}</strong>.`
+        };
+      }
+
+      if (subId === 'pct_inc_dec') {
+        const isInc = Math.random() < 0.5;
+        const base = pick([80, 120, 150, 200, 250, 400]);
+        const pct = pick([12, 15, 20, 25, 30]);
+        const diff = (pct / 100) * base;
+        const ans = isInc ? base + diff : base - diff;
+        return {
+          prompt: `${isInc ? 'Increase' : 'Decrease'} <strong>£${base}</strong> by <strong>${pct}%</strong>.`,
+          answer: `£${ans}`,
+          acceptable: [`£${ans}`, `£${ans.toFixed(2)}`, String(ans)],
+          placeholder: 'e.g. £180',
+          hint: `Calculate ${pct}% of £${base}, then ${isInc ? 'add it on' : 'subtract it'}.`,
+          worked: `${pct}% of £${base} = £${diff}. £${base} ${isInc ? '+' : '−'} £${diff} = <strong>£${ans}</strong>.`
+        };
+      }
+
+      if (subId === 'pct_express_change') {
+        const bank = [
+          { part: 18, whole: 24, pct: 75 },
+          { part: 21, whole: 35, pct: 60 },
+          { part: 27, whole: 45, pct: 60 },
+          { part: 34, whole: 40, pct: 85 },
+          { part: 19, whole: 25, pct: 76 }
+        ];
+        const item = pick(bank);
+        return {
+          prompt: `In an S3B assessment, Maya scored <strong>${item.part} out of ${item.whole}</strong>. Calculate her score as a <strong>percentage</strong>.`,
+          answer: `${item.pct}%`,
+          acceptable: [`${item.pct}%`, String(item.pct)],
+          placeholder: 'e.g. 75%',
+          hint: `Divide ${item.part} by ${item.whole}, then multiply by 100.`,
+          worked: `(${item.part} ÷ ${item.whole}) × 100 = <strong>${item.pct}%</strong>.`
+        };
+      }
+
+      // -------------------- U4: FRACTIONS, DECIMALS & PERCENTAGES --------------------
+      if (subId === 'fdp_convert_all') {
+        const bank = [
+          { f: '3/8', d: '0.375', p: '37.5%' },
+          { f: '5/8', d: '0.625', p: '62.5%' },
+          { f: '7/20', d: '0.35', p: '35%' },
+          { f: '9/20', d: '0.45', p: '45%' },
+          { f: '11/25', d: '0.44', p: '44%' },
+          { f: '19/25', d: '0.76', p: '76%' }
+        ];
+        const item = pick(bank);
+        return {
+          prompt: `Write <strong>${item.f}</strong> as a <strong>percentage</strong>.`,
+          answer: item.p,
+          acceptable: [item.p, item.p.replace('%', '')],
+          placeholder: 'e.g. 35%',
+          hint: 'Divide the numerator by the denominator to get a decimal, then multiply by 100.',
+          worked: `${item.f} = ${item.d} = <strong>${item.p}</strong>.`
+        };
+      }
+
+      if (subId === 'fdp_compare_order') {
+        const sets = [
+          { items: ['3/5', '65%', '0.58'], largest: '65%', work: '3/5 = 60%, 65% = 65%, 0.58 = 58%' },
+          { items: ['3/4', '72%', '0.78'], largest: '0.78', work: '3/4 = 75%, 72% = 72%, 0.78 = 78%' },
+          { items: ['7/10', '68%', '0.73'], largest: '0.73', work: '7/10 = 70%, 68% = 68%, 0.73 = 73%' },
+          { items: ['4/5', '79%', '0.75'], largest: '4/5', work: '4/5 = 80%, 79% = 79%, 0.75 = 75%' }
+        ];
+        const chosen = pick(sets);
+        const shuffled = [...chosen.items].sort(() => Math.random() - 0.5);
+        return {
+          prompt: `Which of the following has the <strong>greatest</strong> value? <br><span class="font-mono text-base font-bold text-crimson mt-1 inline-block">${shuffled.join(' ,  ')}</span>`,
+          answer: chosen.largest,
+          acceptable: [chosen.largest],
+          placeholder: 'Enter largest value',
+          hint: 'Convert all three values into percentages so you can compare them directly.',
+          worked: `${chosen.work}. Therefore <strong>${chosen.largest}</strong> is the greatest.`
+        };
+      }
+
+      // -------------------- U5: NUMBER (INTEGERS, POWERS, BODMAS) --------------------
+      if (subId === 'num_integers_ops') {
+        if (bge === 'Third Level') {
+          const a = -randInt(4, 12);
+          const b = randInt(5, 16);
+          const ans = a + b;
+          return {
+            prompt: `Calculate: <strong>${a} + ${b}</strong>`,
+            answer: String(ans),
+            acceptable: [String(ans), `+${ans}`],
+            placeholder: 'Enter integer',
+            hint: `Start at ${a} on a number line and move ${b} steps up.`,
+            worked: `${a} + ${b} = <strong>${ans}</strong>.`
+          };
+        } else {
+          const a = -randInt(3, 8);
+          const b = -randInt(3, 7);
+          const ans = a * b;
+          return {
+            prompt: `Calculate: <strong>(${a}) × (${b})</strong>`,
+            answer: String(ans),
+            acceptable: [String(ans), `+${ans}`],
+            placeholder: 'Enter integer',
+            hint: 'Multiplying two negative numbers gives a POSITIVE answer.',
+            worked: `(${a}) × (${b}) = <strong>${ans}</strong>.`
+          };
+        }
+      }
+
+      if (subId === 'num_bodmas_powers') {
+        const base = randInt(3, 7);
+        const mult = randInt(2, 4);
+        const add = randInt(4, 15);
+        const ans = mult * (base * base) + add;
+        return {
+          prompt: `Calculate using BODMAS: <strong>${mult} × ${base}² + ${add}</strong>`,
+          answer: String(ans),
+          acceptable: [String(ans)],
+          placeholder: 'Enter answer',
+          hint: 'Calculate the square (²) first, then multiply, then add.',
+          worked: `${mult} × ${base * base} + ${add} = ${mult * base * base} + ${add} = <strong>${ans}</strong>.`
+        };
+      }
+
+      if (subId === 'num_hcf_lcm_factors') {
+        const pairs = [[12, 18], [16, 24], [18, 27], [20, 30], [24, 36]];
+        const [a, b] = pick(pairs);
+        const ans = gcd(a, b);
+        return {
+          prompt: `Find the <strong>Highest Common Factor (HCF)</strong> of <strong>${a}</strong> and <strong>${b}</strong>.`,
+          answer: String(ans),
+          acceptable: [String(ans)],
+          placeholder: 'Enter HCF',
+          hint: `Find the largest number that divides evenly into both ${a} and ${b}.`,
+          worked: `The largest common factor of ${a} and ${b} is <strong>${ans}</strong>.`
+        };
+      }
+
+      // -------------------- U6: AREA & PERIMETER --------------------
+      if (subId === 'ap_perimeter_units') {
+        const l = randInt(8, 18);
+        const w = randInt(4, 11);
+        const p = 2 * (l + w);
+        return {
+          prompt: `Calculate the <strong>perimeter</strong> of a rectangular garden measuring <strong>${l} m</strong> by <strong>${w} m</strong>.`,
+          answer: `${p} m`,
+          acceptable: [`${p} m`, `${p}m`, String(p)],
+          placeholder: 'e.g. 36 m',
+          hint: 'Add all four sides: P = l + w + l + w.',
+          worked: `Perimeter = ${l} + ${w} + ${l} + ${w} = <strong>${p} m</strong>.`
+        };
+      }
+
+      if (subId === 'ap_triangles_quads') {
+        const isTri = Math.random() < 0.55;
+        if (isTri) {
+          const b = randInt(6, 15);
+          const h = pick([4, 6, 8, 10, 12]);
+          const area = 0.5 * b * h;
+          return {
+            prompt: `Calculate the <strong>area</strong> of a triangle with base <strong>${b} cm</strong> and height <strong>${h} cm</strong>.`,
+            answer: `${area} cm²`,
+            acceptable: [`${area} cm²`, `${area}cm²`, `${area} cm2`, String(area)],
+            placeholder: 'e.g. 24',
+            hint: 'Use A = ½ × base × height.',
+            worked: `A = ½ × ${b} × ${h} = <strong>${area} cm²</strong>.`
+          };
+        } else {
+          const b = randInt(7, 16);
+          const h = randInt(4, 10);
+          const area = b * h;
+          return {
+            prompt: `Calculate the <strong>area</strong> of a parallelogram with base <strong>${b} cm</strong> and perpendicular height <strong>${h} cm</strong>.`,
+            answer: `${area} cm²`,
+            acceptable: [`${area} cm²`, `${area}cm²`, `${area} cm2`, String(area)],
+            placeholder: 'e.g. 56',
+            hint: 'Use A = base × perpendicular height.',
+            worked: `A = ${b} × ${h} = <strong>${area} cm²</strong>.`
+          };
+        }
+      }
+
+      if (subId === 'ap_composite_shapes') {
+        const l1 = randInt(8, 12);
+        const w1 = randInt(5, 7);
+        const l2 = randInt(4, 6);
+        const w2 = randInt(3, 5);
+        const total = l1 * w1 + l2 * w2;
+        return {
+          prompt: `An L-shaped floor is split into two rectangles: Rectangle A measures <strong>${l1} m by ${w1} m</strong> and Rectangle B measures <strong>${l2} m by ${w2} m</strong>. Calculate the total floor area.`,
+          answer: `${total} m²`,
+          acceptable: [`${total} m²`, `${total}m²`, `${total} m2`, String(total)],
+          placeholder: 'e.g. 68',
+          hint: 'Find the area of each rectangle separately and add them together.',
+          worked: `Area A = ${l1} × ${w1} = ${l1 * w1} m². Area B = ${l2} × ${w2} = ${l2 * w2} m². Total = <strong>${total} m²</strong>.`
+        };
+      }
+
+      // -------------------- U7: AREA & CIRCUMFERENCE OF CIRCLES --------------------
+      if (subId === 'circ_circumference') {
+        const d = pick([6, 8, 10, 12, 14, 16]);
+        const ans = roundTo(3.14 * d, 2);
+        return {
+          prompt: `Calculate the <strong>circumference</strong> of a circle with diameter <strong>${d} cm</strong>. (Use π = 3.14)`,
+          answer: `${ans} cm`,
+          acceptable: [`${ans} cm`, `${ans}cm`, String(ans), `${roundTo(Math.PI * d, 1)} cm`, String(roundTo(Math.PI * d, 1))],
+          placeholder: 'e.g. 31.4 cm',
+          hint: 'Use C = π × d.',
+          worked: `C = 3.14 × ${d} = <strong>${ans} cm</strong>.`
+        };
+      }
+
+      if (subId === 'circ_area') {
+        const useDiameter = bge === 'Fourth Level';
+        if (useDiameter) {
+          const d = pick([8, 10, 12, 14, 20]);
+          const r = d / 2;
+          const ans = roundTo(3.14 * r * r, 2);
+          return {
+            prompt: `A circular mirror has a <strong>diameter of ${d} cm</strong>. Calculate its <strong>area</strong>. (Use π = 3.14)`,
+            answer: `${ans} cm²`,
+            acceptable: [`${ans} cm²`, `${ans}cm²`, `${ans} cm2`, String(ans)],
+            placeholder: 'e.g. 78.5',
+            hint: `First halve the diameter (${d} ÷ 2 = ${r} cm) to get the radius, then use A = πr².`,
+            worked: `Radius r = ${d} ÷ 2 = ${r} cm. A = 3.14 × ${r}² = 3.14 × ${r * r} = <strong>${ans} cm²</strong>.`
+          };
+        }
+        const r = pick([3, 4, 5, 6, 8, 10]);
+        const ans = roundTo(3.14 * r * r, 2);
+        return {
+          prompt: `Calculate the <strong>area</strong> of a circle with radius <strong>${r} cm</strong>. (Use π = 3.14)`,
+          answer: `${ans} cm²`,
+          acceptable: [`${ans} cm²`, `${ans}cm²`, `${ans} cm2`, String(ans)],
+          placeholder: 'e.g. 78.5',
+          hint: 'Use A = π × r² (remember r² means r × r).',
+          worked: `A = 3.14 × ${r}² = 3.14 × ${r * r} = <strong>${ans} cm²</strong>.`
+        };
+      }
+
+      if (subId === 'circ_semi_quarter') {
+        const d = pick([8, 10, 12, 20]);
+        const r = d / 2;
+        const semiArea = roundTo(0.5 * 3.14 * r * r, 2);
+        return {
+          prompt: `Calculate the <strong>area of a semicircle</strong> with diameter <strong>${d} cm</strong>. (Use π = 3.14)`,
+          answer: `${semiArea} cm²`,
+          acceptable: [`${semiArea} cm²`, `${semiArea}cm²`, `${semiArea} cm2`, String(semiArea)],
+          placeholder: 'e.g. 39.25',
+          hint: `Find the radius (${r} cm), find the full circle area (πr²), then divide by 2.`,
+          worked: `Full circle = 3.14 × ${r}² = ${roundTo(3.14 * r * r, 2)} cm². Semicircle = ÷ 2 = <strong>${semiArea} cm²</strong>.`
+        };
+      }
+
+      // -------------------- U8: TIME, DISTANCE & SPEED --------------------
+      if (subId === 'sdt_time_intervals') {
+        const mins = pick([15, 30, 45]);
+        const dec = mins / 60;
+        const hrs = randInt(1, 4);
+        return {
+          prompt: `Write <strong>${hrs} hour${hrs > 1 ? 's' : ''} ${mins} minutes</strong> as a <strong>decimal number of hours</strong>.`,
+          answer: String(hrs + dec),
+          acceptable: [String(hrs + dec), `${hrs + dec} hours`, `${hrs + dec} hrs`],
+          placeholder: 'e.g. 2.5',
+          hint: `Divide ${mins} minutes by 60 to turn the minutes into a decimal.`,
+          worked: `${mins} ÷ 60 = ${dec}. Total = <strong>${hrs + dec} hours</strong>.`
+        };
+      }
+
+      if (subId === 'sdt_calc_d_s_t') {
+        const mode = pick(['D', 'S', 'T']);
+        if (mode === 'D') {
+          const s = pick([40, 50, 60]);
+          const t = pick([2, 2.5, 3, 3.5]);
+          const d = s * t;
+          return {
+            prompt: `A car travels at an average speed of <strong>${s} mph</strong> for <strong>${t} hours</strong>. Calculate the distance travelled.`,
+            answer: `${d} miles`,
+            acceptable: [`${d} miles`, `${d}miles`, String(d)],
+            placeholder: 'e.g. 150 miles',
+            hint: 'Use Distance = Speed × Time.',
+            worked: `D = ${s} × ${t} = <strong>${d} miles</strong>.`
+          };
+        } else if (mode === 'S') {
+          const t = pick([2, 3, 4, 5]);
+          const s = pick([35, 45, 50, 55, 60]);
+          const d = s * t;
+          return {
+            prompt: `A bus covers a distance of <strong>${d} miles</strong> in <strong>${t} hours</strong>. Calculate its average speed.`,
+            answer: `${s} mph`,
+            acceptable: [`${s} mph`, `${s}mph`, String(s)],
+            placeholder: 'e.g. 45 mph',
+            hint: 'Use Speed = Distance ÷ Time.',
+            worked: `S = ${d} ÷ ${t} = <strong>${s} mph</strong>.`
+          };
+        } else {
+          const s = pick([40, 50, 60]);
+          const t = pick([2, 3, 4]);
+          const d = s * t;
+          return {
+            prompt: `How long does a journey of <strong>${d} miles</strong> take at an average speed of <strong>${s} mph</strong>?`,
+            answer: `${t} hours`,
+            acceptable: [`${t} hours`, `${t} hrs`, String(t)],
+            placeholder: 'e.g. 3 hours',
+            hint: 'Use Time = Distance ÷ Speed.',
+            worked: `T = ${d} ÷ ${s} = <strong>${t} hours</strong>.`
+          };
+        }
+      }
+
+      // -------------------- U9: RATIO & PROPORTION --------------------
+      if (subId === 'rp_simplify_share') {
+        const r1 = pick([2, 3, 4]);
+        const r2 = pick([3, 5, 7].filter(n => n !== r1));
+        const unit = randInt(6, 15);
+        const total = (r1 + r2) * unit;
+        const s1 = r1 * unit;
+        const s2 = r2 * unit;
+        return {
+          prompt: `Share <strong>£${total}</strong> in the ratio <strong>${r1} : ${r2}</strong>. Write both shares separated by a comma (e.g. <code>£20, £30</code>).`,
+          answer: `£${s1}, £${s2}`,
+          acceptable: [`£${s1}, £${s2}`, `£${s1},£${s2}`, `${s1}, ${s2}`, `${s1},${s2}`],
+          placeholder: 'e.g. £24, £40',
+          hint: `Add the ratio parts (${r1} + ${r2} = ${r1 + r2}), divide £${total} by ${r1 + r2}, then multiply.`,
+          worked: `Total parts = ${r1 + r2}. 1 share = £${total} ÷ ${r1 + r2} = £${unit}. Shares: <strong>£${s1}, £${s2}</strong>.`
+        };
+      }
+
+      if (subId === 'rp_direct_proportion') {
+        const q1 = pick([3, 4, 5, 6]);
+        const unitCost = pick([1.40, 1.50, 1.80, 2.20, 2.50]);
+        const c1 = roundTo(q1 * unitCost, 2);
+        const q2 = q1 + pick([2, 3, 4]);
+        const c2 = roundTo(q2 * unitCost, 2);
+        return {
+          prompt: `If <strong>${q1} cinema tickets</strong> cost <strong>£${c1.toFixed(2)}</strong>, how much will <strong>${q2} tickets</strong> cost?`,
+          answer: `£${c2.toFixed(2)}`,
+          acceptable: [`£${c2.toFixed(2)}`, `£${c2}`, c2.toFixed(2), String(c2)],
+          placeholder: 'e.g. £12.50',
+          hint: `Find the cost of 1 ticket first (£${c1.toFixed(2)} ÷ ${q1}), then multiply by ${q2}.`,
+          worked: `1 ticket = £${c1.toFixed(2)} ÷ ${q1} = £${unitCost.toFixed(2)}. ${q2} tickets = <strong>£${c2.toFixed(2)}</strong>.`
+        };
+      }
+
+      // -------------------- U10 & U11: PYTHAGORAS & N5 APPS --------------------
+      if (subId === 'pyth_hypotenuse') {
+        const triples = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]];
+        const [a, b, c] = pick(triples);
+        return {
+          prompt: `A right-angled triangle has shorter sides of <strong>${a} cm</strong> and <strong>${b} cm</strong>. Calculate the length of the <strong>hypotenuse</strong>.`,
+          answer: `${c} cm`,
+          acceptable: [`${c} cm`, `${c}cm`, String(c)],
+          placeholder: 'e.g. 13 cm',
+          hint: 'Use c² = a² + b², then take the square root.',
+          worked: `c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}. c = √${c*c} = <strong>${c} cm</strong>.`
+        };
+      }
+
+      if (subId === 'pyth_shorter_side') {
+        const triples = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15]];
+        const [a, b, c] = pick(triples);
+        return {
+          prompt: `A right-angled triangle has a hypotenuse of <strong>${c} cm</strong> and one shorter side of <strong>${a} cm</strong>. Calculate the length of the other shorter side.`,
+          answer: `${b} cm`,
+          acceptable: [`${b} cm`, `${b}cm`, String(b)],
+          placeholder: 'e.g. 12 cm',
+          hint: 'Subtract the squares to find a shorter side: b² = c² − a².',
+          worked: `b² = ${c}² − ${a}² = ${c*c} − ${a*a} = ${b*b}. b = √${b*b} = <strong>${b} cm</strong>.`
+        };
+      }
+
+      if (subId === 'pyth_n5_contexts') {
+        const ladderScenarios = [
+          { ladder: 5, base: 3, height: 4 },
+          { ladder: 10, base: 6, height: 8 },
+          { ladder: 13, base: 5, height: 12 }
+        ];
+        const s = pick(ladderScenarios);
+        return {
+          prompt: `<strong>[N5 Apps Context]</strong> A <strong>${s.ladder} m</strong> safety ladder leans against a vertical wall. The foot of the ladder is placed <strong>${s.base} m</strong> out from the base of the wall. How high up the wall does the ladder reach?`,
+          answer: `${s.height} m`,
+          acceptable: [`${s.height} m`, `${s.height}m`, String(s.height)],
+          placeholder: 'e.g. 4 m',
+          hint: 'Sketch the right-angled triangle: the ladder is the hypotenuse (longest side).',
+          worked: `h² = ${s.ladder}² − ${s.base}² = ${s.ladder*s.ladder} − ${s.base*s.base} = ${s.height*s.height}. h = <strong>${s.height} m</strong>.`
+        };
+      }
+
+      // -------------------- U12: VOLUME --------------------
+      if (subId === 'vol_cuboids_prisms') {
+        const l = randInt(4, 9);
+        const b = randInt(3, 6);
+        const h = randInt(2, 5);
+        const vol = l * b * h;
+        return {
+          prompt: `Calculate the <strong>volume</strong> of a cuboid box measuring <strong>${l} cm</strong> by <strong>${b} cm</strong> by <strong>${h} cm</strong>.`,
+          answer: `${vol} cm³`,
+          acceptable: [`${vol} cm³`, `${vol}cm³`, `${vol} cm3`, String(vol)],
+          placeholder: 'e.g. 72',
+          hint: 'Use V = length × breadth × height.',
+          worked: `V = ${l} × ${b} × ${h} = <strong>${vol} cm³</strong>.`
+        };
+      }
+
+      if (subId === 'vol_cylinders_litres') {
+        const r = pick([2, 3, 4, 5]);
+        const h = pick([5, 10]);
+        const vol = roundTo(3.14 * r * r * h, 1);
+        return {
+          prompt: `Calculate the <strong>volume</strong> of a cylindrical tin with radius <strong>${r} cm</strong> and height <strong>${h} cm</strong>. (Use π = 3.14)`,
+          answer: `${vol} cm³`,
+          acceptable: [`${vol} cm³`, `${vol}cm³`, `${vol} cm3`, String(vol)],
+          placeholder: 'e.g. 125.6',
+          hint: 'Use V = π × r² × h.',
+          worked: `V = 3.14 × ${r}² × ${h} = 3.14 × ${r * r} × ${h} = <strong>${vol} cm³</strong>.`
+        };
+      }
+
+      // -------------------- U13 - U16: FINANCE --------------------
+      if (subId === 'fin_wages_overtime' || subId === 'fin_payslips_deductions') {
+        const rate = pick([11.50, 12.00, 13.00, 14.00]);
+        const hrs = pick([30, 35, 38]);
+        const ot = pick([4, 6]);
+        const total = rate * hrs + rate * 1.5 * ot;
+        return {
+          prompt: `A technician earns <strong>£${rate.toFixed(2)}/hour</strong> for <strong>${hrs} basic hours</strong> and <strong>time and a half</strong> for <strong>${ot} overtime hours</strong>. Calculate their gross weekly pay.`,
+          answer: `£${total.toFixed(2)}`,
+          acceptable: [`£${total.toFixed(2)}`, `£${total}`, total.toFixed(2), String(total)],
+          placeholder: 'e.g. £429.00',
+          hint: 'Overtime rate = 1.5 × hourly rate.',
+          worked: `Basic = £${(rate * hrs).toFixed(2)}. Overtime = £${(rate * 1.5 * ot).toFixed(2)}. Gross pay = <strong>£${total.toFixed(2)}</strong>.`
+        };
+      }
+
+      if (subId === 'fin_income_expenditure' || subId === 'fin_saving_goals') {
+        const income = pick([1650, 1800, 1950, 2100]);
+        const rent = 650;
+        const bills = 280;
+        const living = 420;
+        const surplus = income - (rent + bills + living);
+        return {
+          prompt: `Callum’s monthly net income is <strong>£${income}</strong>. His monthly expenses are Rent (£${rent}), Bills (£${bills}), and Food/Travel (£${living}). How much money does he have left over each month?`,
+          answer: `£${surplus}`,
+          acceptable: [`£${surplus}`, `£${surplus}.00`, String(surplus)],
+          placeholder: 'e.g. £300',
+          hint: 'Add up all monthly expenses and subtract the total from his income.',
+          worked: `Total expenses = £${rent + bills + living}. Left over = £${income} − £${rent + bills + living} = <strong>£${surplus}</strong>.`
+        };
+      }
+
+      if (subId === 'fin_unit_cost_deals' || subId === 'fin_foreign_exchange') {
+        const rate = pick([1.15, 1.20, 1.25]);
+        const gbp = pick([150, 200, 300, 400]);
+        const euros = roundTo(gbp * rate, 2);
+        return {
+          prompt: `The exchange rate is <strong>£1 = €${rate.toFixed(2)}</strong>. Convert <strong>£${gbp}</strong> into Euros (€).`,
+          answer: `€${euros.toFixed(2)}`,
+          acceptable: [`€${euros.toFixed(2)}`, `€${euros}`, euros.toFixed(2), String(euros)],
+          placeholder: 'e.g. €240.00',
+          hint: `Multiply £${gbp} by ${rate.toFixed(2)}.`,
+          worked: `£${gbp} × ${rate.toFixed(2)} = <strong>€${euros.toFixed(2)}</strong>.`
+        };
+      }
+
+      if (subId === 'fin_interest_loans' || subId === 'fin_consolidation') {
+        const deposit = pick([60, 80, 100]);
+        const months = 12;
+        const monthly = pick([25, 30, 35, 40]);
+        const totalHp = deposit + months * monthly;
+        return {
+          prompt: `A laptop is bought on Hire Purchase with a <strong>£${deposit} deposit</strong> followed by <strong>${months} monthly payments of £${monthly}</strong>. Calculate the total Hire Purchase price.`,
+          answer: `£${totalHp}`,
+          acceptable: [`£${totalHp}`, `£${totalHp}.00`, String(totalHp)],
+          placeholder: 'e.g. £460',
+          hint: 'Total HP Price = Deposit + (Number of months × Monthly payment).',
+          worked: `£${deposit} + (${months} × £${monthly}) = £${deposit} + £${months * monthly} = <strong>£${totalHp}</strong>.`
+        };
+      }
+
+      // -------------------- U17: DATA ANALYSIS & PROBABILITY --------------------
+      if (subId === 'prob_theoretical_exp') {
+        const total = pick([10, 12, 15, 20]);
+        const fav = pick([3, 4, 5, 6]);
+        const g = gcd(fav, total);
+        const simp = `${fav / g}/${total / g}`;
+        return {
+          prompt: `A bag contains <strong>${total}</strong> coloured counters, of which <strong>${fav}</strong> are green. What is the probability of picking a green counter at random? (Write as a fraction in simplest form)`,
+          answer: simp,
+          acceptable: [simp, `${fav}/${total}`],
+          placeholder: 'e.g. 1/4',
+          hint: 'P(green) = (Number of green counters) ÷ (Total counters), then simplify.',
+          worked: `P(green) = ${fav}/${total}${g > 1 ? ` = <strong>${simp}</strong>` : ` = <strong>${simp}</strong>`}.`
+        };
+      }
+
+      // Default Data Analysis (Mean, Median, Mode, Range)
+      const nums = [randInt(5, 10), randInt(6, 12), randInt(7, 14), randInt(8, 16)];
+      const rem = nums.reduce((a, b) => a + b, 0) % 4;
+      if (rem !== 0) nums[3] += (4 - rem);
+      const sum = nums.reduce((a, b) => a + b, 0);
+      const mean = sum / 4;
+      return {
+        prompt: `Calculate the <strong>mean</strong> of the data set: <strong>${nums.join(', ')}</strong>`,
+        answer: String(mean),
+        acceptable: [String(mean)],
+        placeholder: 'Enter mean',
+        hint: 'Add all the numbers together, then divide by 4.',
+        worked: `Total = ${sum}. Mean = ${sum} ÷ 4 = <strong>${mean}</strong>.`
+      };
+    }
+
+    // =========================================================================
+    // 5. ANSWER CHECKING & SESSION STATS
+    // =========================================================================
+    function normaliseInput(str) {
+      return String(str || '').trim().toLowerCase().replace(/\s+/g, '');
+    }
+
+    function checkUserAnswer(qObj, rawInput) {
+      const clean = normaliseInput(rawInput);
+      if (!clean) return false;
+      return qObj.acceptable.some(acc => normaliseInput(acc) === clean);
+    }
+
+    function recordAttempt(isCorrect) {
+      state.stats.solved += 1;
+      if (isCorrect) {
+        state.stats.correct += 1;
+        state.stats.streak += 1;
+      } else {
+        state.stats.streak = 0;
+      }
+      updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      document.getElementById('statSolved').textContent = state.stats.solved;
+      const pct = state.stats.solved === 0 ? '—' : Math.round((state.stats.correct / state.stats.solved) * 100) + '%';
+      document.getElementById('statAccuracy').textContent = pct;
+      document.getElementById('statStreak').textContent = `${state.stats.streak} 🔥`;
+      const drillStreak = document.getElementById('drillStreakBig');
+      if (drillStreak) drillStreak.textContent = `${state.stats.streak} 🔥`;
+    }
+
+    function confirmResetProgress() {
+      const btn = document.getElementById('resetStatsBtn');
+      if (!state.resetConfirmPending) {
+        state.resetConfirmPending = true;
+        btn.textContent = 'Click again to confirm reset';
+        btn.classList.add('bg-crimson', 'text-white');
+        setTimeout(() => {
+          state.resetConfirmPending = false;
+          btn.textContent = 'Reset Session Statistics';
+          btn.classList.remove('bg-crimson', 'text-white');
+        }, 3500);
+        return;
+      }
+      state.resetConfirmPending = false;
+      state.stats = { solved: 0, correct: 0, streak: 0 };
+      btn.textContent = 'Reset Session Statistics';
+      btn.classList.remove('bg-crimson', 'text-white');
+      updateStatsUI();
+    }
+
+    // =========================================================================
+    // 6. SIDEBAR, TOPIC VISIBILITY MANAGER & FILTER NAVIGATION
+    // =========================================================================
+    function toggleTopicManager() {
+      const drawer = document.getElementById('topicVisibilityDrawer');
+      drawer.classList.toggle('hidden');
+      renderTopicVisibilityCheckboxes();
+    }
+
+    function renderTopicVisibilityCheckboxes() {
+      const box = document.getElementById('topicVisibilityCheckboxes');
+      if (!box) return;
+      box.innerHTML = CURRICULUM.map(t => {
+        const checked = state.visibleTopics.includes(t.id);
+        return `
+          <label class="flex items-center justify-between gap-2 p-1.5 rounded-lg hover:bg-white cursor-pointer border border-transparent hover:border-slate-200">
+            <span class="flex items-center gap-1.5 truncate text-slate-700 font-medium">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSingleTopicVisibility('${t.id}')" class="rounded text-crimson focus:ring-crimson">
+              <span class="truncate">${t.icon} ${t.name}</span>
+            </span>
+            ${t.coveredSoFar ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0">Covered</span>' : ''}
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleSingleTopicVisibility(topicId) {
+      const idx = state.visibleTopics.indexOf(topicId);
+      if (idx > -1) {
+        if (state.visibleTopics.length === 1) return;
+        state.visibleTopics.splice(idx, 1);
+      } else {
+        state.visibleTopics.push(topicId);
+      }
+      saveVisibleTopics();
+      if (state.selectedTopic !== 'ALL' && !state.visibleTopics.includes(state.selectedTopic)) {
+        state.selectedTopic = 'ALL';
+        state.selectedSubtopic = 'ALL';
+      }
+      renderSidebar();
+      renderTopicVisibilityCheckboxes();
+      updateHeaderBreadcrumbs();
+      if (state.mode === 'practice') generateFreshSet();
+      if (state.mode === 'checklist') renderChecklistView();
+    }
+
+    function applyTopicPreset(preset) {
+      if (preset === 'COVERED') {
+        state.visibleTopics = CURRICULUM.filter(t => t.coveredSoFar).map(t => t.id);
+      } else {
+        state.visibleTopics = CURRICULUM.map(t => t.id);
+      }
+      saveVisibleTopics();
+      if (state.selectedTopic !== 'ALL' && !state.visibleTopics.includes(state.selectedTopic)) {
+        state.selectedTopic = 'ALL';
+        state.selectedSubtopic = 'ALL';
+      }
+      renderSidebar();
+      renderTopicVisibilityCheckboxes();
+      updateHeaderBreadcrumbs();
+      if (state.mode === 'practice') generateFreshSet();
+      if (state.mode === 'checklist') renderChecklistView();
+    }
+
+    function renderSidebar() {
+      const activeList = getActiveTopics();
+      const pill = document.getElementById('visibleTopicsCountPill');
+      if (pill) pill.textContent = `${activeList.length}/${CURRICULUM.length}`;
+
+      const allLabel = document.getElementById('allTopicsBtnLabel');
+      if (allLabel) allLabel.textContent = `📚 All ${activeList.length} Active S3B Topics`;
+
+      const tree = document.getElementById('topicTree');
+      tree.innerHTML = activeList.map(topic => {
+        const isTopicActive = state.selectedTopic === topic.id;
+        const subHtml = topic.subtopics.map(sub => {
+          const isSubActive = isTopicActive && state.selectedSubtopic === sub.id;
+          return `
+            <button onclick="selectTopic('${topic.id}', '${sub.id}')"
+              class="w-full text-left pl-8 pr-2.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center justify-between ${isSubActive ? 'bg-gold text-crimson-dark font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-crimson'}">
+              <span class="truncate">${sub.name}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-xl border ${isTopicActive ? 'border-crimson/40 bg-crimson-50/40' : 'border-transparent'}">
+            <button onclick="selectTopic('${topic.id}', 'ALL')"
+              class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-between transition ${isTopicActive && state.selectedSubtopic === 'ALL' ? 'bg-crimson text-white shadow-xs' : 'text-slate-800 hover:bg-slate-100'}">
+              <span class="flex items-center gap-2 truncate">
+                <span>${topic.icon}</span>
+                <span class="truncate">${topic.name}</span>
+              </span>
+              <span class="text-[10px] font-mono opacity-75 ml-1">${topic.code}</span>
+            </button>
+            <div class="${isTopicActive ? 'block' : 'hidden'} py-1 pr-1 space-y-0.5">
+              ${subHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const allBtn = document.getElementById('topic-btn-ALL');
+      if (state.selectedTopic === 'ALL') {
+        allBtn.className = 'w-full text-left px-3 py-2.5 rounded-xl font-bold text-sm mb-2 flex items-center justify-between bg-crimson text-white shadow-sm transition';
+      } else {
+        allBtn.className = 'w-full text-left px-3 py-2.5 rounded-xl font-bold text-sm mb-2 flex items-center justify-between bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      }
+    }
+
+    function selectTopic(topicId, subtopicId) {
+      state.selectedTopic = topicId;
+      state.selectedSubtopic = subtopicId;
+      renderSidebar();
+      updateHeaderBreadcrumbs();
+      closeMobileSidebar();
+
+      if (state.mode === 'checklist') {
+        switchMode('practice');
+        return;
+      }
+
+      if (state.mode === 'practice') {
+        generateFreshSet();
+      } else if (state.mode === 'drill') {
+        loadNextDrillQuestion();
+      }
+    }
+
+    function setBgeFilter(bge) {
+      state.selectedBge = bge;
+      document.querySelectorAll('.bge-btn').forEach(btn => {
+        const active = btn.dataset.bge === bge;
+        if (active) {
+          btn.classList.add('bg-crimson', 'text-white');
+          btn.classList.remove('bg-white', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-crimson', 'text-white');
+          btn.classList.add('bg-white', 'text-slate-700');
+        }
+      });
+      updateHeaderBreadcrumbs();
+      if (state.mode === 'practice') {
+        generateFreshSet();
+      } else if (state.mode === 'drill') {
+        loadNextDrillQuestion();
+      }
+    }
+
+    function formatBgeDisplayLabel(bge) {
+      if (bge === 'Third Level') return 'Level 3 (Nat 4)';
+      if (bge === 'Fourth Level') return 'Level 4 (N5 Apps)';
+      return 'All Levels (L3 & L4)';
+    }
+
+    function updateHeaderBreadcrumbs() {
+      const tObj = CURRICULUM.find(t => t.id === state.selectedTopic);
+      const sObj = tObj ? tObj.subtopics.find(s => s.id === state.selectedSubtopic) : null;
+      const activeCount = getActiveTopics().length;
+
+      const tLabel = tObj ? tObj.name : `All ${activeCount} Active S3B Topics`;
+      const sLabel = sObj ? sObj.name : 'All Subtopics';
+      const bLabel = formatBgeDisplayLabel(state.selectedBge);
+
+      document.getElementById('crumbTopic').textContent = tLabel;
+      document.getElementById('crumbSubtopic').textContent = sLabel;
+      document.getElementById('crumbBge').textContent = bLabel;
+      document.getElementById('viewTitle').textContent = sObj ? sObj.name : tLabel;
+      document.getElementById('drillScopeLabel').textContent = `${tLabel} • ${bLabel}`;
+    }
+
+    // =========================================================================
+    // 7. MODE 1: TOPIC PRACTICE RENDERING
+    // =========================================================================
+    function setBatchSize(n) {
+      state.batchSize = n;
+      document.querySelectorAll('.batch-btn').forEach(b => {
+        b.className = 'batch-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-crimson transition';
+      });
+      document.getElementById(`batch-${n}`).className = 'batch-btn px-2.5 py-1.5 rounded-lg bg-crimson text-white transition';
+      generateFreshSet();
+    }
+
+    function generateFreshSet() {
+      state.questions = [];
+      for (let i = 0; i < state.batchSize; i++) {
+        state.questions.push(generateQuestion(state.selectedTopic, state.selectedSubtopic, state.selectedBge));
+      }
+      renderPracticeQuestions();
+    }
+
+    function appendMoreQuestions(count) {
+      for (let i = 0; i < count; i++) {
+        state.questions.push(generateQuestion(state.selectedTopic, state.selectedSubtopic, state.selectedBge));
+      }
+      renderPracticeQuestions();
+    }
+
+    function bgeBadgeClasses(bge) {
+      if (bge === 'Fourth Level') return 'bg-amber-50 text-amber-800 border-amber-300';
+      return 'bg-sky-50 text-sky-700 border-sky-200';
+    }
+
+    function bgeBadgeText(bge) {
+      return bge === 'Fourth Level' ? 'Level 4 · N5 Apps' : 'Level 3 · Nat 4';
+    }
+
+    function renderPracticeQuestions() {
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = state.questions.map((q, idx) => `
+        <div id="card-${q.uid}" class="print-break bg-white rounded-2xl p-5 shadow-sm border border-slate-200 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-crimson text-white font-extrabold text-xs flex items-center justify-center">Q${idx + 1}</span>
+              <span class="text-xs font-bold text-slate-700">${q.topicName}</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs font-medium text-slate-500">${q.subtopicName}</span>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${bgeBadgeClasses(q.bge)}">${bgeBadgeText(q.bge)}</span>
+          </div>
+
+          <div class="text-slate-800 text-base leading-relaxed mb-4">
+            ${q.prompt}
+          </div>
+
+          <!-- Interactive Answer Bar -->
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <input type="text" id="input-${q.uid}" placeholder="${q.placeholder}"
+              onkeydown="if(event.key==='Enter') handlePracticeCheck('${q.uid}')"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15 font-mono text-sm w-48 sm:w-56" />
+            <button onclick="handlePracticeCheck('${q.uid}')" class="px-4 py-2 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm transition">
+              Check
+            </button>
+            <button onclick="togglePanel('hint-${q.uid}')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold text-xs transition">
+              Hint
+            </button>
+            <button onclick="togglePanel('sol-${q.uid}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
+              Show Solution
+            </button>
+          </div>
+
+          <!-- Feedback Message -->
+          <div id="feedback-${q.uid}" class="hidden mt-3 text-sm font-bold"></div>
+
+          <!-- Hint Box -->
+          <div id="hint-${q.uid}" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            <strong>💡 Hint:</strong> ${q.hint}
+          </div>
+
+          <!-- Worked Solution Box -->
+          <div id="sol-${q.uid}" class="hidden mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-crimson mb-1">Worked Solution</div>
+            ${q.worked}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function togglePanel(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function handlePracticeCheck(uid) {
+      const q = state.questions.find(item => item.uid === uid);
+      if (!q) return;
+      const inputEl = document.getElementById(`input-${uid}`);
+      const fbEl = document.getElementById(`feedback-${uid}`);
+      const cardEl = document.getElementById(`card-${uid}`);
+
+      const isCorrect = checkUserAnswer(q, inputEl.value);
+      fbEl.classList.remove('hidden');
+
+      if (isCorrect) {
+        fbEl.className = 'mt-3 text-sm font-bold text-emerald-700 flex items-center gap-1.5';
+        fbEl.innerHTML = `✅ Correct! Well done.`;
+        cardEl.classList.remove('border-slate-200', 'border-rose-300');
+        cardEl.classList.add('border-emerald-400', 'bg-emerald-50/15');
+        if (!q._scored) { q._scored = true; recordAttempt(true); }
+      } else {
+        fbEl.className = 'mt-3 text-sm font-bold text-crimson flex items-center gap-1.5';
+        fbEl.innerHTML = `❌ Not quite — check the Hint or Worked Solution and try again.`;
+        cardEl.classList.remove('border-slate-200', 'border-emerald-400');
+        cardEl.classList.add('border-rose-300');
+        if (!q._scored) { q._scored = true; recordAttempt(false); }
+      }
+    }
+
+    // =========================================================================
+    // 8. MODE 2: INFINITE RAPID DRILL
+    // =========================================================================
+    function loadNextDrillQuestion() {
+      state.drillQuestion = generateQuestion(state.selectedTopic, state.selectedSubtopic, state.selectedBge);
+      const q = state.drillQuestion;
+      const mount = document.getElementById('drillCardMount');
+
+      mount.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">${q.topicName} › ${q.subtopicName}</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${bgeBadgeClasses(q.bge)}">${bgeBadgeText(q.bge)}</span>
+          </div>
+
+          <div class="text-lg font-medium text-slate-900 py-2">
+            ${q.prompt}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" id="drillInput" placeholder="${q.placeholder}" autofocus
+              onkeydown="if(event.key==='Enter') submitDrillAnswer()"
+              class="px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:outline-none focus:border-crimson font-mono text-base w-56" />
+            <button onclick="submitDrillAnswer()" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm transition">
+              Check Answer
+            </button>
+            <button onclick="loadNextDrillQuestion()" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-dark text-crimson-dark font-bold text-sm transition">
+              Skip →
+            </button>
+          </div>
+
+          <div id="drillFeedback" class="hidden p-4 rounded-xl text-sm"></div>
+        </div>
+      `;
+    }
+
+    function submitDrillAnswer() {
+      const q = state.drillQuestion;
+      const input = document.getElementById('drillInput');
+      const fb = document.getElementById('drillFeedback');
+      const isCorrect = checkUserAnswer(q, input.value);
+
+      if (!q._scored) {
+        q._scored = true;
+        recordAttempt(isCorrect);
+      }
+
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm space-y-2';
+        fb.innerHTML = `
+          <div class="font-extrabold">✅ Spot on! Answer: ${q.answer}</div>
+          <button onclick="loadNextDrillQuestion()" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700 transition">Next Question →</button>
+        `;
+      } else {
+        fb.className = 'p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm space-y-2';
+        fb.innerHTML = `
+          <div class="font-extrabold">❌ Incorrect. Correct answer: ${q.answer}</div>
+          <div class="text-xs text-slate-700">${q.worked}</div>
+          <button onclick="loadNextDrillQuestion()" class="px-4 py-1.5 rounded-lg bg-crimson text-white font-bold text-xs hover:bg-crimson-dark transition">Next Question →</button>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 9. MODE 3: 40-MARK BLOCK TEST
+    // =========================================================================
+    function startNewBlockTest() {
+      state.testQuestions = [];
+      document.getElementById('testResultBanner').classList.add('hidden');
+      const activeList = getActiveTopics();
+      for (let i = 0; i < 20; i++) {
+        const topic = activeList[i % activeList.length];
+        const bge = i < 12 ? 'Third Level' : 'Fourth Level';
+        state.testQuestions.push(generateQuestion(topic.id, 'ALL', bge));
+      }
+      renderBlockTest();
+    }
+
+    function renderBlockTest() {
+      const container = document.getElementById('testQuestionsContainer');
+      container.innerHTML = state.testQuestions.map((q, idx) => `
+        <div id="tcard-${q.uid}" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-crimson text-white font-extrabold text-xs">Question ${idx + 1}</span>
+              <span class="text-xs font-semibold text-slate-500">${q.topicName}</span>
+            </div>
+            <span class="text-xs font-extrabold text-crimson-dark bg-gold/40 px-2.5 py-0.5 rounded-full">[2 marks]</span>
+          </div>
+          <div class="text-base text-slate-800 mb-3">${q.prompt}</div>
+          <div class="flex items-center gap-3">
+            <input type="text" id="tinput-${q.uid}" placeholder="${q.placeholder}"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-crimson font-mono text-sm w-56" />
+            <span id="tmark-${q.uid}" class="text-xs font-extrabold"></span>
+          </div>
+          <div id="tsol-${q.uid}" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong>Answer: ${q.answer}</strong> — ${q.worked}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function gradeBlockTest() {
+      let totalMarks = 0;
+      state.testQuestions.forEach(q => {
+        const val = document.getElementById(`tinput-${q.uid}`).value;
+        const ok = checkUserAnswer(q, val);
+        const markEl = document.getElementById(`tmark-${q.uid}`);
+        const cardEl = document.getElementById(`tcard-${q.uid}`);
+        document.getElementById(`tsol-${q.uid}`).classList.remove('hidden');
+
+        if (ok) {
+          totalMarks += 2;
+          markEl.textContent = '✅ 2 / 2 marks';
+          markEl.className = 'text-xs font-extrabold text-emerald-700';
+          cardEl.classList.add('border-emerald-400');
+        } else {
+          markEl.textContent = '❌ 0 / 2 marks';
+          markEl.className = 'text-xs font-extrabold text-crimson';
+          cardEl.classList.add('border-rose-300');
+        }
+      });
+
+      const pct = Math.round((totalMarks / 40) * 100);
+      document.getElementById('testScoreMarks').textContent = totalMarks;
+      document.getElementById('testScorePct').textContent = pct + '%';
+      document.getElementById('testFeedbackText').textContent =
+        pct >= 75 ? 'Brilliant S3B Block Test score! You are showing strong Level 4 / Nat 5 Applications potential.' :
+        pct >= 50 ? 'Solid progress! Check the worked solutions below to polish any tricky areas.' :
+        'Good revision practice! Use Topic Practice to strengthen highlighted topics before your block test.';
+
+      const banner = document.getElementById('testResultBanner');
+      banner.classList.remove('hidden');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // =========================================================================
+    // 10. MODE 4: PUPIL SELF-ASSESSMENT CHECKLIST
+    // =========================================================================
+    function setSubtopicConfidence(subtopicId, level) {
+      if (state.checklist[subtopicId] === level) {
+        delete state.checklist[subtopicId];
+      } else {
+        state.checklist[subtopicId] = level;
+      }
+      saveChecklist();
+      renderChecklistView();
+    }
+
+    function practiceFromChecklist(topicId, subtopicId) {
+      if (!state.visibleTopics.includes(topicId)) {
+        state.visibleTopics.push(topicId);
+        saveVisibleTopics();
+      }
+      state.selectedTopic = topicId;
+      state.selectedSubtopic = subtopicId;
+      renderSidebar();
+      updateHeaderBreadcrumbs();
+      switchMode('practice');
+      generateFreshSet();
+    }
+
+    function updateChecklistSummaryCounters() {
+      const onlyActive = document.getElementById('checklistFilterHiddenToggle')?.checked ?? true;
+      const list = onlyActive ? getActiveTopics() : CURRICULUM;
+      let confident = 0, developing = 0, practice = 0, unrated = 0;
+
+      list.forEach(t => {
+        t.subtopics.forEach(s => {
+          const r = state.checklist[s.id];
+          if (r === 'confident') confident++;
+          else if (r === 'developing') developing++;
+          else if (r === 'practice') practice++;
+          else unrated++;
+        });
+      });
+
+      const totalRated = Object.keys(state.checklist).length;
+      const badge = document.getElementById('checklistBadgeCount');
+      if (badge) badge.textContent = totalRated;
+
+      if (document.getElementById('count-confident')) {
+        document.getElementById('count-confident').textContent = confident;
+        document.getElementById('count-developing').textContent = developing;
+        document.getElementById('count-practice').textContent = practice;
+        document.getElementById('count-unrated').textContent = unrated;
+      }
+    }
+
+    function renderChecklistView() {
+      updateChecklistSummaryCounters();
+      const onlyActive = document.getElementById('checklistFilterHiddenToggle')?.checked ?? true;
+      const list = onlyActive ? getActiveTopics() : CURRICULUM;
+      const container = document.getElementById('checklistTopicsContainer');
+
+      container.innerHTML = list.map(topic => {
+        const rows = topic.subtopics.map(sub => {
+          const rating = state.checklist[sub.id] || '';
+          return `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-3 px-4 border-t border-slate-100 hover:bg-slate-50/70 transition">
+              <div class="font-medium text-sm text-slate-800">${sub.name}</div>
+              <div class="flex flex-wrap items-center gap-1.5 no-print">
+                <button onclick="setSubtopicConfidence('${sub.id}', 'confident')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${rating === 'confident' ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs' : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400'}">
+                  🟢 Confident
+                </button>
+                <button onclick="setSubtopicConfidence('${sub.id}', 'developing')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${rating === 'developing' ? 'bg-amber-500 text-white border-amber-500 shadow-2xs' : 'bg-white text-slate-600 border-slate-200 hover:border-amber-400'}">
+                  🟡 Getting There
+                </button>
+                <button onclick="setSubtopicConfidence('${sub.id}', 'practice')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${rating === 'practice' ? 'bg-crimson text-white border-crimson shadow-2xs' : 'bg-white text-slate-600 border-slate-200 hover:border-crimson'}">
+                  🔴 Need More Practice
+                </button>
+                <button onclick="practiceFromChecklist('${topic.id}', '${sub.id}')"
+                  class="ml-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-gold/40 hover:bg-gold text-crimson-dark transition" title="Generate practice questions for this skill">
+                  Practise →
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-break">
+            <div class="px-4 py-3 bg-slate-50 flex items-center justify-between">
+              <div class="flex items-center gap-2 font-extrabold text-sm text-slate-900">
+                <span>${topic.icon}</span>
+                <span>${topic.name}</span>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${topic.coveredSoFar ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                ${topic.coveredSoFar ? 'Covered So Far' : 'After Block Test'}
+              </span>
+            </div>
+            <div>${rows}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. VIEW SWITCHING & MOBILE SIDEBAR
+    // =========================================================================
+    function switchMode(mode) {
+      state.mode = mode;
+      ['practice', 'drill', 'test', 'checklist'].forEach(m => {
+        const view = document.getElementById(`view-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        if (m === mode) {
+          view.classList.remove('hidden');
+          tab.className = 'px-3 py-1.5 rounded-lg bg-gold text-crimson-dark font-bold shadow transition flex items-center gap-1.5';
+        } else {
+          view.classList.add('hidden');
+          tab.className = 'px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition flex items-center gap-1.5';
+        }
+      });
+
+      if (mode === 'drill' && !state.drillQuestion) loadNextDrillQuestion();
+      if (mode === 'test' && state.testQuestions.length === 0) startNewBlockTest();
+      if (mode === 'checklist') renderChecklistView();
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.remove('hidden');
+    });
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+    document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+    // =========================================================================
+    // 12. INITIALISE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSidebar();
+      updateHeaderBreadcrumbs();
+      updateChecklistSummaryCounters();
+      generateFreshSet();
+    });
+  </script>
+</body>
+</html>

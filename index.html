@@ -49,16 +49,10 @@
       margin-top: auto;
     }
 
-    #visitor-counter .goatcounter-visit-count {
-      border: 1.5px solid #EAB932 !important;
-      background-color: #FEF2F2 !important;
+    #visitor-counter > div,
+    #visitor-counter * {
+      font-family: 'Inter', sans-serif !important;
       color: #990000 !important;
-      border-radius: 10px;
-      padding: 4px 14px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      display: inline-block;
     }
 
     @media print {
@@ -281,7 +275,13 @@
     var t = setInterval(function() {
       if (window.goatcounter && window.goatcounter.visit_count) {
         clearInterval(t);
-        window.goatcounter.visit_count({append: '#visitor-counter', path: 'TOTAL'});
+        window.goatcounter.visit_count({
+          append: '#visitor-counter',
+          path: 'TOTAL',
+          type: 'html',
+          no_branding: true,
+          style: 'border: 1.5px solid #EAB932; background: #FEF2F2; color: #990000; border-radius: 9999px; padding: 3px 14px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 700;'
+        });
       }
     }, 100);
   </script>

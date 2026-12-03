@@ -49,12 +49,6 @@
       margin-top: auto;
     }
 
-    #visitor-counter > div,
-    #visitor-counter * {
-      font-family: 'Inter', sans-serif !important;
-      color: #990000 !important;
-    }
-
     @media print {
       .no-print { display: none !important; }
     }
@@ -268,22 +262,31 @@
   <!-- PERSISTENT FOOTER -->
   <footer class="app-footer">
     <div>PHS | acamapps 2026 | v1.0</div>
-    <div id="visitor-counter" class="no-print mt-2 flex justify-center"></div>
+    <div id="visitor-counter" class="no-print mt-2 hidden justify-center">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-crimson-50 text-crimson border border-gold text-xs font-bold shadow-2xs">
+        <span>Total Portal Views:</span>
+        <span id="visitor-count-value" class="font-mono font-extrabold">—</span>
+      </span>
+    </div>
   </footer>
 
   <script>
-    var t = setInterval(function() {
-      if (window.goatcounter && window.goatcounter.visit_count) {
-        clearInterval(t);
-        window.goatcounter.visit_count({
-          append: '#visitor-counter',
-          path: 'TOTAL',
-          type: 'html',
-          no_branding: true,
-          style: 'border: 1.5px solid #EAB932; background: #FEF2F2; color: #990000; border-radius: 9999px; padding: 3px 14px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 700;'
-        });
-      }
-    }, 100);
+    fetch('https://acamapps.goatcounter.com/counter/TOTAL.json')
+      .then(function(response) {
+        if (!response.ok) throw new Error('Counter unavailable');
+        return response.json();
+      })
+      .then(function(data) {
+        if (data && data.count) {
+          document.getElementById('visitor-count-value').textContent = data.count;
+          var badge = document.getElementById('visitor-counter');
+          badge.classList.remove('hidden');
+          badge.classList.add('flex');
+        }
+      })
+      .catch(function() {
+        // Silently keep badge hidden if blocked or offline
+      });
   </script>
 
 </body>

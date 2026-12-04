@@ -79,7 +79,21 @@
 
   <!-- SHARED PHS TOP HEADER BAR -->
   <header class="bg-crimson text-white shadow-md sticky top-0 z-30 border-b-4 border-gold">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+    <!-- Shared PHS Portal Top Strip -->
+    <div class="bg-crimson-dark border-b border-white/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-bold text-amber-200 tracking-wide">PHS Mathematics Portal</span>
+        <nav class="flex flex-wrap items-center gap-1 font-semibold">
+          <a href="index.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Home</a>
+          <a href="bge.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">BGE (S1–S3)</a>
+          <a href="senior.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Senior (S4–S6)</a>
+          <a href="resources.html" class="px-2.5 py-1 rounded-md bg-gold text-crimson-dark font-extrabold shadow-xs">Resources</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Symmetry Studio Header -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <!-- PHS Symmetry Emblem -->
         <div class="w-10 h-10 rounded-xl bg-gold text-crimson-dark flex items-center justify-center shadow-inner border-2 border-white shrink-0">
@@ -100,15 +114,7 @@
         </div>
       </div>
 
-      <!-- Shared PHS Portal Navigation -->
-      <nav class="flex flex-wrap items-center gap-1 font-semibold">
-        <a href="index.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Home</a>
-        <a href="bge.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">BGE (S1–S3)</a>
-        <a href="senior.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Senior (S4–6)</a>
-        <a href="resources.html" class="px-2.5 py-1 rounded-md bg-gold text-crimson-dark font-extrabold shadow-xs">Resources</a>
-      </nav>
-
-      <!-- Score, Streak & Save Card Controls -->
+      <!-- Score, Streak, Save Card & Back Controls -->
       <div class="flex flex-wrap items-center gap-2">
         <div class="flex items-center gap-1.5 bg-crimson-dark/90 border border-white/20 px-2.5 py-1.5 rounded-xl text-xs">
           <span class="font-semibold text-amber-100">Score:</span>
@@ -124,6 +130,10 @@
           </svg>
           <span class="hidden md:inline">Save Card</span>
         </button>
+
+        <a href="resources.html" class="px-3.5 py-1.5 rounded-xl bg-crimson-dark hover:bg-white/15 border border-white/20 text-xs font-bold text-amber-200 transition">
+          ← Resources
+        </a>
       </div>
     </div>
 

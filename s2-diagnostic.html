@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S2 Mathematics Diagnostic Check | PHS</title>
+  <!-- Custom PHS Crimson, Gold & White Coordinate/Maths SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23990000'/%3E%3Cpath d='M12 32h40M32 12v40' stroke='%23FFFFFF' stroke-opacity='0.45' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='5.5' fill='%23EAB932' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ctext x='15' y='52' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3E%CF%80%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            crimson: {
+              DEFAULT: '#990000',
+              dark: '#720000',
+              light: '#B91C1C',
+              50: '#FEF2F2'
+            },
+            gold: {
+              DEFAULT: '#EAB932',
+              dark: '#C99A18',
+              light: '#FEF9C3',
+              text: '#785600'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script data-goatcounter="https://acamapps.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+    .app-footer {
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #5A5A5A;
+      background: #FFFFFF;
+      border-top: 2px solid #EAB932;
+      margin-top: auto;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-[#FAFAFA] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP HEADER BAR (PHS Crimson, Gold & Crisp White) -->
+  <header class="bg-crimson text-white shadow-md sticky top-0 z-30 border-b-4 border-gold no-print">
+    <!-- Shared PHS Portal Top Strip -->
+    <div class="bg-crimson-dark border-b border-white/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-bold text-amber-200 tracking-wide">PHS Mathematics Portal</span>
+        <nav class="flex flex-wrap items-center gap-1 font-semibold">
+          <a href="index.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Home</a>
+          <a href="bge.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">BGE (S1–S3)</a>
+          <a href="senior.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Senior (S4–S6)</a>
+          <a href="resources.html" class="px-2.5 py-1 rounded-md bg-gold text-crimson-dark font-extrabold shadow-xs">Resources</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Diagnostic Header -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-xl shadow-inner border-2 border-white">
+          🎯
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">S2 Mathematics Diagnostic Check</h1>
+          <p class="text-xs text-amber-200 font-semibold">PHS • Curriculum for Excellence (Third / Fourth Level) • Self-Evaluation Tool</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="toggle-jotter-btn" onclick="toggleJotter()" class="hidden px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white transition items-center gap-1.5">
+          <span>📝</span>
+          <span>Rough Jotter</span>
+        </button>
+        <a href="resources.html" class="px-3.5 py-1.5 rounded-xl bg-crimson-dark hover:bg-white/15 border border-white/20 text-xs font-bold text-amber-200 transition">
+          ← Back to Resources
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ==================== VIEW 1: START / ONBOARDING SCREEN ==================== -->
+    <section id="view-start" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-t-4 border-t-crimson">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-crimson-dark border-2 border-gold font-extrabold text-xs uppercase tracking-wider shadow-xs">
+              <span>⚠️ FOR S2 ASSESSMENT &amp; BLOCK TEST REVISION ⚠️</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Check Your S2 Maths Strengths &amp; Focus Areas
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Work through this interactive non-calculator check at your own pace. Every attempt generates <strong>brand-new questions</strong> across all 12 S2 subtopics—giving you a personalised <strong>Red / Amber / Green</strong> breakdown and targeted practice on the exact areas you need to revise before your S2 Block Test.
+            </p>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5 shrink-0 lg:w-72 space-y-2 text-xs text-slate-700">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">Before You Begin</div>
+            <div class="flex items-start gap-2"><span class="font-bold text-crimson">1.</span><span>Have a <strong>jotter and pencil</strong> ready (or use the built-in Rough Jotter).</span></div>
+            <div class="flex items-start gap-2"><span class="font-bold text-crimson">2.</span><span><strong>No calculators</strong> are allowed (use <strong>π = 3.14</strong> where needed).</span></div>
+            <div class="flex items-start gap-2"><span class="font-bold text-crimson">3.</span><span>Answer honestly—finding gaps now helps you fix them before the test!</span></div>
+          </div>
+        </div>
+
+        <!-- Pupil Details & Mode Selection -->
+        <div class="mt-8 pt-6 border-t border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <div class="md:col-span-4">
+            <label for="pupil-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Your Name (Optional)</label>
+            <input id="pupil-name" type="text" placeholder="e.g. Isla MacLeod" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-crimson focus:ring-2 focus:ring-crimson/20 outline-none text-sm font-medium" />
+          </div>
+          <div class="md:col-span-3">
+            <label for="pupil-class" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Class (Optional)</label>
+            <input id="pupil-class" type="text" placeholder="e.g. 2M1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-crimson focus:ring-2 focus:ring-crimson/20 outline-none text-sm font-medium" />
+          </div>
+          <div class="md:col-span-5 flex flex-col sm:flex-row gap-3">
+            <button onclick="startDiagnostic('full')" class="flex-1 py-3 px-4 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-sm transition flex flex-col items-center justify-center">
+              <span>Start Full Diagnostic</span>
+              <span class="text-[11px] font-semibold text-amber-200">24 Fresh Questions (2 per subtopic)</span>
+            </button>
+            <button onclick="startDiagnostic('quick')" class="flex-1 py-3 px-4 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-crimson-dark border border-amber-300 font-bold text-sm transition flex flex-col items-center justify-center">
+              <span>Quick Check</span>
+              <span class="text-[11px] font-semibold text-amber-900">12 Fresh Questions (1 per subtopic)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Curriculum Strands & 12 Subtopics Preview -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">Topics &amp; Subtopics Assessed (12 Subtopics)</h3>
+          <span class="text-xs font-semibold text-slate-500">Dynamic Question Engine • Fresh numbers every attempt</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">1. Number &amp; Percentages</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Integers &amp; negative numbers</li>
+              <li>• Fractions of quantities &amp; mixed ops</li>
+              <li>• Percentages &amp; percentage change</li>
+              <li>• Ratio &amp; direct proportion</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">2. Algebra &amp; Equations</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Simplifying &amp; expanding brackets</li>
+              <li>• Solving equations (with brackets)</li>
+              <li>• Formula substitution &amp; sequences</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">3. 2D &amp; 3D Measurement</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Area of triangles, parallelograms &amp; kites</li>
+              <li>• Circle circumference &amp; area (π = 3.14)</li>
+              <li>• Volume of cuboids &amp; prisms</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">4. Angles &amp; Statistics</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Triangle, quad &amp; parallel line angles</li>
+              <li>• Mean, median, range &amp; probability</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE QUIZ SCREEN ==================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Progress & Top Strip -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          <div class="flex items-center gap-2">
+            <span id="quiz-mode-badge" class="px-2.5 py-1 rounded-full bg-crimson text-white uppercase tracking-wider text-[11px]">Full Diagnostic</span>
+            <span id="quiz-strand-label" class="text-crimson font-extrabold">Number &amp; Percentages</span>
+            <span class="text-slate-300">•</span>
+            <span id="quiz-subtopic-label" class="text-slate-600">Integers &amp; Negative Numbers</span>
+          </div>
+          <div class="font-mono text-slate-700">
+            Question <span id="q-current-num" class="text-crimson font-extrabold">1</span> of <span id="q-total-num">24</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-crimson to-gold transition-all duration-300" style="width: 4%"></div>
+        </div>
+      </div>
+
+      <!-- Main Workspace: Question Card + Optional Rough Jotter -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Container -->
+        <div id="question-col" class="lg:col-span-12 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-t-4 border-t-crimson space-y-6">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span id="q-number-pill" class="inline-flex items-center px-3 py-1 rounded-lg bg-amber-100 text-crimson-dark font-extrabold text-xs">Question 1</span>
+              <span id="q-hint-tag" class="text-xs font-semibold text-slate-400">Non-Calculator</span>
+            </div>
+            <h3 id="q-prompt" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug pt-1"></h3>
+            <p id="q-subtext" class="text-sm text-slate-600 hidden"></p>
+          </div>
+
+          <!-- Dynamic Visual / Diagram Area -->
+          <div id="q-visual-container" class="hidden flex justify-center bg-slate-50 rounded-2xl p-4 border border-slate-200"></div>
+
+          <!-- Answer Input Area (MCQ, Numeric/Text) -->
+          <div id="q-answer-area" class="space-y-3"></div>
+
+          <!-- Footer Controls -->
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition disabled:opacity-40 disabled:pointer-events-none">
+              ← Previous
+            </button>
+
+            <div class="flex items-center gap-2.5">
+              <button id="btn-skip" onclick="nextQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-500 font-semibold text-xs sm:text-sm transition">
+                Skip for now
+              </button>
+              <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                Next Question →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Rough Jotter Panel -->
+        <aside id="jotter-panel" class="hidden lg:col-span-4 bg-white rounded-2xl p-5 shadow-sm border-2 border-gold space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span>📝</span>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-crimson">Rough Working Jotter</h4>
+            </div>
+            <button onclick="document.getElementById('jotter-textarea').value=''" class="text-xs font-bold text-slate-400 hover:text-crimson">Clear</button>
+          </div>
+          <p class="text-[11px] text-slate-500">Use this space to balance equations, find common denominators, or write area/volume formulae.</p>
+          <textarea id="jotter-textarea" rows="12" placeholder="Write your rough working here..." class="w-full p-3 rounded-xl bg-amber-50/40 border border-slate-200 font-mono text-xs text-slate-800 focus:outline-none focus:border-crimson resize-y"></textarea>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: DIAGNOSTIC REPORT & ACTION PLAN ==================== -->
+    <section id="view-results" class="hidden space-y-6">
+      <!-- Summary Header Card -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-t-4 border-t-crimson print-card">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-crimson-dark border border-amber-300 font-extrabold text-xs uppercase tracking-wider">
+              <span>📊 Personalised Diagnostic Profile</span>
+            </div>
+            <h2 id="res-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Diagnostic Results
+            </h2>
+            <p id="res-subheading" class="text-sm text-slate-600"></p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-slate-50 px-5 py-4 rounded-2xl border border-slate-200 shrink-0">
+            <div class="text-center">
+              <div id="res-score-big" class="text-3xl font-extrabold text-crimson font-mono">0/24</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Overall Score</div>
+            </div>
+            <div class="h-10 w-px bg-slate-200"></div>
+            <div class="text-center">
+              <div id="res-pct-big" class="text-3xl font-extrabold text-slate-800 font-mono">0%</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Accuracy</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btn-practice-focus" onclick="startFocusPractice()" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2">
+              <span>🎯</span>
+              <span>Practice My Focus Areas</span>
+            </button>
+            <button onclick="startDiagnostic(currentMode)" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-crimson-dark border border-amber-300 font-bold text-xs sm:text-sm transition">
+              🔄 Take Fresh Diagnostic
+            </button>
+          </div>
+
+          <button onclick="window.print()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+            <span>🖨️</span>
+            <span>Print / Save PDF Report</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RAG Subtopic Breakdown Grid (Strong / Developing / Priority Focus) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- RED: Priority Focus -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-rose-600 space-y-3 print-card">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-rose-700 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🔴</span> Priority Focus Areas
+            </h3>
+            <span id="count-red" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">0</span>
+          </div>
+          <p class="text-xs text-slate-500">Subtopics scoring under 50%. Revise these first before your S2 Block Test.</p>
+          <div id="list-red" class="space-y-2.5"></div>
+        </div>
+
+        <!-- AMBER: Developing -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-amber-500 space-y-3 print-card">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-amber-800 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🟡</span> Developing / Nearly There
+            </h3>
+            <span id="count-amber" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-xs">0</span>
+          </div>
+          <p class="text-xs text-slate-500">Subtopics scoring 50%–79%. You know the basics—practise avoiding small slips.</p>
+          <div id="list-amber" class="space-y-2.5"></div>
+        </div>
+
+        <!-- GREEN: Strong & Secure -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-emerald-600 space-y-3 print-card">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🟢</span> Strong &amp; Secure
+            </h3>
+            <span id="count-green" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">0</span>
+          </div>
+          <p class="text-xs text-slate-500">Subtopics scoring 80%–100%. Great work—keep these sharp with quick starters.</p>
+          <div id="list-green" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Question-by-Question Review Accordion -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-slate-900">Question-by-Question Review &amp; Worked Solutions</h3>
+          <div class="flex items-center gap-2 text-xs font-bold no-print">
+            <button onclick="filterReview('all')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">All</button>
+            <button onclick="filterReview('wrong')" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700">Incorrect Only</button>
+          </div>
+        </div>
+        <div id="review-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PERSISTENT FOOTER -->
+  <footer class="app-footer no-print">
+    PHS | acamapps 2026 | v1.0
+  </footer>
+
+  <!-- ==================== JAVASCRIPT: S2 DYNAMIC QUESTION ENGINE & DIAGNOSTIC LOGIC ==================== -->
+  <script>
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const shuffle = (arr) => {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+
+    // 12 S2 Curriculum Subtopics Metadata
+    const SUBTOPICS = [
+      {
+        id: 's2_integers',
+        strand: 'Number & Percentages',
+        name: 'Integers & Negative Numbers',
+        tip: 'Use a vertical thermometer number line: adding a negative moves down, subtracting a negative moves up. Unlike signs multiply/divide to give a negative.'
+      },
+      {
+        id: 's2_fractions',
+        strand: 'Number & Percentages',
+        name: 'Fractions of Quantities & Operations',
+        tip: 'To find a fraction of an amount, divide by the denominator (bottom) and multiply by the numerator (top). Make denominators equal before adding or subtracting.'
+      },
+      {
+        id: 's2_percentages',
+        strand: 'Number & Percentages',
+        name: 'Percentages & Percentage Change',
+        tip: 'Build percentages from 10% (÷ 10), 5% (half of 10%), and 1% (÷ 100). Add on for an increase; subtract for a discount.'
+      },
+      {
+        id: 's2_ratio',
+        strand: 'Number & Percentages',
+        name: 'Ratio & Direct Proportion',
+        tip: 'Simplify ratios by dividing both sides by their highest common factor. For sharing in a ratio, add the parts first to find the value of 1 share.'
+      },
+      {
+        id: 's2_alg_simplify',
+        strand: 'Algebra & Equations',
+        name: 'Simplifying Expressions & Expanding Brackets',
+        tip: 'Collect like terms carefully (keep the sign in front of each term). Multiply every term inside a bracket by the term outside.'
+      },
+      {
+        id: 's2_alg_equations',
+        strand: 'Algebra & Equations',
+        name: 'Solving Linear Equations',
+        tip: 'Expand any brackets first, gather variable terms on one side and numbers on the other using inverse operations, then divide.'
+      },
+      {
+        id: 's2_alg_patterns',
+        strand: 'Algebra & Equations',
+        name: 'Formula Substitution & Linear Patterns',
+        tip: 'Substitute values inside brackets (especially negative numbers) and follow BODMAS. For linear sequences, check the constant step difference.'
+      },
+      {
+        id: 's2_area_2d',
+        strand: '2D & 3D Measurement',
+        name: 'Area of Triangles, Parallelograms & Kites',
+        tip: 'Triangle: A = ½ × base × height. Parallelogram: A = base × vertical height. Kite/Rhombus: A = ½ × d₁ × d₂.'
+      },
+      {
+        id: 's2_circles',
+        strand: '2D & 3D Measurement',
+        name: 'Circle Circumference & Area (π = 3.14)',
+        tip: 'Use C = πd for circumference and A = πr² for area. Always check whether the question gives the radius r or full diameter d = 2r!'
+      },
+      {
+        id: 's2_volume',
+        strand: '2D & 3D Measurement',
+        name: 'Volume of Cuboids & Triangular Prisms',
+        tip: 'Cuboid: V = l × b × h. Triangular prism: find the triangle cross-section area first (½bh), then multiply by the prism length.'
+      },
+      {
+        id: 's2_angles',
+        strand: 'Geometry & Statistics',
+        name: 'Angles in Triangles, Quads & Parallel Lines',
+        tip: 'Angles in a triangle = 180°, quadrilateral = 360°. Look for F-angles (corresponding, equal), Z-angles (alternate, equal), and vertically opposite angles.'
+      },
+      {
+        id: 's2_stats_prob',
+        strand: 'Geometry & Statistics',
+        name: 'Averages, Range & Probability',
+        tip: 'Mean = total ÷ count. Median = middle value when ordered from smallest to largest. Range = highest − lowest. Probability = favourable ÷ total outcomes.'
+      }
+    ];
+
+    // Dynamic Question Generators (2 distinct variants per subtopic = 24 fresh questions)
+    function generateQuestionForSubtopic(subtopicId, variantIdx) {
+      switch (subtopicId) {
+        // 1. Integers & Negative Numbers
+        case 's2_integers': {
+          if (variantIdx === 0) {
+            const start = randInt(-12, -3);
+            const rise = randInt(8, 17);
+            const drop = randInt(5, 11);
+            const ans = start + rise - drop;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: '°C',
+              prompt: `At midnight in Aviemore, the temperature was ${start}°C. By midday it rose by ${rise}°C, then dropped by ${drop}°C that evening. What was the evening temperature?`,
+              placeholder: 'e.g. -2',
+              answer: String(ans),
+              altAnswers: [`${ans}°C`],
+              explanation: `${start} + ${rise} = ${start + rise}°C; then ${start + rise} − ${drop} = ${ans}°C.`
+            };
+          } else {
+            const a = -randInt(4, 9);
+            const b = randInt(3, 7);
+            const c = -randInt(6, 15);
+            const ans = a * b - c;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Calculate:   (${a}) × ${b} − (${c})`,
+              placeholder: 'Enter integer',
+              answer: String(ans),
+              explanation: `(${a}) × ${b} = ${a * b}. Subtracting (${c}) is the same as adding ${Math.abs(c)}: ${a * b} + ${Math.abs(c)} = ${ans}.`
+            };
+          }
+        }
+
+        // 2. Fractions of Quantities & Operations
+        case 's2_fractions': {
+          if (variantIdx === 0) {
+            const den = pick([5, 6, 7, 8, 9]);
+            const num = randInt(2, den - 1);
+            const unitVal = randInt(12, 28);
+            const total = den * unitVal;
+            const ans = num * unitVal;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Calculate  ${num}/${den}  of  ${total}.`,
+              placeholder: 'Enter number',
+              answer: String(ans),
+              explanation: `1/${den} of ${total} = ${total} ÷ ${den} = ${unitVal}. Multiply by ${num}: ${unitVal} × ${num} = ${ans}.`
+            };
+          } else {
+            const cases = [
+              { q: '2/3 + 1/4', ans: '11/12', opts: ['11/12', '3/7', '8/12', '3/12'], exp: 'Common denominator 12: 8/12 + 3/12 = 11/12.' },
+              { q: '3/4 − 1/3', ans: '5/12', opts: ['5/12', '2/1', '4/12', '2/7'], exp: 'Common denominator 12: 9/12 − 4/12 = 5/12.' },
+              { q: '4/5 − 1/2', ans: '3/10', opts: ['3/10', '3/3', '5/10', '3/7'], exp: 'Common denominator 10: 8/10 − 5/10 = 3/10.' },
+              { q: '3/5 + 3/10', ans: '9/10', opts: ['9/10', '6/15', '6/10', '3/5'], exp: 'Common denominator 10: 6/10 + 3/10 = 9/10.' }
+            ];
+            const item = pick(cases);
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `Evaluate:   ${item.q}`,
+              options: shuffle(item.opts),
+              answer: item.ans,
+              explanation: item.exp
+            };
+          }
+        }
+
+        // 3. Percentages & Percentage Change
+        case 's2_percentages': {
+          if (variantIdx === 0) {
+            const pct = pick([15, 25, 35, 45, 65]);
+            const base = pick([120, 160, 240, 320, 440]);
+            const ans = (pct / 100) * base;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Calculate ${pct}% of ${base}.`,
+              placeholder: 'Enter number',
+              answer: String(ans),
+              explanation: `10% of ${base} = ${base / 10} and 5% = ${base / 20}. Combining these gives ${pct}% of ${base} = ${ans}.`
+            };
+          } else {
+            const orig = pick([40, 60, 80, 120, 140]);
+            const discPct = pick([15, 20, 25, 30]);
+            const saving = (orig * discPct) / 100;
+            const sale = orig - saving;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prefix: '£',
+              prompt: `A pair of trainers normally costs £${orig}. In a sale, the price is reduced by ${discPct}%. Calculate the sale price.`,
+              placeholder: 'e.g. 64',
+              answer: String(sale),
+              altAnswers: [`£${sale}`, sale.toFixed(2)],
+              explanation: `${discPct}% of £${orig} = £${saving}. Sale price = £${orig} − £${saving} = £${sale}.`
+            };
+          }
+        }
+
+        // 4. Ratio & Direct Proportion
+        case 's2_ratio': {
+          if (variantIdx === 0) {
+            const k = randInt(4, 9);
+            const a = pick([2, 3, 5]) * k;
+            const b = pick([4, 7, 8]) * k;
+            const g = (function gcd(x, y) { return y === 0 ? x : gcd(y, x % y); })(a, b);
+            const ans = `${a / g} : ${b / g}`;
+            const wrong1 = `${a / 2} : ${b / 2}`;
+            const wrong2 = `${b / g} : ${a / g}`;
+            const wrong3 = `1 : ${Math.round(b / a)}`;
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `Write the ratio  ${a} : ${b}  in its simplest form.`,
+              options: shuffle([ans, wrong1, wrong2, wrong3]),
+              answer: ans,
+              explanation: `Divide both numbers by their highest common factor (${g}): ${a} ÷ ${g} = ${a / g} and ${b} ÷ ${g} = ${b / g} → ${ans}.`
+            };
+          } else {
+            const r1 = pick([2, 3, 4]);
+            const r2 = pick([3, 5, 7]);
+            const shareVal = randInt(8, 16);
+            const total = (r1 + r2) * shareVal;
+            const ans = r2 * shareVal;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prefix: '£',
+              prompt: `A prize of £${total} is shared between Liam and Maya in the ratio ${r1} : ${r2}. How much does Maya receive?`,
+              placeholder: 'Enter amount',
+              answer: String(ans),
+              altAnswers: [`£${ans}`],
+              explanation: `Total parts = ${r1} + ${r2} = ${r1 + r2}. One share = £${total} ÷ ${r1 + r2} = £${shareVal}. Maya gets ${r2} × £${shareVal} = £${ans}.`
+            };
+          }
+        }
+
+        // 5. Simplifying Expressions & Expanding Brackets
+        case 's2_alg_simplify': {
+          if (variantIdx === 0) {
+            const a = randInt(5, 9);
+            const b = randInt(3, 8);
+            const c = randInt(2, a - 1);
+            const d = randInt(1, b - 1);
+            const rx = a - c;
+            const ry = b - d;
+            const ans = `${rx}x + ${ry}y`;
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `Simplify:   ${a}x + ${b}y − ${c}x − ${d}y`,
+              options: shuffle([
+                ans,
+                `${a + c}x + ${b + d}y`,
+                `${rx}x − ${ry}y`,
+                `${rx + ry}xy`
+              ]),
+              answer: ans,
+              explanation: `Collect x terms (${a}x − ${c}x = ${rx}x) and y terms (${b}y − ${d}y = ${ry}y) to get ${ans}.`
+            };
+          } else {
+            const k = randInt(3, 6);
+            const a = randInt(2, 4);
+            const b = randInt(2, 7);
+            const extra = randInt(2, 9);
+            const ans = `${k * a}x + ${k * b + extra}`;
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `Expand and simplify:   ${k}(${a}x + ${b}) + ${extra}`,
+              options: shuffle([
+                ans,
+                `${k * a}x + ${b + extra}`,
+                `${k * a}x + ${k * b}`,
+                `${k + a}x + ${k * b + extra}`
+              ]),
+              answer: ans,
+              explanation: `${k}(${a}x + ${b}) = ${k * a}x + ${k * b}. Adding ${extra} gives ${ans}.`
+            };
+          }
+        }
+
+        // 6. Solving Linear Equations
+        case 's2_alg_equations': {
+          if (variantIdx === 0) {
+            const x = randInt(3, 11);
+            const a = randInt(3, 7);
+            const b = randInt(4, 15);
+            const rhs = a * x - b;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prefix: 'x =',
+              prompt: `Solve the equation:   ${a}x − ${b} = ${rhs}`,
+              placeholder: 'Value of x',
+              answer: String(x),
+              altAnswers: [`x=${x}`, `x = ${x}`],
+              explanation: `Add ${b} to both sides: ${a}x = ${rhs + b}. Divide by ${a}: x = ${x}.`
+            };
+          } else {
+            const x = randInt(2, 8);
+            const a = randInt(5, 8);
+            const c = randInt(2, 4);
+            const d = randInt(3, 12);
+            const b = (a - c) * x - d;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prefix: 'x =',
+              prompt: `Solve the equation:   ${a}x − ${b} = ${c}x + ${d}`,
+              placeholder: 'Value of x',
+              answer: String(x),
+              altAnswers: [`x=${x}`, `x = ${x}`],
+              explanation: `Subtract ${c}x from both sides: ${a - c}x − ${b} = ${d}. Add ${b}: ${a - c}x = ${d + b} → x = ${x}.`
+            };
+          }
+        }
+
+        // 7. Formula Substitution & Linear Patterns
+        case 's2_alg_patterns': {
+          if (variantIdx === 0) {
+            const a = randInt(2, 5);
+            const b = randInt(3, 9);
+            const x = randInt(4, 9);
+            const y = randInt(2, 6);
+            const ans = a * x - b * y;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Given the formula  P = ${a}x − ${b}y, find the value of P when x = ${x} and y = ${y}.`,
+              placeholder: 'Value of P',
+              answer: String(ans),
+              explanation: `P = ${a}(${x}) − ${b}(${y}) = ${a * x} − ${b * y} = ${ans}.`
+            };
+          } else {
+            const step = randInt(3, 7);
+            const start = randInt(2, 11);
+            const seq = [start, start + step, start + 2 * step, start + 3 * step];
+            const term10 = start + 9 * step;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `A linear number sequence begins:  ${seq.join(', ')}, ...  What is the 10th term of this sequence?`,
+              placeholder: 'Enter 10th term',
+              answer: String(term10),
+              explanation: `The sequence increases by ${step} each time (nth term = ${step}n ${start - step >= 0 ? '+ ' + (start - step) : '− ' + Math.abs(start - step)}). The 10th term is ${start} + 9 × ${step} = ${term10}.`
+            };
+          }
+        }
+
+        // 8. Area of Triangles, Parallelograms & Kites
+        case 's2_area_2d': {
+          if (variantIdx === 0) {
+            const base = randInt(8, 16) * 2;
+            const height = randInt(7, 15);
+            const slant = height + randInt(2, 5);
+            const area = 0.5 * base * height;
+            const svg = `
+              <svg viewBox="0 0 280 165" class="w-64 h-auto">
+                <polygon points="35,135 235,135 165,30" fill="#FEF9C3" stroke="#990000" stroke-width="2.5" stroke-linejoin="round"/>
+                <line x1="165" y1="30" x2="165" y2="135" stroke="#1E293B" stroke-width="1.8" stroke-dasharray="5 4"/>
+                <polyline points="165,123 177,123 177,135" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+                <text x="135" y="153" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">${base} cm</text>
+                <text x="173" y="88" font-size="12" font-weight="800" fill="#990000">${height} cm</text>
+                <text x="210" y="78" font-size="11" font-weight="600" fill="#64748B">${slant} cm</text>
+              </svg>`;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: 'cm²',
+              prompt: `Calculate the area of the triangle shown below.`,
+              visualSvg: svg,
+              placeholder: 'Area',
+              answer: String(area),
+              altAnswers: [`${area} cm²`, `${area}cm²`],
+              explanation: `Use the perpendicular height (${height} cm): Area = ½ × base × height = ½ × ${base} × ${height} = ${area} cm².`
+            };
+          } else {
+            const d1 = randInt(6, 12) * 2;
+            const d2 = randInt(7, 15);
+            const area = 0.5 * d1 * d2;
+            const svg = `
+              <svg viewBox="0 0 240 175" class="w-56 h-auto">
+                <polygon points="120,18 190,68 120,152 50,68" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/>
+                <line x1="120" y1="18" x2="120" y2="152" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <line x1="50" y1="68" x2="190" y2="68" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <text x="128" y="115" font-size="11.5" font-weight="800" fill="#990000">${d2} cm</text>
+                <text x="82" y="61" font-size="11.5" font-weight="800" fill="#1E293B">${d1} cm</text>
+              </svg>`;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: 'cm²',
+              prompt: `A kite has diagonals measuring ${d1} cm and ${d2} cm. Calculate its area.`,
+              visualSvg: svg,
+              placeholder: 'Area',
+              answer: String(area),
+              altAnswers: [`${area} cm²`],
+              explanation: `Area of a kite = ½ × d₁ × d₂ = ½ × ${d1} × ${d2} = ${area} cm².`
+            };
+          }
+        }
+
+        // 9. Circle Circumference & Area (pi = 3.14)
+        case 's2_circles': {
+          if (variantIdx === 0) {
+            const d = pick([10, 20, 30, 40]);
+            const circ = Number((3.14 * d).toFixed(2));
+            const svg = `
+              <svg viewBox="0 0 220 170" class="w-52 h-auto">
+                <circle cx="110" cy="85" r="62" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/>
+                <line x1="48" y1="85" x2="172" y2="85" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="110" cy="85" r="3" fill="#1E293B"/>
+                <text x="110" y="77" text-anchor="middle" font-size="12" font-weight="800" fill="#990000">d = ${d} cm</text>
+              </svg>`;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: 'cm',
+              prompt: `Calculate the circumference of a circle with diameter ${d} cm (take π = 3.14).`,
+              visualSvg: svg,
+              placeholder: 'Circumference',
+              answer: String(circ),
+              altAnswers: [`${circ} cm`],
+              explanation: `C = πd = 3.14 × ${d} = ${circ} cm.`
+            };
+          } else {
+            const r = pick([5, 10]);
+            const area = Number((3.14 * r * r).toFixed(2));
+            const svg = `
+              <svg viewBox="0 0 220 170" class="w-52 h-auto">
+                <circle cx="110" cy="85" r="62" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/>
+                <line x1="110" y1="85" x2="172" y2="85" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="110" cy="85" r="3" fill="#1E293B"/>
+                <text x="141" y="77" text-anchor="middle" font-size="12" font-weight="800" fill="#990000">r = ${r} cm</text>
+              </svg>`;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: 'cm²',
+              prompt: `Calculate the area of a circle with radius ${r} cm (take π = 3.14).`,
+              visualSvg: svg,
+              placeholder: 'Area',
+              answer: String(area),
+              altAnswers: [`${area} cm²`],
+              explanation: `A = πr² = 3.14 × ${r}² = 3.14 × ${r * r} = ${area} cm².`
+            };
+          }
+        }
+
+        // 10. Volume of Cuboids & Triangular Prisms
+        case 's2_volume': {
+          if (variantIdx === 0) {
+            const l = randInt(6, 12);
+            const b = randInt(4, 8);
+            const h = randInt(3, 7);
+            const vol = l * b * h;
+            const svg = `
+              <svg viewBox="0 0 260 165" class="w-60 h-auto">
+                <polygon points="45,130 165,130 165,70 45,70" fill="#FEF9C3" stroke="#990000" stroke-width="2.2"/>
+                <polyline points="45,70 85,40 205,40 205,100 165,130" fill="none" stroke="#990000" stroke-width="2.2"/>
+                <line x1="165" y1="70" x2="205" y2="40" stroke="#990000" stroke-width="2.2"/>
+                <text x="105" y="148" text-anchor="middle" font-size="11.5" font-weight="800">${l} cm</text>
+                <text x="195" y="124" font-size="11.5" font-weight="800">${b} cm</text>
+                <text x="213" y="74" font-size="11.5" font-weight="800" fill="#99000">${h} cm</text>
+              </svg>`;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: 'cm³',
+              prompt: `Calculate the volume of the cuboid shown below.`,
+              visualSvg: svg,
+              placeholder: 'Volume',
+              answer: String(vol),
+              altAnswers: [`${vol} cm³`],
+              explanation: `Volume = length × breadth × height = ${l} × ${b} × ${h} = ${vol} cm³.`
+            };
+          } else {
+            const b = pick([6, 8, 10]);
+            const h = randInt(4, 7);
+            const len = randInt(9, 15);
+            const crossArea = 0.5 * b * h;
+            const vol = crossArea * len;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: 'cm³',
+              prompt: `A triangular prism has a triangular cross-section of base ${b} cm and height ${h} cm. If the prism is ${len} cm long, calculate its volume.`,
+              placeholder: 'Volume',
+              answer: String(vol),
+              altAnswers: [`${vol} cm³`],
+              explanation: `Area of triangle = ½ × ${b} × ${h} = ${crossArea} cm². Volume = ${crossArea} × ${len} = ${vol} cm³.`
+            };
+          }
+        }
+
+        // 11. Angles in Triangles, Quads & Parallel Lines
+        case 's2_angles': {
+          if (variantIdx === 0) {
+            const a1 = randInt(42, 74);
+            const a2 = randInt(45, 78);
+            const missing = 180 - a1 - a2;
+            const svg = `
+              <svg viewBox="0 0 260 155" class="w-60 h-auto">
+                <polygon points="35,130 225,130 145,28" fill="#FEF9C3" stroke="#990000" stroke-width="2.5" stroke-linejoin="round"/>
+                <text x="64" y="122" font-size="12" font-weight="800" fill="#1E293B">${a1}°</text>
+                <text x="176" y="122" font-size="12" font-weight="800" fill="#1E293B">${a2}°</text>
+                <text x="141" y="56" text-anchor="middle" font-size="14" font-weight="800" font-style="italic" fill="#990000">x</text>
+              </svg>`;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: '°',
+              prompt: `Calculate the size of missing angle x in the triangle below.`,
+              visualSvg: svg,
+              placeholder: 'Degrees',
+              answer: String(missing),
+              altAnswers: [`${missing}°`],
+              explanation: `Angles in a triangle add up to 180°: x = 180° − (${a1}° + ${a2}°) = 180° − ${a1 + a2}° = ${missing}°.`
+            };
+          } else {
+            const angle = randInt(52, 128);
+            const svg = `
+              <svg viewBox="0 0 280 165" class="w-64 h-auto">
+                <line x1="30" y1="50" x2="250" y2="50" stroke="#1E293B" stroke-width="2.5"/>
+                <line x1="30" y1="120" x2="250" y2="120" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="135,44 147,50 135,56" fill="#990000"/>
+                <polygon points="135,114 147,120 135,126" fill="#990000"/>
+                <line x1="85" y1="150" x2="195" y2="20" stroke="#990000" stroke-width="2.4"/>
+                <text x="172" y="68" font-size="12.5" font-weight="800" fill="#1E293B">${angle}°</text>
+                <text x="115" y="138" font-size="14" font-weight="800" font-style="italic" fill="#990000">y</text>
+              </svg>`;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: '°',
+              prompt: `Two parallel lines are crossed by a transversal. Using the angle properties of parallel lines, state the size of angle y.`,
+              visualSvg: svg,
+              placeholder: 'Degrees',
+              answer: String(angle),
+              altAnswers: [`${angle}°`],
+              explanation: `Corresponding (F) / vertically opposite angles on parallel lines are equal, so y = ${angle}°.`
+            };
+          }
+        }
+
+        // 12. Averages, Range & Probability
+        case 's2_stats_prob': {
+          if (variantIdx === 0) {
+            const mean = randInt(11, 19);
+            const nums = [mean - 5, mean - 2, mean, mean + 2, mean + 5];
+            const displayed = shuffle(nums);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Calculate the mean of these five numbers:   ${displayed.join(', ')}`,
+              placeholder: 'Enter mean',
+              answer: String(mean),
+              explanation: `Total = ${nums.reduce((a, b) => a + b, 0)}. Divide by 5: ${nums.reduce((a, b) => a + b, 0)} ÷ 5 = ${mean}.`
+            };
+          } else {
+            const red = randInt(3, 6);
+            const blue = randInt(2, 5);
+            const green = 10 - red - blue;
+            const ans = `${red}/10`;
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `A bag contains ${red} red counters, ${blue} blue counters, and ${green} green counters. One counter is picked at random. What is the probability that it is red?`,
+              options: shuffle([ans, `${red}/${blue + green}`, `1/${red}`, `${blue + green}/10`]),
+              answer: ans,
+              explanation: `There are ${red} red counters out of ${red + blue + green} counters in total, giving a probability of ${ans}.`
+            };
+          }
+        }
+      }
+    }
+
+    // State Management
+    let currentMode = 'full';
+    let questions = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+
+    function buildQuestionSet(mode, focusSubtopicIds = null) {
+      const list = [];
+      if (focusSubtopicIds && focusSubtopicIds.length > 0) {
+        focusSubtopicIds.forEach(id => {
+          list.push(generateQuestionForSubtopic(id, 0));
+          list.push(generateQuestionForSubtopic(id, 1));
+        });
+      } else if (mode === 'quick') {
+        SUBTOPICS.forEach((st, idx) => {
+          list.push(generateQuestionForSubtopic(st.id, idx % 2));
+        });
+      } else {
+        SUBTOPICS.forEach(st => {
+          list.push(generateQuestionForSubtopic(st.id, 0));
+          list.push(generateQuestionForSubtopic(st.id, 1));
+        });
+      }
+      return list;
+    }
+
+    function startDiagnostic(mode, focusSubtopicIds = null) {
+      currentMode = focusSubtopicIds ? 'focus' : mode;
+      questions = buildQuestionSet(mode, focusSubtopicIds);
+      currentIndex = 0;
+      userAnswers = {};
+
+      document.getElementById('view-start').classList.add('hidden');
+      document.getElementById('view-results').classList.add('hidden');
+      document.getElementById('view-quiz').classList.remove('hidden');
+
+      const jotterBtn = document.getElementById('toggle-jotter-btn');
+      jotterBtn.classList.remove('hidden');
+      jotterBtn.classList.add('inline-flex');
+
+      const badge = document.getElementById('quiz-mode-badge');
+      if (currentMode === 'focus') {
+        badge.textContent = 'Focus Practice';
+      } else if (currentMode === 'quick') {
+        badge.textContent = 'Quick Check';
+      } else {
+        badge.textContent = 'Full Diagnostic';
+      }
+
+      document.getElementById('q-total-num').textContent = questions.length;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const st = SUBTOPICS.find(s => s.id === q.subtopicId);
+
+      document.getElementById('quiz-strand-label').textContent = st.strand;
+      document.getElementById('quiz-subtopic-label').textContent = st.name;
+      document.getElementById('q-current-num').textContent = currentIndex + 1;
+      document.getElementById('q-number-pill').textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+
+      const pct = Math.round(((currentIndex + 1) / questions.length) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('q-prompt').textContent = q.prompt;
+      const subEl = document.getElementById('q-subtext');
+      if (q.subtext) {
+        subEl.textContent = q.subtext;
+        subEl.classList.remove('hidden');
+        subEl.className = 'text-base sm:text-lg font-mono font-bold text-crimson bg-amber-50 px-4 py-2.5 rounded-xl border border-amber-200 inline-block';
+      } else {
+        subEl.classList.add('hidden');
+      }
+
+      const visEl = document.getElementById('q-visual-container');
+      if (q.visualSvg) {
+        visEl.innerHTML = q.visualSvg;
+        visEl.classList.remove('hidden');
+      } else {
+        visEl.innerHTML = '';
+        visEl.classList.add('hidden');
+      }
+
+      const ansArea = document.getElementById('q-answer-area');
+      ansArea.innerHTML = '';
+      const saved = userAnswers[currentIndex];
+
+      if (q.type === 'mcq') {
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+        q.options.forEach(opt => {
+          const isSelected = saved === opt;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `p-4 rounded-xl border-2 text-left font-bold text-sm sm:text-base transition flex items-center justify-between ${
+            isSelected
+              ? 'border-crimson bg-crimson-50 text-crimson-dark shadow-xs'
+              : 'border-slate-200 bg-white hover:border-gold hover:bg-amber-50/40 text-slate-800'
+          }`;
+          btn.innerHTML = `<span>${opt}</span><span class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+            isSelected ? 'border-crimson bg-crimson text-white text-xs' : 'border-slate-300'
+          }">${isSelected ? '✓' : ''}</span>`;
+          btn.onclick = () => {
+            userAnswers[currentIndex] = opt;
+            renderQuestion();
+          };
+          grid.appendChild(btn);
+        });
+        ansArea.appendChild(grid);
+      } else if (q.type === 'numeric') {
+        const wrap = document.createElement('div');
+        wrap.className = 'flex items-center gap-2 max-w-sm';
+        if (q.prefix) {
+          const pre = document.createElement('span');
+          pre.className = 'text-lg font-extrabold text-slate-700';
+          pre.textContent = q.prefix;
+          wrap.appendChild(pre);
+        }
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.inputMode = 'decimal';
+        inp.placeholder = q.placeholder || 'Type your answer';
+        inp.value = saved || '';
+        inp.className = 'w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-crimson focus:ring-2 focus:ring-crimson/20 outline-none font-mono text-lg font-bold text-slate-900';
+        inp.oninput = (e) => {
+          userAnswers[currentIndex] = e.target.value.trim();
+        };
+        inp.onkeydown = (e) => {
+          if (e.key === 'Enter') nextQuestion();
+        };
+        wrap.appendChild(inp);
+        if (q.suffix) {
+          const suf = document.createElement('span');
+          suf.className = 'text-lg font-extrabold text-slate-700';
+          suf.textContent = q.suffix;
+          wrap.appendChild(suf);
+        }
+        ansArea.appendChild(wrap);
+        setTimeout(() => inp.focus(), 40);
+      }
+
+      document.getElementById('btn-prev').disabled = currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next');
+      if (currentIndex === questions.length - 1) {
+        nextBtn.textContent = 'Finish & See Diagnostic Report ✓';
+        nextBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition';
+      } else {
+        nextBtn.textContent = 'Next Question →';
+        nextBtn.className = 'px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-xs sm:text-sm shadow-sm transition';
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishDiagnostic();
+      }
+    }
+
+    function toggleJotter() {
+      const panel = document.getElementById('jotter-panel');
+      const qCol = document.getElementById('question-col');
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        qCol.classList.remove('lg:col-span-12');
+        qCol.classList.add('lg:col-span-8');
+      } else {
+        panel.classList.add('hidden');
+        qCol.classList.remove('lg:col-span-8');
+        qCol.classList.add('lg:col-span-12');
+      }
+    }
+
+    function isAnswerCorrect(q, rawUserAns) {
+      if (!rawUserAns) return false;
+      const cleanUser = String(rawUserAns).trim().replace(/,/g, '').replace(/^£/, '').replace(/°$/, '').replace(/\s+/g, '');
+      const cleanAns = String(q.answer).trim().replace(/,/g, '').replace(/^£/, '').replace(/°$/, '').replace(/\s+/g, '');
+      if (q.type === 'mcq') {
+        return String(rawUserAns).trim() === String(q.answer).trim();
+      }
+      if (cleanUser.toLowerCase() === cleanAns.toLowerCase()) return true;
+      if (q.altAnswers && q.altAnswers.some(a => String(a).trim().replace(/,/g, '').replace(/\s+/g, '').toLowerCase() === cleanUser.toLowerCase())) return true;
+      if (!isNaN(Number(cleanUser)) && !isNaN(Number(cleanAns)) && cleanUser !== '') {
+        return Math.abs(Number(cleanUser) - Number(cleanAns)) < 1e-4;
+      }
+      return false;
+    }
+
+    let focusSubtopicsToPractice = [];
+
+    function finishDiagnostic() {
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('toggle-jotter-btn').classList.add('hidden');
+      document.getElementById('view-results').classList.remove('hidden');
+
+      const name = document.getElementById('pupil-name').value.trim();
+      const cls = document.getElementById('pupil-class').value.trim();
+      const title = name ? `${name}${cls ? ' (' + cls + ')' : ''} — Diagnostic Profile` : 'Your S2 Maths Diagnostic Profile';
+      document.getElementById('res-heading').textContent = title;
+      document.getElementById('res-subheading').textContent = `Completed on ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} • S2 Mathematics Block Test Preparation`;
+
+      let totalCorrect = 0;
+      const statsBySubtopic = {};
+      SUBTOPICS.forEach(st => {
+        statsBySubtopic[st.id] = { ...st, correct: 0, total: 0 };
+      });
+
+      questions.forEach((q, idx) => {
+        const correct = isAnswerCorrect(q, userAnswers[idx]);
+        if (correct) totalCorrect++;
+        statsBySubtopic[q.subtopicId].total++;
+        if (correct) statsBySubtopic[q.subtopicId].correct++;
+      });
+
+      const pct = Math.round((totalCorrect / questions.length) * 100);
+      document.getElementById('res-score-big').textContent = `${totalCorrect}/${questions.length}`;
+      document.getElementById('res-pct-big').textContent = `${pct}%`;
+
+      const listRed = document.getElementById('list-red');
+      const listAmber = document.getElementById('list-amber');
+      const listGreen = document.getElementById('list-green');
+      listRed.innerHTML = '';
+      listAmber.innerHTML = '';
+      listGreen.innerHTML = '';
+
+      let redCount = 0, amberCount = 0, greenCount = 0;
+      focusSubtopicsToPractice = [];
+
+      Object.values(statsBySubtopic).forEach(st => {
+        if (st.total === 0) return;
+        const ratio = st.correct / st.total;
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl border text-xs space-y-1.5';
+
+        if (ratio < 0.5) {
+          redCount++;
+          focusSubtopicsToPractice.push(st.id);
+          card.classList.add('bg-rose-50/70', 'border-rose-200');
+          card.innerHTML = `
+            <div class="flex items-center justify-between font-extrabold text-rose-900">
+              <span>${st.name}</span>
+              <span class="font-mono">${st.correct}/${st.total}</span>
+            </div>
+            <p class="text-rose-800/90 leading-relaxed">${st.tip}</p>`;
+          listRed.appendChild(card);
+        } else if (ratio < 0.8) {
+          amberCount++;
+          focusSubtopicsToPractice.push(st.id);
+          card.classList.add('bg-amber-50/70', 'border-amber-200');
+          card.innerHTML = `
+            <div class="flex items-center justify-between font-extrabold text-amber-950">
+              <span>${st.name}</span>
+              <span class="font-mono">${st.correct}/${st.total}</span>
+            </div>
+            <p class="text-amber-900/90 leading-relaxed">${st.tip}</p>`;
+          listAmber.appendChild(card);
+        } else {
+          greenCount++;
+          card.classList.add('bg-emerald-50/70', 'border-emerald-200');
+          card.innerHTML = `
+            <div class="flex items-center justify-between font-extrabold text-emerald-950">
+              <span>${st.name}</span>
+              <span class="font-mono">${st.correct}/${st.total}</span>
+            </div>
+            <p class="text-emerald-800 text-[11px]">${st.strand} • Secure understanding demonstrated.</p>`;
+          listGreen.appendChild(card);
+        }
+      });
+
+      if (redCount === 0) listRed.innerHTML = '<div class="text-xs text-slate-400 italic py-2">No priority red areas—well done!</div>';
+      if (amberCount === 0) listAmber.innerHTML = '<div class="text-xs text-slate-400 italic py-2">No amber areas recorded.</div>';
+      if (greenCount === 0) listGreen.innerHTML = '<div class="text-xs text-slate-400 italic py-2">Keep practising to move topics into Green!</div>';
+
+      document.getElementById('count-red').textContent = redCount;
+      document.getElementById('count-amber').textContent = amberCount;
+      document.getElementById('count-green').textContent = greenCount;
+
+      const focusBtn = document.getElementById('btn-practice-focus');
+      if (focusSubtopicsToPractice.length === 0) {
+        focusBtn.classList.add('hidden');
+      } else {
+        focusBtn.classList.remove('hidden');
+      }
+
+      renderReviewList('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startFocusPractice() {
+      if (focusSubtopicsToPractice.length > 0) {
+        startDiagnostic('focus', focusSubtopicsToPractice);
+      }
+    }
+
+    function renderReviewList(filter) {
+      const container = document.getElementById('review-list');
+      container.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const correct = isAnswerCorrect(q, userAns);
+        if (filter === 'wrong' && correct) return;
+
+        const st = SUBTOPICS.find(s => s.id === q.subtopicId);
+        const item = document.createElement('div');
+        item.className = `p-4 rounded-xl border ${correct ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-2 text-xs sm:text-sm`;
+
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold text-slate-800">
+              <span class="mr-1.5">${correct ? '✅' : '❌'}</span>
+              Q${idx + 1}. ${q.prompt} ${q.subtext ? `<span class="font-mono text-crimson">(${q.subtext})</span>` : ''}
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${st.name}</span>
+          </div>
+          <div class="flex flex-wrap gap-4 text-xs font-semibold pt-1">
+            <span class="${correct ? 'text-emerald-700' : 'text-rose-700'}">Your Answer: <strong>${userAns || 'Skipped'}</strong></span>
+            ${!correct ? `<span class="text-emerald-800">Correct Answer: <strong>${q.prefix || ''}${q.answer}${q.suffix || ''}</strong></span>` : ''}
+          </div>
+          <p class="text-xs text-slate-600 bg-white/80 p-2.5 rounded-lg border border-slate-200/80">
+            <strong>Method:</strong> ${q.explanation}
+          </p>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function filterReview(mode) {
+      renderReviewList(mode);
+    }
+  </script>
+</body>
+</html>

@@ -81,7 +81,7 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">S2 Mathematics Diagnostic Check</h1>
-          <p class="text-xs text-amber-200 font-semibold">PHS • Curriculum for Excellence (Third / Fourth Level) • Self-Evaluation Tool</p>
+          <p class="text-xs text-amber-200 font-semibold">PHS • Curriculum for Excellence (Third / Fourth Level) • Synced to S2 Generator</p>
         </div>
       </div>
 
@@ -90,8 +90,11 @@
           <span>📝</span>
           <span>Rough Jotter</span>
         </button>
+        <a href="s2.html" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white transition">
+          S2 Generator →
+        </a>
         <a href="resources.html" class="px-3.5 py-1.5 rounded-xl bg-crimson-dark hover:bg-white/15 border border-white/20 text-xs font-bold text-amber-200 transition">
-          ← Back to Resources
+          ← Resources
         </a>
       </div>
     </div>
@@ -107,21 +110,21 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-3 max-w-3xl">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-crimson-dark border-2 border-gold font-extrabold text-xs uppercase tracking-wider shadow-xs">
-              <span>⚠️ FOR S2 ASSESSMENT &amp; BLOCK TEST REVISION ⚠️</span>
+              <span>⚠️ S2 COVERED CURRICULUM CHECK (T1–T10) ⚠️</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Check Your S2 Maths Strengths &amp; Focus Areas
             </h2>
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Work through this interactive non-calculator check at your own pace. Every attempt generates <strong>brand-new questions</strong> across all 12 S2 subtopics—giving you a personalised <strong>Red / Amber / Green</strong> breakdown and targeted practice on the exact areas you need to revise before your S2 Block Test.
+              Work through this interactive non-calculator check at your own pace. Every attempt generates <strong>brand-new questions</strong> across all <strong>10 covered S2 topics (18 subtopics)</strong>—giving you a personalised <strong>Red / Amber / Green</strong> breakdown and direct links to practise your focus areas in the S2 Question Generator.
             </p>
           </div>
 
           <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5 shrink-0 lg:w-72 space-y-2 text-xs text-slate-700">
             <div class="font-extrabold text-crimson uppercase tracking-wider">Before You Begin</div>
             <div class="flex items-start gap-2"><span class="font-bold text-crimson">1.</span><span>Have a <strong>jotter and pencil</strong> ready (or use the built-in Rough Jotter).</span></div>
-            <div class="flex items-start gap-2"><span class="font-bold text-crimson">2.</span><span><strong>No calculators</strong> are allowed (use <strong>π = 3.14</strong> where needed).</span></div>
-            <div class="flex items-start gap-2"><span class="font-bold text-crimson">3.</span><span>Answer honestly—finding gaps now helps you fix them before the test!</span></div>
+            <div class="flex items-start gap-2"><span class="font-bold text-crimson">2.</span><span><strong>No calculators</strong> are allowed for this diagnostic check.</span></div>
+            <div class="flex items-start gap-2"><span class="font-bold text-crimson">3.</span><span>Answer honestly—finding gaps now helps you fix them before your test!</span></div>
           </div>
         </div>
 
@@ -138,54 +141,90 @@
           <div class="md:col-span-5 flex flex-col sm:flex-row gap-3">
             <button onclick="startDiagnostic('full')" class="flex-1 py-3 px-4 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-sm transition flex flex-col items-center justify-center">
               <span>Start Full Diagnostic</span>
-              <span class="text-[11px] font-semibold text-amber-200">24 Fresh Questions (2 per subtopic)</span>
+              <span class="text-[11px] font-semibold text-amber-200">36 Fresh Questions (2 per subtopic)</span>
             </button>
             <button onclick="startDiagnostic('quick')" class="flex-1 py-3 px-4 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-crimson-dark border border-amber-300 font-bold text-sm transition flex flex-col items-center justify-center">
               <span>Quick Check</span>
-              <span class="text-[11px] font-semibold text-amber-900">12 Fresh Questions (1 per subtopic)</span>
+              <span class="text-[11px] font-semibold text-amber-900">18 Fresh Questions (1–2 per topic)</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- 4 Curriculum Strands & 12 Subtopics Preview -->
+      <!-- 10 Covered S2 Topics Preview (Synced with s2.html) -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">Topics &amp; Subtopics Assessed (12 Subtopics)</h3>
-          <span class="text-xs font-semibold text-slate-500">Dynamic Question Engine • Fresh numbers every attempt</span>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">Covered S2 Topics Assessed (10 Topics • 18 Subtopics)</h3>
+          <span class="text-xs font-semibold text-slate-500">Synced with S2 Question Generator • Fresh numbers every attempt</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="font-extrabold text-crimson uppercase tracking-wider">1. Number &amp; Percentages</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T1. Decimals &amp; Numeracy</div>
             <ul class="space-y-1 text-slate-600 font-medium">
-              <li>• Integers &amp; negative numbers</li>
-              <li>• Fractions of quantities &amp; mixed ops</li>
-              <li>• Percentages &amp; percentage change</li>
-              <li>• Ratio &amp; direct proportion</li>
+              <li>• Rounding &amp; decimal operations</li>
+              <li>• Powers of 10 &amp; BODMAS</li>
             </ul>
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="font-extrabold text-crimson uppercase tracking-wider">2. Algebra &amp; Equations</div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T2. Money &amp; Finance</div>
             <ul class="space-y-1 text-slate-600 font-medium">
-              <li>• Simplifying &amp; expanding brackets</li>
-              <li>• Solving equations (with brackets)</li>
-              <li>• Formula substitution &amp; sequences</li>
+              <li>• Best buys &amp; unit pricing</li>
+              <li>• Profit, loss &amp; currency exchange</li>
             </ul>
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="font-extrabold text-crimson uppercase tracking-wider">3. 2D &amp; 3D Measurement</div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T3. Powers &amp; Roots</div>
             <ul class="space-y-1 text-slate-600 font-medium">
-              <li>• Area of triangles, parallelograms &amp; kites</li>
-              <li>• Circle circumference &amp; area (π = 3.14)</li>
+              <li>• Squares, cubes &amp; roots</li>
+              <li>• Laws of indices</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T4. Factors &amp; Multiples</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• HCF &amp; LCM problems</li>
+              <li>• Prime factorisation</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T5. Integers</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Directed number +, −, ×, ÷</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T6. Fractions, Decimals &amp; %</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Fraction operations &amp; equivalents</li>
+              <li>• Percentage increase &amp; decrease</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T7. Measurement</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Area of triangles, quads &amp; kites</li>
               <li>• Volume of cuboids &amp; prisms</li>
             </ul>
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="font-extrabold text-crimson uppercase tracking-wider">4. Angles &amp; Statistics</div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T8. Algebra &amp; Equations</div>
             <ul class="space-y-1 text-slate-600 font-medium">
-              <li>• Triangle, quad &amp; parallel line angles</li>
-              <li>• Mean, median, range &amp; probability</li>
+              <li>• Substitution &amp; expanding brackets</li>
+              <li>• Solving linear equations</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T9. Angles</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Triangles, quads &amp; parallel lines</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T10. Ratio &amp; Proportion</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Simplifying &amp; sharing in ratios</li>
+              <li>• Direct proportion</li>
             </ul>
           </div>
         </div>
@@ -199,12 +238,12 @@
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
           <div class="flex items-center gap-2">
             <span id="quiz-mode-badge" class="px-2.5 py-1 rounded-full bg-crimson text-white uppercase tracking-wider text-[11px]">Full Diagnostic</span>
-            <span id="quiz-strand-label" class="text-crimson font-extrabold">Number &amp; Percentages</span>
+            <span id="quiz-strand-label" class="text-crimson font-extrabold">T1: Decimals &amp; Numeracy</span>
             <span class="text-slate-300">•</span>
-            <span id="quiz-subtopic-label" class="text-slate-600">Integers &amp; Negative Numbers</span>
+            <span id="quiz-subtopic-label" class="text-slate-600">Rounding &amp; Decimal Operations</span>
           </div>
           <div class="font-mono text-slate-700">
-            Question <span id="q-current-num" class="text-crimson font-extrabold">1</span> of <span id="q-total-num">24</span>
+            Question <span id="q-current-num" class="text-crimson font-extrabold">1</span> of <span id="q-total-num">36</span>
           </div>
         </div>
 
@@ -216,7 +255,6 @@
 
       <!-- Main Workspace: Question Card + Optional Rough Jotter -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Question Container -->
         <div id="question-col" class="lg:col-span-12 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-t-4 border-t-crimson space-y-6">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -227,13 +265,9 @@
             <p id="q-subtext" class="text-sm text-slate-600 hidden"></p>
           </div>
 
-          <!-- Dynamic Visual / Diagram Area -->
           <div id="q-visual-container" class="hidden flex justify-center bg-slate-50 rounded-2xl p-4 border border-slate-200"></div>
-
-          <!-- Answer Input Area (MCQ, Numeric/Text) -->
           <div id="q-answer-area" class="space-y-3"></div>
 
-          <!-- Footer Controls -->
           <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
             <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition disabled:opacity-40 disabled:pointer-events-none">
               ← Previous
@@ -259,7 +293,7 @@
             </div>
             <button onclick="document.getElementById('jotter-textarea').value=''" class="text-xs font-bold text-slate-400 hover:text-crimson">Clear</button>
           </div>
-          <p class="text-[11px] text-slate-500">Use this space to balance equations, find common denominators, or write area/volume formulae.</p>
+          <p class="text-[11px] text-slate-500">Use this space to show algebra steps, fraction working, or area/volume formulae.</p>
           <textarea id="jotter-textarea" rows="12" placeholder="Write your rough working here..." class="w-full p-3 rounded-xl bg-amber-50/40 border border-slate-200 font-mono text-xs text-slate-800 focus:outline-none focus:border-crimson resize-y"></textarea>
         </aside>
       </div>
@@ -267,12 +301,11 @@
 
     <!-- ==================== VIEW 3: DIAGNOSTIC REPORT & ACTION PLAN ==================== -->
     <section id="view-results" class="hidden space-y-6">
-      <!-- Summary Header Card -->
       <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-t-4 border-t-crimson print-card">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="space-y-2">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-crimson-dark border border-amber-300 font-extrabold text-xs uppercase tracking-wider">
-              <span>📊 Personalised Diagnostic Profile</span>
+              <span>📊 Personalised S2 Diagnostic Profile</span>
             </div>
             <h2 id="res-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Diagnostic Results
@@ -282,7 +315,7 @@
 
           <div class="flex items-center gap-4 bg-slate-50 px-5 py-4 rounded-2xl border border-slate-200 shrink-0">
             <div class="text-center">
-              <div id="res-score-big" class="text-3xl font-extrabold text-crimson font-mono">0/24</div>
+              <div id="res-score-big" class="text-3xl font-extrabold text-crimson font-mono">0/36</div>
               <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Overall Score</div>
             </div>
             <div class="h-10 w-px bg-slate-200"></div>
@@ -293,13 +326,15 @@
           </div>
         </div>
 
-        <!-- Action Buttons -->
         <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 no-print">
           <div class="flex flex-wrap items-center gap-2.5">
             <button id="btn-practice-focus" onclick="startFocusPractice()" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2">
               <span>🎯</span>
               <span>Practice My Focus Areas</span>
             </button>
+            <a href="s2.html" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm transition">
+              Open S2 Question Generator ↗
+            </a>
             <button onclick="startDiagnostic(currentMode)" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-crimson-dark border border-amber-300 font-bold text-xs sm:text-sm transition">
               🔄 Take Fresh Diagnostic
             </button>
@@ -312,9 +347,8 @@
         </div>
       </div>
 
-      <!-- RAG Subtopic Breakdown Grid (Strong / Developing / Priority Focus) -->
+      <!-- RAG Subtopic Breakdown Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- RED: Priority Focus -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-rose-600 space-y-3 print-card">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-rose-700 uppercase tracking-wider flex items-center gap-1.5">
@@ -322,11 +356,10 @@
             </h3>
             <span id="count-red" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">0</span>
           </div>
-          <p class="text-xs text-slate-500">Subtopics scoring under 50%. Revise these first before your S2 Block Test.</p>
+          <p class="text-xs text-slate-500">Subtopics scoring under 50%. Click any card link to practise directly in the S2 Generator.</p>
           <div id="list-red" class="space-y-2.5"></div>
         </div>
 
-        <!-- AMBER: Developing -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-amber-500 space-y-3 print-card">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-amber-800 uppercase tracking-wider flex items-center gap-1.5">
@@ -334,11 +367,10 @@
             </h3>
             <span id="count-amber" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-xs">0</span>
           </div>
-          <p class="text-xs text-slate-500">Subtopics scoring 50%–79%. You know the basics—practise avoiding small slips.</p>
+          <p class="text-xs text-slate-500">Subtopics scoring 50%–79%. You know the method—practise avoiding sign or rounding slips.</p>
           <div id="list-amber" class="space-y-2.5"></div>
         </div>
 
-        <!-- GREEN: Strong & Secure -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-emerald-600 space-y-3 print-card">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
@@ -346,12 +378,12 @@
             </h3>
             <span id="count-green" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">0</span>
           </div>
-          <p class="text-xs text-slate-500">Subtopics scoring 80%–100%. Great work—keep these sharp with quick starters.</p>
+          <p class="text-xs text-slate-500">Subtopics scoring 80%–100%. Strong mastery demonstrated—keep sharp with starters.</p>
           <div id="list-green" class="space-y-2.5"></div>
         </div>
       </div>
 
-      <!-- Question-by-Question Review Accordion -->
+      <!-- Question-by-Question Review -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4 print-card">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-base font-extrabold text-slate-900">Question-by-Question Review &amp; Worked Solutions</h3>
@@ -368,10 +400,10 @@
 
   <!-- PERSISTENT FOOTER -->
   <footer class="app-footer no-print">
-    PHS | acamapps 2026 | v1.0
+    PHS | acamapps 2026 | v1.2 (Synced with S2 Generator)
   </footer>
 
-  <!-- ==================== JAVASCRIPT: S2 DYNAMIC QUESTION ENGINE & DIAGNOSTIC LOGIC ==================== -->
+  <!-- ==================== JAVASCRIPT: DYNAMIC QUESTION ENGINE & DIAGNOSTIC LOGIC ==================== -->
   <script>
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -384,91 +416,376 @@
       return a;
     };
 
-    // 12 S2 Curriculum Subtopics Metadata
+    // Synced 1:1 with s2.html coveredSoFar: true topics (T1 to T10 — 18 subtopics across all 10 covered topics)
     const SUBTOPICS = [
+      // T1: Decimals & Numeracy Skills
       {
-        id: 's2_integers',
-        strand: 'Number & Percentages',
-        name: 'Integers & Negative Numbers',
-        tip: 'Use a vertical thermometer number line: adding a negative moves down, subtracting a negative moves up. Unlike signs multiply/divide to give a negative.'
+        id: 't1_dec_rounding_ops',
+        topicId: 'decimals_numeracy',
+        strand: 'T1: Decimals & Numeracy',
+        name: 'Decimal Rounding & Calculations',
+        tip: 'Check the digit after your rounding cutoff (5+ rounds up). Line up decimal points vertically when adding or subtracting.'
       },
       {
-        id: 's2_fractions',
-        strand: 'Number & Percentages',
-        name: 'Fractions of Quantities & Operations',
-        tip: 'To find a fraction of an amount, divide by the denominator (bottom) and multiply by the numerator (top). Make denominators equal before adding or subtracting.'
+        id: 't1_dec_powers_bodmas',
+        topicId: 'decimals_numeracy',
+        strand: 'T1: Decimals & Numeracy',
+        name: 'Powers of 10 & BODMAS with Powers',
+        tip: 'Evaluate Brackets first, then Indices/Powers, then Multiplication/Division left to right, and finally Addition/Subtraction.'
+      },
+      // T2: Money & Financial Mathematics
+      {
+        id: 't2_money_best_buys',
+        topicId: 'money_finance',
+        strand: 'T2: Money & Financial Maths',
+        name: 'Best Buys & Unit Pricing',
+        tip: 'Find the cost of 1 item or 100g/100ml for each pack size so you can compare value fairly.'
       },
       {
-        id: 's2_percentages',
-        strand: 'Number & Percentages',
-        name: 'Percentages & Percentage Change',
+        id: 't2_money_profit_fx',
+        topicId: 'money_finance',
+        strand: 'T2: Money & Financial Maths',
+        name: 'Profit, Loss & Currency Exchange',
+        tip: 'Multiply by the exchange rate when converting from £ to foreign currency; divide by the rate when changing back to £.'
+      },
+      // T3: Powers, Indices & Roots
+      {
+        id: 't3_powers_roots',
+        topicId: 'powers_roots',
+        strand: 'T3: Powers, Indices & Roots',
+        name: 'Squares, Cubes & Roots',
+        tip: 'Know your square numbers up to 15² (225) and cube numbers up to 5³ (125) and 10³ (1000).'
+      },
+      {
+        id: 't3_index_laws',
+        topicId: 'powers_roots',
+        strand: 'T3: Powers, Indices & Roots',
+        name: 'Laws of Indices (Multiplying & Dividing)',
+        tip: 'When multiplying terms with the same base, add the powers (aᵐ × aⁿ = aᵐ⁺ⁿ). When dividing, subtract the powers.'
+      },
+      // T4: Factors, Multiples & Primes
+      {
+        id: 't4_hcf_lcm',
+        topicId: 'factors_multiples',
+        strand: 'T4: Factors, Multiples & Primes',
+        name: 'Highest Common Factor (HCF) & LCM',
+        tip: 'HCF is the largest number that divides into both numbers. LCM is the smallest multiple in both times tables.'
+      },
+      {
+        id: 't4_prime_factors',
+        topicId: 'factors_multiples',
+        strand: 'T4: Factors, Multiples & Primes',
+        name: 'Prime Factorisation (Index Form)',
+        tip: 'Use a factor tree dividing by prime numbers (2, 3, 5, 7, 11...) until every branch ends at a prime.'
+      },
+      // T5: Integers (Directed Numbers)
+      {
+        id: 't5_integers',
+        topicId: 'integers',
+        strand: 'T5: Integers (Directed Numbers)',
+        name: 'Directed Number Operations (+, −, ×, ÷)',
+        tip: 'Subtracting a negative is the same as adding. Unlike signs multiply/divide to give a negative; like signs give a positive.'
+      },
+      // T6: Fractions, Decimals & Percentages
+      {
+        id: 't6_fractions_ops',
+        topicId: 'fdp',
+        strand: 'T6: Fractions, Decimals & Percentages',
+        name: 'Fraction Operations & Equivalents',
+        tip: 'Make denominators equal before adding or subtracting fractions. Multiply numerators together and denominators together when multiplying.'
+      },
+      {
+        id: 't6_pct_change',
+        topicId: 'fdp',
+        strand: 'T6: Fractions, Decimals & Percentages',
+        name: 'Percentage Increase, Decrease & Expressing %',
         tip: 'Build percentages from 10% (÷ 10), 5% (half of 10%), and 1% (÷ 100). Add on for an increase; subtract for a discount.'
       },
+      // T7: Measurement (Perimeter, Area & Volume)
       {
-        id: 's2_ratio',
-        strand: 'Number & Percentages',
-        name: 'Ratio & Direct Proportion',
-        tip: 'Simplify ratios by dividing both sides by their highest common factor. For sharing in a ratio, add the parts first to find the value of 1 share.'
-      },
-      {
-        id: 's2_alg_simplify',
-        strand: 'Algebra & Equations',
-        name: 'Simplifying Expressions & Expanding Brackets',
-        tip: 'Collect like terms carefully (keep the sign in front of each term). Multiply every term inside a bracket by the term outside.'
-      },
-      {
-        id: 's2_alg_equations',
-        strand: 'Algebra & Equations',
-        name: 'Solving Linear Equations',
-        tip: 'Expand any brackets first, gather variable terms on one side and numbers on the other using inverse operations, then divide.'
-      },
-      {
-        id: 's2_alg_patterns',
-        strand: 'Algebra & Equations',
-        name: 'Formula Substitution & Linear Patterns',
-        tip: 'Substitute values inside brackets (especially negative numbers) and follow BODMAS. For linear sequences, check the constant step difference.'
-      },
-      {
-        id: 's2_area_2d',
-        strand: '2D & 3D Measurement',
+        id: 't7_area_2d',
+        topicId: 'measurement',
+        strand: 'T7: Measurement (Area & Volume)',
         name: 'Area of Triangles, Parallelograms & Kites',
         tip: 'Triangle: A = ½ × base × height. Parallelogram: A = base × vertical height. Kite/Rhombus: A = ½ × d₁ × d₂.'
       },
       {
-        id: 's2_circles',
-        strand: '2D & 3D Measurement',
-        name: 'Circle Circumference & Area (π = 3.14)',
-        tip: 'Use C = πd for circumference and A = πr² for area. Always check whether the question gives the radius r or full diameter d = 2r!'
-      },
-      {
-        id: 's2_volume',
-        strand: '2D & 3D Measurement',
+        id: 't7_volume_prisms',
+        topicId: 'measurement',
+        strand: 'T7: Measurement (Area & Volume)',
         name: 'Volume of Cuboids & Triangular Prisms',
-        tip: 'Cuboid: V = l × b × h. Triangular prism: find the triangle cross-section area first (½bh), then multiply by the prism length.'
+        tip: 'Cuboid: V = l × b × h. Triangular prism: find the triangle cross-section area (½bh) first, then multiply by length.'
+      },
+      // T8: Algebra: Formulae, Brackets & Equations
+      {
+        id: 't8_alg_sub_brackets',
+        topicId: 'algebra',
+        strand: 'T8: Algebra & Equations',
+        name: 'Substitution & Expanding Brackets',
+        tip: 'Multiply every term inside the bracket by the term outside, watching negative signs carefully.'
       },
       {
-        id: 's2_angles',
-        strand: 'Geometry & Statistics',
-        name: 'Angles in Triangles, Quads & Parallel Lines',
-        tip: 'Angles in a triangle = 180°, quadrilateral = 360°. Look for F-angles (corresponding, equal), Z-angles (alternate, equal), and vertically opposite angles.'
+        id: 't8_alg_equations',
+        topicId: 'algebra',
+        strand: 'T8: Algebra & Equations',
+        name: 'Solving Linear Equations (With & Without Brackets)',
+        tip: 'Expand any brackets first, gather variable terms on one side and numbers on the other using inverse operations.'
+      },
+      // T9: Angles & Angle Properties
+      {
+        id: 't9_angles',
+        topicId: 'angles',
+        strand: 'T9: Angles & Angle Properties',
+        name: 'Triangles, Quadrilaterals & Parallel Lines',
+        tip: 'Triangle = 180°, quadrilateral = 360°. Look for F-angles (corresponding, equal) and Z-angles (alternate, equal).'
+      },
+      // T10: Ratio & Direct Proportion
+      {
+        id: 't10_ratio_share',
+        topicId: 'ratio_proportion',
+        strand: 'T10: Ratio & Direct Proportion',
+        name: 'Simplifying & Sharing in a Ratio',
+        tip: 'Simplify ratios by dividing all parts by their HCF. For sharing, add the parts first to find the value of 1 share.'
       },
       {
-        id: 's2_stats_prob',
-        strand: 'Geometry & Statistics',
-        name: 'Averages, Range & Probability',
-        tip: 'Mean = total ÷ count. Median = middle value when ordered from smallest to largest. Range = highest − lowest. Probability = favourable ÷ total outcomes.'
+        id: 't10_direct_proportion',
+        topicId: 'ratio_proportion',
+        strand: 'T10: Ratio & Direct Proportion',
+        name: 'Direct Proportion (Unitary Method)',
+        tip: 'Divide to find the value of 1 unit first, then multiply by the required quantity.'
       }
     ];
 
-    // Dynamic Question Generators (2 distinct variants per subtopic = 24 fresh questions)
     function generateQuestionForSubtopic(subtopicId, variantIdx) {
       switch (subtopicId) {
-        // 1. Integers & Negative Numbers
-        case 's2_integers': {
+        // T1.1 Decimal Rounding & Calculations
+        case 't1_dec_rounding_ops': {
           if (variantIdx === 0) {
-            const start = randInt(-12, -3);
-            const rise = randInt(8, 17);
-            const drop = randInt(5, 11);
+            const whole = randInt(14, 65), d1 = randInt(1, 8), d2 = randInt(5, 9), d3 = randInt(1, 9);
+            const num = Number(`${whole}.${d1}${d2}${d3}`);
+            const rounded = num.toFixed(1);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Round ${num} to 1 decimal place.`,
+              placeholder: 'e.g. 24.6',
+              answer: rounded,
+              explanation: `The 2nd decimal digit is ${d2} (5 or more), so round up to ${rounded}.`
+            };
+          } else {
+            const a = randInt(185, 465) / 10, b = randInt(64, 148) / 10;
+            const ans = (a - b).toFixed(1);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Calculate:   ${a.toFixed(1)} − ${b.toFixed(1)}`,
+              placeholder: 'Enter decimal',
+              answer: ans,
+              explanation: `${a.toFixed(1)} − ${b.toFixed(1)} = ${ans}.`
+            };
+          }
+        }
+
+        // T1.2 Powers of 10 & BODMAS
+        case 't1_dec_powers_bodmas': {
+          if (variantIdx === 0) {
+            const base = randInt(32, 94) / 10, mult = pick([20, 30, 400]);
+            const ans = Number((base * mult).toPrecision(6));
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Calculate:   ${base.toFixed(1)} × ${mult}`,
+              placeholder: 'Enter your answer',
+              answer: String(ans),
+              explanation: `${base.toFixed(1)} × ${mult} = ${ans}.`
+            };
+          } else {
+            const sq = pick([3, 4, 5]), b1 = randInt(7, 12), b2 = randInt(2, 5);
+            const ans = sq * sq + 2 * (b1 - b2);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Use BODMAS to calculate:   ${sq}² + 2(${b1} − ${b2})`,
+              placeholder: 'Enter integer',
+              answer: String(ans),
+              explanation: `Brackets: (${b1} − ${b2}) = ${b1 - b2}. Powers: ${sq}² = ${sq * sq}. Then ${sq * sq} + 2 × ${b1 - b2} = ${sq * sq} + ${2 * (b1 - b2)} = ${ans}.`
+            };
+          }
+        }
+
+        // T2.1 Best Buys
+        case 't2_money_best_buys': {
+          if (variantIdx === 0) {
+            const p4 = pick([2.40, 2.80, 3.20]), p6 = pick([3.30, 3.90, 4.50]);
+            const u4 = (p4 / 4).toFixed(2), u6 = (p6 / 6).toFixed(2);
+            const best = Number(u6) < Number(u4) ? '6-pack' : '4-pack';
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `A 4-pack of juice costs £${p4.toFixed(2)} and a 6-pack costs £${p6.toFixed(2)}. Which pack is better value for money?`,
+              options: ['4-pack', '6-pack', 'Both cost the same per bottle', 'Cannot be determined'],
+              answer: best,
+              explanation: `4-pack = £${u4} per bottle; 6-pack = £${u6} per bottle. The ${best} is cheaper per bottle.`
+            };
+          } else {
+            const qty = pick([5, 6, 8]), unit = pick([0.45, 0.65, 0.75, 0.85]);
+            const total = (qty * unit).toFixed(2);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prefix: '£',
+              prompt: `A multipack of ${qty} cereal bars costs £${total}. Calculate the cost of 1 cereal bar.`,
+              placeholder: '0.00',
+              answer: unit.toFixed(2),
+              altAnswers: [`£${unit.toFixed(2)}`],
+              explanation: `£${total} ÷ ${qty} = £${unit.toFixed(2)} per bar.`
+            };
+          }
+        }
+
+        // T2.2 Profit, Loss & Currency Exchange
+        case 't2_money_profit_fx': {
+          if (variantIdx === 0) {
+            const rate = pick([1.15, 1.20, 1.25]), pounds = pick([200, 300, 400]);
+            const euros = (pounds * rate).toFixed(2);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prefix: '€',
+              prompt: `The exchange rate is £1 = €${rate.toFixed(2)}. Convert £${pounds} into euros (€).`,
+              placeholder: '0.00',
+              answer: String(Number(euros)),
+              altAnswers: [euros, `€${euros}`],
+              explanation: `Multiply by the exchange rate: £${pounds} × ${rate.toFixed(2)} = €${euros}.`
+            };
+          } else {
+            const cost = pick([40, 50, 80]), profitPct = pick([10, 20, 25]);
+            const sell = cost + (cost * profitPct) / 100;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prefix: '£',
+              prompt: `A shop buys a jacket for £${cost} and sells it to make a ${profitPct}% profit. Calculate the selling price.`,
+              placeholder: '0.00',
+              answer: String(sell),
+              altAnswers: [`£${sell}`, sell.toFixed(2)],
+              explanation: `${profitPct}% of £${cost} = £${(cost * profitPct) / 100}. Selling price = £${cost} + £${(cost * profitPct) / 100} = £${sell}.`
+            };
+          }
+        }
+
+        // T3.1 Squares, Cubes & Roots
+        case 't3_powers_roots': {
+          if (variantIdx === 0) {
+            const c = pick([2, 3, 4, 5]), s = pick([6, 7, 8, 9]);
+            const ans = c * c * c + s * s;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Calculate:   ${c}³ + ${s}²`,
+              placeholder: 'Enter integer',
+              answer: String(ans),
+              explanation: `${c}³ = ${c * c * c} and ${s}² = ${s * s}. Adding gives ${c * c * c} + ${s * s} = ${ans}.`
+            };
+          } else {
+            const r1 = pick([6, 7, 8, 9, 11, 12]), r2 = pick([2, 3, 4]);
+            const ans = r1 - r2;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Evaluate:   √${r1 * r1} − ∛${r2 * r2 * r2}`,
+              placeholder: 'Enter integer',
+              answer: String(ans),
+              explanation: `√${r1 * r1} = ${r1} and ∛${r2 * r2 * r2} = ${r2}, so ${r1} − ${r2} = ${ans}.`
+            };
+          }
+        }
+
+        // T3.2 Laws of Indices
+        case 't3_index_laws': {
+          if (variantIdx === 0) {
+            const p1 = randInt(4, 9), p2 = randInt(3, 7), ansP = p1 + p2;
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `Simplify:   x^${p1} × x^${p2}`,
+              options: shuffle([`x^${ansP}`, `x^${p1 * p2}`, `2x^${ansP}`, `x^${Math.abs(p1 - p2)}`]),
+              answer: `x^${ansP}`,
+              explanation: `When multiplying powers with the same base, add the indices: ${p1} + ${p2} = ${ansP}, giving x^${ansP}.`
+            };
+          } else {
+            const p1 = randInt(8, 14), p2 = randInt(3, 6), ansP = p1 - p2;
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `Simplify:   y^${p1} ÷ y^${p2}`,
+              options: shuffle([`y^${ansP}`, `y^${p1 + p2}`, `1^${ansP}`, `y^${Math.floor(p1 / p2)}`]),
+              answer: `y^${ansP}`,
+              explanation: `When dividing powers with the same base, subtract the indices: ${p1} − ${p2} = ${ansP}, giving y^${ansP}.`
+            };
+          }
+        }
+
+        // T4.1 HCF & LCM
+        case 't4_hcf_lcm': {
+          if (variantIdx === 0) {
+            const sets = [
+              { a: 24, b: 36, hcf: 12 },
+              { a: 18, b: 45, hcf: 9 },
+              { a: 28, b: 42, hcf: 14 },
+              { a: 30, b: 48, hcf: 6 }
+            ];
+            const s = pick(sets);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Find the Highest Common Factor (HCF) of ${s.a} and ${s.b}.`,
+              placeholder: 'Enter HCF',
+              answer: String(s.hcf),
+              explanation: `The largest whole number that divides exactly into both ${s.a} and ${s.b} is ${s.hcf}.`
+            };
+          } else {
+            const sets = [
+              { a: 6, b: 8, lcm: 24 },
+              { a: 9, b: 12, lcm: 36 },
+              { a: 8, b: 10, lcm: 40 },
+              { a: 12, b: 15, lcm: 60 }
+            ];
+            const s = pick(sets);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Find the Lowest Common Multiple (LCM) of ${s.a} and ${s.b}.`,
+              placeholder: 'Enter LCM',
+              answer: String(s.lcm),
+              explanation: `Listing multiples of ${s.a} and ${s.b} gives the smallest common multiple ${s.lcm}.`
+            };
+          }
+        }
+
+        // T4.2 Prime Factorisation
+        case 't4_prime_factors': {
+          const items = [
+            { n: 36, ans: '2² × 3²', wrong: ['4 × 9', '2 × 3²', '2³ × 3'] },
+            { n: 40, ans: '2³ × 5', wrong: ['2² × 10', '4 × 2 × 5', '2² × 5²'] },
+            { n: 72, ans: '2³ × 3²', wrong: ['8 × 9', '2² × 3³', '2⁴ × 3'] },
+            { n: 60, ans: '2² × 3 × 5', wrong: ['4 × 15', '2 × 3² × 5', '2³ × 5'] }
+          ];
+          const item = items[(variantIdx * 2 + randInt(0, 1)) % items.length];
+          return {
+            subtopicId,
+            type: 'mcq',
+            prompt: `Express ${item.n} as a product of prime factors in index form.`,
+            options: shuffle([item.ans, ...item.wrong]),
+            answer: item.ans,
+            explanation: `Breaking ${item.n} into prime factors gives ${item.ans}.`
+          };
+        }
+
+        // T5.1 Integers
+        case 't5_integers': {
+          if (variantIdx === 0) {
+            const start = randInt(-12, -3), rise = randInt(8, 17), drop = randInt(5, 11);
             const ans = start + rise - drop;
             return {
               subtopicId,
@@ -481,9 +798,7 @@
               explanation: `${start} + ${rise} = ${start + rise}°C; then ${start + rise} − ${drop} = ${ans}°C.`
             };
           } else {
-            const a = -randInt(4, 9);
-            const b = randInt(3, 7);
-            const c = -randInt(6, 15);
+            const a = -randInt(4, 9), b = randInt(3, 7), c = -randInt(6, 15);
             const ans = a * b - c;
             return {
               subtopicId,
@@ -491,244 +806,92 @@
               prompt: `Calculate:   (${a}) × ${b} − (${c})`,
               placeholder: 'Enter integer',
               answer: String(ans),
-              explanation: `(${a}) × ${b} = ${a * b}. Subtracting (${c}) is the same as adding ${Math.abs(c)}: ${a * b} + ${Math.abs(c)} = ${ans}.`
+              explanation: `(${a}) × ${b} = ${a * b}. Subtracting (${c}) adds ${Math.abs(c)}: ${a * b} + ${Math.abs(c)} = ${ans}.`
             };
           }
         }
 
-        // 2. Fractions of Quantities & Operations
-        case 's2_fractions': {
+        // T6.1 Fraction Operations & Equivalents
+        case 't6_fractions_ops': {
           if (variantIdx === 0) {
-            const den = pick([5, 6, 7, 8, 9]);
-            const num = randInt(2, den - 1);
-            const unitVal = randInt(12, 28);
-            const total = den * unitVal;
-            const ans = num * unitVal;
+            const den = pick([5, 7, 8, 9]), num = randInt(2, den - 1), mult = randInt(5, 11);
+            const total = den * mult, ans = num * mult;
             return {
               subtopicId,
               type: 'numeric',
-              prompt: `Calculate  ${num}/${den}  of  ${total}.`,
-              placeholder: 'Enter number',
-              answer: String(ans),
-              explanation: `1/${den} of ${total} = ${total} ÷ ${den} = ${unitVal}. Multiply by ${num}: ${unitVal} × ${num} = ${ans}.`
-            };
-          } else {
-            const cases = [
-              { q: '2/3 + 1/4', ans: '11/12', opts: ['11/12', '3/7', '8/12', '3/12'], exp: 'Common denominator 12: 8/12 + 3/12 = 11/12.' },
-              { q: '3/4 − 1/3', ans: '5/12', opts: ['5/12', '2/1', '4/12', '2/7'], exp: 'Common denominator 12: 9/12 − 4/12 = 5/12.' },
-              { q: '4/5 − 1/2', ans: '3/10', opts: ['3/10', '3/3', '5/10', '3/7'], exp: 'Common denominator 10: 8/10 − 5/10 = 3/10.' },
-              { q: '3/5 + 3/10', ans: '9/10', opts: ['9/10', '6/15', '6/10', '3/5'], exp: 'Common denominator 10: 6/10 + 3/10 = 9/10.' }
-            ];
-            const item = pick(cases);
-            return {
-              subtopicId,
-              type: 'mcq',
-              prompt: `Evaluate:   ${item.q}`,
-              options: shuffle(item.opts),
-              answer: item.ans,
-              explanation: item.exp
-            };
-          }
-        }
-
-        // 3. Percentages & Percentage Change
-        case 's2_percentages': {
-          if (variantIdx === 0) {
-            const pct = pick([15, 25, 35, 45, 65]);
-            const base = pick([120, 160, 240, 320, 440]);
-            const ans = (pct / 100) * base;
-            return {
-              subtopicId,
-              type: 'numeric',
-              prompt: `Calculate ${pct}% of ${base}.`,
-              placeholder: 'Enter number',
-              answer: String(ans),
-              explanation: `10% of ${base} = ${base / 10} and 5% = ${base / 20}. Combining these gives ${pct}% of ${base} = ${ans}.`
-            };
-          } else {
-            const orig = pick([40, 60, 80, 120, 140]);
-            const discPct = pick([15, 20, 25, 30]);
-            const saving = (orig * discPct) / 100;
-            const sale = orig - saving;
-            return {
-              subtopicId,
-              type: 'numeric',
+              prompt: `Calculate ${num}/${den} of £${total}.`,
               prefix: '£',
-              prompt: `A pair of trainers normally costs £${orig}. In a sale, the price is reduced by ${discPct}%. Calculate the sale price.`,
-              placeholder: 'e.g. 64',
-              answer: String(sale),
-              altAnswers: [`£${sale}`, sale.toFixed(2)],
-              explanation: `${discPct}% of £${orig} = £${saving}. Sale price = £${orig} − £${saving} = £${sale}.`
-            };
-          }
-        }
-
-        // 4. Ratio & Direct Proportion
-        case 's2_ratio': {
-          if (variantIdx === 0) {
-            const k = randInt(4, 9);
-            const a = pick([2, 3, 5]) * k;
-            const b = pick([4, 7, 8]) * k;
-            const g = (function gcd(x, y) { return y === 0 ? x : gcd(y, x % y); })(a, b);
-            const ans = `${a / g} : ${b / g}`;
-            const wrong1 = `${a / 2} : ${b / 2}`;
-            const wrong2 = `${b / g} : ${a / g}`;
-            const wrong3 = `1 : ${Math.round(b / a)}`;
-            return {
-              subtopicId,
-              type: 'mcq',
-              prompt: `Write the ratio  ${a} : ${b}  in its simplest form.`,
-              options: shuffle([ans, wrong1, wrong2, wrong3]),
-              answer: ans,
-              explanation: `Divide both numbers by their highest common factor (${g}): ${a} ÷ ${g} = ${a / g} and ${b} ÷ ${g} = ${b / g} → ${ans}.`
-            };
-          } else {
-            const r1 = pick([2, 3, 4]);
-            const r2 = pick([3, 5, 7]);
-            const shareVal = randInt(8, 16);
-            const total = (r1 + r2) * shareVal;
-            const ans = r2 * shareVal;
-            return {
-              subtopicId,
-              type: 'numeric',
-              prefix: '£',
-              prompt: `A prize of £${total} is shared between Liam and Maya in the ratio ${r1} : ${r2}. How much does Maya receive?`,
               placeholder: 'Enter amount',
               answer: String(ans),
               altAnswers: [`£${ans}`],
-              explanation: `Total parts = ${r1} + ${r2} = ${r1 + r2}. One share = £${total} ÷ ${r1 + r2} = £${shareVal}. Maya gets ${r2} × £${shareVal} = £${ans}.`
+              explanation: `1/${den} of £${total} = £${mult}, so ${num}/${den} of £${total} = ${num} × £${mult} = £${ans}.`
             };
-          }
-        }
-
-        // 5. Simplifying Expressions & Expanding Brackets
-        case 's2_alg_simplify': {
-          if (variantIdx === 0) {
-            const a = randInt(5, 9);
-            const b = randInt(3, 8);
-            const c = randInt(2, a - 1);
-            const d = randInt(1, b - 1);
-            const rx = a - c;
-            const ry = b - d;
-            const ans = `${rx}x + ${ry}y`;
+          } else {
+            const combos = [
+              { q: '2/3 + 1/4', ans: '11/12', opts: ['11/12', '3/7', '3/12', '9/12'] },
+              { q: '3/4 − 2/5', ans: '7/20', opts: ['7/20', '1/1', '5/20', '1/9'] },
+              { q: '3/5 + 1/2', ans: '11/10', opts: ['11/10', '4/7', '4/10', '9/10'] },
+              { q: '5/6 − 1/3', ans: '1/2', opts: ['1/2', '4/3', '2/6', '4/6'] }
+            ];
+            const c = pick(combos);
             return {
               subtopicId,
               type: 'mcq',
-              prompt: `Simplify:   ${a}x + ${b}y − ${c}x − ${d}y`,
-              options: shuffle([
-                ans,
-                `${a + c}x + ${b + d}y`,
-                `${rx}x − ${ry}y`,
-                `${rx + ry}xy`
-              ]),
-              answer: ans,
-              explanation: `Collect x terms (${a}x − ${c}x = ${rx}x) and y terms (${b}y − ${d}y = ${ry}y) to get ${ans}.`
-            };
-          } else {
-            const k = randInt(3, 6);
-            const a = randInt(2, 4);
-            const b = randInt(2, 7);
-            const extra = randInt(2, 9);
-            const ans = `${k * a}x + ${k * b + extra}`;
-            return {
-              subtopicId,
-              type: 'mcq',
-              prompt: `Expand and simplify:   ${k}(${a}x + ${b}) + ${extra}`,
-              options: shuffle([
-                ans,
-                `${k * a}x + ${b + extra}`,
-                `${k * a}x + ${k * b}`,
-                `${k + a}x + ${k * b + extra}`
-              ]),
-              answer: ans,
-              explanation: `${k}(${a}x + ${b}) = ${k * a}x + ${k * b}. Adding ${extra} gives ${ans}.`
+              prompt: `Calculate and simplify:   ${c.q}`,
+              options: shuffle(c.opts),
+              answer: c.ans,
+              explanation: `Converting to a common denominator gives ${c.ans}.`
             };
           }
         }
 
-        // 6. Solving Linear Equations
-        case 's2_alg_equations': {
+        // T6.2 Percentage Increase, Decrease & Expressing %
+        case 't6_pct_change': {
           if (variantIdx === 0) {
-            const x = randInt(3, 11);
-            const a = randInt(3, 7);
-            const b = randInt(4, 15);
-            const rhs = a * x - b;
+            const base = pick([60, 80, 120, 140, 240]), pct = pick([15, 20, 25, 35]);
+            const discount = (base * pct) / 100, ans = base - discount;
             return {
               subtopicId,
               type: 'numeric',
-              prefix: 'x =',
-              prompt: `Solve the equation:   ${a}x − ${b} = ${rhs}`,
-              placeholder: 'Value of x',
-              answer: String(x),
-              altAnswers: [`x=${x}`, `x = ${x}`],
-              explanation: `Add ${b} to both sides: ${a}x = ${rhs + b}. Divide by ${a}: x = ${x}.`
-            };
-          } else {
-            const x = randInt(2, 8);
-            const a = randInt(5, 8);
-            const c = randInt(2, 4);
-            const d = randInt(3, 12);
-            const b = (a - c) * x - d;
-            return {
-              subtopicId,
-              type: 'numeric',
-              prefix: 'x =',
-              prompt: `Solve the equation:   ${a}x − ${b} = ${c}x + ${d}`,
-              placeholder: 'Value of x',
-              answer: String(x),
-              altAnswers: [`x=${x}`, `x = ${x}`],
-              explanation: `Subtract ${c}x from both sides: ${a - c}x − ${b} = ${d}. Add ${b}: ${a - c}x = ${d + b} → x = ${x}.`
-            };
-          }
-        }
-
-        // 7. Formula Substitution & Linear Patterns
-        case 's2_alg_patterns': {
-          if (variantIdx === 0) {
-            const a = randInt(2, 5);
-            const b = randInt(3, 9);
-            const x = randInt(4, 9);
-            const y = randInt(2, 6);
-            const ans = a * x - b * y;
-            return {
-              subtopicId,
-              type: 'numeric',
-              prompt: `Given the formula  P = ${a}x − ${b}y, find the value of P when x = ${x} and y = ${y}.`,
-              placeholder: 'Value of P',
+              prefix: '£',
+              prompt: `A pair of trainers normally costs £${base}. In a sale, the price is reduced by ${pct}%. Calculate the sale price.`,
+              placeholder: 'Enter price',
               answer: String(ans),
-              explanation: `P = ${a}(${x}) − ${b}(${y}) = ${a * x} − ${b * y} = ${ans}.`
+              altAnswers: [`£${ans}`],
+              explanation: `${pct}% of £${base} = £${discount}. Sale price = £${base} − £${discount} = £${ans}.`
             };
           } else {
-            const step = randInt(3, 7);
-            const start = randInt(2, 11);
-            const seq = [start, start + step, start + 2 * step, start + 3 * step];
-            const term10 = start + 9 * step;
+            const items = [
+              { mark: 18, total: 24, ans: 75 },
+              { mark: 14, total: 20, ans: 70 },
+              { mark: 27, total: 30, ans: 90 },
+              { mark: 16, total: 25, ans: 64 }
+            ];
+            const it = pick(items);
             return {
               subtopicId,
               type: 'numeric',
-              prompt: `A linear number sequence begins:  ${seq.join(', ')}, ...  What is the 10th term of this sequence?`,
-              placeholder: 'Enter 10th term',
-              answer: String(term10),
-              explanation: `The sequence increases by ${step} each time (nth term = ${step}n ${start - step >= 0 ? '+ ' + (start - step) : '− ' + Math.abs(start - step)}). The 10th term is ${start} + 9 × ${step} = ${term10}.`
+              suffix: '%',
+              prompt: `A pupil scores ${it.mark} out of ${it.total} on a test. Express this score as a percentage.`,
+              placeholder: 'Enter %',
+              answer: String(it.ans),
+              altAnswers: [`${it.ans}%`],
+              explanation: `${it.mark}/${it.total} × 100% = ${it.ans}%.`
             };
           }
         }
 
-        // 8. Area of Triangles, Parallelograms & Kites
-        case 's2_area_2d': {
+        // T7.1 Area of 2D Shapes
+        case 't7_area_2d': {
           if (variantIdx === 0) {
-            const base = randInt(8, 16) * 2;
-            const height = randInt(7, 15);
-            const slant = height + randInt(2, 5);
-            const area = 0.5 * base * height;
+            const b = randInt(8, 16), h = randInt(5, 11), area = (b * h) / 2;
             const svg = `
-              <svg viewBox="0 0 280 165" class="w-64 h-auto">
-                <polygon points="35,135 235,135 165,30" fill="#FEF9C3" stroke="#990000" stroke-width="2.5" stroke-linejoin="round"/>
-                <line x1="165" y1="30" x2="165" y2="135" stroke="#1E293B" stroke-width="1.8" stroke-dasharray="5 4"/>
-                <polyline points="165,123 177,123 177,135" fill="none" stroke="#1E293B" stroke-width="1.5"/>
-                <text x="135" y="153" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">${base} cm</text>
-                <text x="173" y="88" font-size="12" font-weight="800" fill="#990000">${height} cm</text>
-                <text x="210" y="78" font-size="11" font-weight="600" fill="#64748B">${slant} cm</text>
+              <svg viewBox="0 0 260 155" class="w-64 h-auto">
+                <polygon points="40,125 220,125 145,35" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/>
+                <line x1="145" y1="35" x2="145" y2="125" stroke="#1E293B" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <polyline points="145,113 157,113 157,125" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+                <text x="130" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">base = ${b} cm</text>
+                <text x="153" y="84" font-size="12" font-weight="700" fill="#990000">h = ${h} cm</text>
               </svg>`;
             return {
               subtopicId,
@@ -738,204 +901,213 @@
               visualSvg: svg,
               placeholder: 'Area',
               answer: String(area),
-              altAnswers: [`${area} cm²`, `${area}cm²`],
-              explanation: `Use the perpendicular height (${height} cm): Area = ½ × base × height = ½ × ${base} × ${height} = ${area} cm².`
+              explanation: `A = ½ × base × height = ½ × ${b} × ${h} = ${area} cm².`
             };
           } else {
-            const d1 = randInt(6, 12) * 2;
-            const d2 = randInt(7, 15);
-            const area = 0.5 * d1 * d2;
-            const svg = `
-              <svg viewBox="0 0 240 175" class="w-56 h-auto">
-                <polygon points="120,18 190,68 120,152 50,68" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/>
-                <line x1="120" y1="18" x2="120" y2="152" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="4 3"/>
-                <line x1="50" y1="68" x2="190" y2="68" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="4 3"/>
-                <text x="128" y="115" font-size="11.5" font-weight="800" fill="#990000">${d2} cm</text>
-                <text x="82" y="61" font-size="11.5" font-weight="800" fill="#1E293B">${d1} cm</text>
-              </svg>`;
+            const d1 = randInt(6, 12) * 2, d2 = randInt(5, 11), area = (d1 * d2) / 2;
             return {
               subtopicId,
               type: 'numeric',
               suffix: 'cm²',
-              prompt: `A kite has diagonals measuring ${d1} cm and ${d2} cm. Calculate its area.`,
-              visualSvg: svg,
+              prompt: `A kite has diagonals measuring ${d1} cm and ${d2} cm. Calculate the area of the kite.`,
               placeholder: 'Area',
               answer: String(area),
-              altAnswers: [`${area} cm²`],
               explanation: `Area of a kite = ½ × d₁ × d₂ = ½ × ${d1} × ${d2} = ${area} cm².`
             };
           }
         }
 
-        // 9. Circle Circumference & Area (pi = 3.14)
-        case 's2_circles': {
+        // T7.2 Volume of Cuboids & Triangular Prisms
+        case 't7_volume_prisms': {
           if (variantIdx === 0) {
-            const d = pick([10, 20, 30, 40]);
-            const circ = Number((3.14 * d).toFixed(2));
-            const svg = `
-              <svg viewBox="0 0 220 170" class="w-52 h-auto">
-                <circle cx="110" cy="85" r="62" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/>
-                <line x1="48" y1="85" x2="172" y2="85" stroke="#1E293B" stroke-width="2"/>
-                <circle cx="110" cy="85" r="3" fill="#1E293B"/>
-                <text x="110" y="77" text-anchor="middle" font-size="12" font-weight="800" fill="#990000">d = ${d} cm</text>
-              </svg>`;
-            return {
-              subtopicId,
-              type: 'numeric',
-              suffix: 'cm',
-              prompt: `Calculate the circumference of a circle with diameter ${d} cm (take π = 3.14).`,
-              visualSvg: svg,
-              placeholder: 'Circumference',
-              answer: String(circ),
-              altAnswers: [`${circ} cm`],
-              explanation: `C = πd = 3.14 × ${d} = ${circ} cm.`
-            };
-          } else {
-            const r = pick([5, 10]);
-            const area = Number((3.14 * r * r).toFixed(2));
-            const svg = `
-              <svg viewBox="0 0 220 170" class="w-52 h-auto">
-                <circle cx="110" cy="85" r="62" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/>
-                <line x1="110" y1="85" x2="172" y2="85" stroke="#1E293B" stroke-width="2"/>
-                <circle cx="110" cy="85" r="3" fill="#1E293B"/>
-                <text x="141" y="77" text-anchor="middle" font-size="12" font-weight="800" fill="#990000">r = ${r} cm</text>
-              </svg>`;
-            return {
-              subtopicId,
-              type: 'numeric',
-              suffix: 'cm²',
-              prompt: `Calculate the area of a circle with radius ${r} cm (take π = 3.14).`,
-              visualSvg: svg,
-              placeholder: 'Area',
-              answer: String(area),
-              altAnswers: [`${area} cm²`],
-              explanation: `A = πr² = 3.14 × ${r}² = 3.14 × ${r * r} = ${area} cm².`
-            };
-          }
-        }
-
-        // 10. Volume of Cuboids & Triangular Prisms
-        case 's2_volume': {
-          if (variantIdx === 0) {
-            const l = randInt(6, 12);
-            const b = randInt(4, 8);
-            const h = randInt(3, 7);
-            const vol = l * b * h;
-            const svg = `
-              <svg viewBox="0 0 260 165" class="w-60 h-auto">
-                <polygon points="45,130 165,130 165,70 45,70" fill="#FEF9C3" stroke="#990000" stroke-width="2.2"/>
-                <polyline points="45,70 85,40 205,40 205,100 165,130" fill="none" stroke="#990000" stroke-width="2.2"/>
-                <line x1="165" y1="70" x2="205" y2="40" stroke="#990000" stroke-width="2.2"/>
-                <text x="105" y="148" text-anchor="middle" font-size="11.5" font-weight="800">${l} cm</text>
-                <text x="195" y="124" font-size="11.5" font-weight="800">${b} cm</text>
-                <text x="213" y="74" font-size="11.5" font-weight="800" fill="#99000">${h} cm</text>
-              </svg>`;
+            const l = randInt(5, 9), b = randInt(3, 6), h = randInt(4, 7), vol = l * b * h;
             return {
               subtopicId,
               type: 'numeric',
               suffix: 'cm³',
-              prompt: `Calculate the volume of the cuboid shown below.`,
-              visualSvg: svg,
+              prompt: `Calculate the volume of a cuboid measuring ${l} cm long, ${b} cm wide and ${h} cm high.`,
               placeholder: 'Volume',
               answer: String(vol),
-              altAnswers: [`${vol} cm³`],
-              explanation: `Volume = length × breadth × height = ${l} × ${b} × ${h} = ${vol} cm³.`
+              explanation: `V = l × b × h = ${l} × ${b} × ${h} = ${vol} cm³.`
             };
           } else {
-            const b = pick([6, 8, 10]);
-            const h = randInt(4, 7);
-            const len = randInt(9, 15);
-            const crossArea = 0.5 * b * h;
-            const vol = crossArea * len;
+            const triB = randInt(4, 8), triH = randInt(3, 6), len = randInt(6, 12);
+            const crossArea = (triB * triH) / 2, vol = crossArea * len;
             return {
               subtopicId,
               type: 'numeric',
               suffix: 'cm³',
-              prompt: `A triangular prism has a triangular cross-section of base ${b} cm and height ${h} cm. If the prism is ${len} cm long, calculate its volume.`,
+              prompt: `A triangular prism has a triangular cross-section of base ${triB} cm and height ${triH} cm, and a prism length of ${len} cm. Calculate its volume.`,
               placeholder: 'Volume',
               answer: String(vol),
-              altAnswers: [`${vol} cm³`],
-              explanation: `Area of triangle = ½ × ${b} × ${h} = ${crossArea} cm². Volume = ${crossArea} × ${len} = ${vol} cm³.`
+              explanation: `Triangle area = ½ × ${triB} × ${triH} = ${crossArea} cm². Volume = ${crossArea} × ${len} = ${vol} cm³.`
             };
           }
         }
 
-        // 11. Angles in Triangles, Quads & Parallel Lines
-        case 's2_angles': {
+        // T8.1 Substitution & Expanding Brackets
+        case 't8_alg_sub_brackets': {
           if (variantIdx === 0) {
-            const a1 = randInt(42, 74);
-            const a2 = randInt(45, 78);
-            const missing = 180 - a1 - a2;
-            const svg = `
-              <svg viewBox="0 0 260 155" class="w-60 h-auto">
-                <polygon points="35,130 225,130 145,28" fill="#FEF9C3" stroke="#990000" stroke-width="2.5" stroke-linejoin="round"/>
-                <text x="64" y="122" font-size="12" font-weight="800" fill="#1E293B">${a1}°</text>
-                <text x="176" y="122" font-size="12" font-weight="800" fill="#1E293B">${a2}°</text>
-                <text x="141" y="56" text-anchor="middle" font-size="14" font-weight="800" font-style="italic" fill="#990000">x</text>
-              </svg>`;
+            const x = pick([-3, -2, 2, 3, 4]), y = pick([2, 3, 5]);
+            const ans = 3 * x * x - 2 * y;
             return {
               subtopicId,
               type: 'numeric',
-              suffix: '°',
-              prompt: `Calculate the size of missing angle x in the triangle below.`,
-              visualSvg: svg,
-              placeholder: 'Degrees',
-              answer: String(missing),
-              altAnswers: [`${missing}°`],
-              explanation: `Angles in a triangle add up to 180°: x = 180° − (${a1}° + ${a2}°) = 180° − ${a1 + a2}° = ${missing}°.`
+              prompt: `Evaluate 3x² − 2y when x = ${x} and y = ${y}.`,
+              placeholder: 'Enter value',
+              answer: String(ans),
+              explanation: `3 × (${x})² − 2 × ${y} = 3 × ${x * x} − ${2 * y} = ${3 * x * x} − ${2 * y} = ${ans}.`
             };
           } else {
-            const angle = randInt(52, 128);
-            const svg = `
-              <svg viewBox="0 0 280 165" class="w-64 h-auto">
-                <line x1="30" y1="50" x2="250" y2="50" stroke="#1E293B" stroke-width="2.5"/>
-                <line x1="30" y1="120" x2="250" y2="120" stroke="#1E293B" stroke-width="2.5"/>
-                <polygon points="135,44 147,50 135,56" fill="#990000"/>
-                <polygon points="135,114 147,120 135,126" fill="#990000"/>
-                <line x1="85" y1="150" x2="195" y2="20" stroke="#990000" stroke-width="2.4"/>
-                <text x="172" y="68" font-size="12.5" font-weight="800" fill="#1E293B">${angle}°</text>
-                <text x="115" y="138" font-size="14" font-weight="800" font-style="italic" fill="#990000">y</text>
-              </svg>`;
-            return {
-              subtopicId,
-              type: 'numeric',
-              suffix: '°',
-              prompt: `Two parallel lines are crossed by a transversal. Using the angle properties of parallel lines, state the size of angle y.`,
-              visualSvg: svg,
-              placeholder: 'Degrees',
-              answer: String(angle),
-              altAnswers: [`${angle}°`],
-              explanation: `Corresponding (F) / vertically opposite angles on parallel lines are equal, so y = ${angle}°.`
-            };
-          }
-        }
-
-        // 12. Averages, Range & Probability
-        case 's2_stats_prob': {
-          if (variantIdx === 0) {
-            const mean = randInt(11, 19);
-            const nums = [mean - 5, mean - 2, mean, mean + 2, mean + 5];
-            const displayed = shuffle(nums);
-            return {
-              subtopicId,
-              type: 'numeric',
-              prompt: `Calculate the mean of these five numbers:   ${displayed.join(', ')}`,
-              placeholder: 'Enter mean',
-              answer: String(mean),
-              explanation: `Total = ${nums.reduce((a, b) => a + b, 0)}. Divide by 5: ${nums.reduce((a, b) => a + b, 0)} ÷ 5 = ${mean}.`
-            };
-          } else {
-            const red = randInt(3, 6);
-            const blue = randInt(2, 5);
-            const green = 10 - red - blue;
-            const ans = `${red}/10`;
+            const a = randInt(3, 6), b = randInt(2, 5), c = randInt(2, 4), d = randInt(1, 4);
+            const coef = a + c, num = a * b - c * d;
+            const correct = `${coef}x ${num >= 0 ? '+ ' + num : '− ' + Math.abs(num)}`;
             return {
               subtopicId,
               type: 'mcq',
-              prompt: `A bag contains ${red} red counters, ${blue} blue counters, and ${green} green counters. One counter is picked at random. What is the probability that it is red?`,
-              options: shuffle([ans, `${red}/${blue + green}`, `1/${red}`, `${blue + green}/10`]),
-              answer: ans,
-              explanation: `There are ${red} red counters out of ${red + blue + green} counters in total, giving a probability of ${ans}.`
+              prompt: `Expand and simplify:   ${a}(x + ${b}) + ${c}(x − ${d})`,
+              options: shuffle([
+                correct,
+                `${coef}x + ${a * b + c * d}`,
+                `${coef}x + ${b - d}`,
+                `${a * c}x ${num >= 0 ? '+ ' + num : '− ' + Math.abs(num)}`
+              ]),
+              answer: correct,
+              explanation: `${a}x + ${a * b} + ${c}x − ${c * d} = ${correct}.`
+            };
+          }
+        }
+
+        // T8.2 Solving Linear Equations
+        case 't8_alg_equations': {
+          if (variantIdx === 0) {
+            const x = randInt(2, 9), a = randInt(4, 8), b = randInt(2, 5), c = randInt(3, 12);
+            const rhs = a * x - b * x + c;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Solve for x:   ${a}x − ${c} = ${b}x + ${rhs - c}`,
+              placeholder: 'x =',
+              answer: String(x),
+              explanation: `Subtract ${b}x from both sides: ${a - b}x − ${c} = ${rhs - c}. Add ${c}: ${a - b}x = ${rhs}, so x = ${x}.`
+            };
+          } else {
+            const x = randInt(2, 8), mult = randInt(3, 6), add = randInt(1, 5);
+            const rhs = mult * (x + add);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Solve for x:   ${mult}(x + ${add}) = ${rhs}`,
+              placeholder: 'x =',
+              answer: String(x),
+              explanation: `Expand: ${mult}x + ${mult * add} = ${rhs} ⇒ ${mult}x = ${rhs - mult * add} ⇒ x = ${x}.`
+            };
+          }
+        }
+
+        // T9.1 Angles in Triangles, Quads & Parallel Lines
+        case 't9_angles': {
+          if (variantIdx === 0) {
+            const topAngle = pick([44, 52, 64, 72, 84]), baseAngle = (180 - topAngle) / 2;
+            const svg = `
+              <svg viewBox="0 0 220 175" class="w-56 h-auto">
+                <polygon points="110,25 45,150 175,150" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/>
+                <line x1="71" y1="84" x2="84" y2="91" stroke="#1E293B" stroke-width="2"/>
+                <line x1="149" y1="84" x2="136" y2="91" stroke="#1E293B" stroke-width="2"/>
+                <text x="110" y="55" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E293B">${topAngle}°</text>
+                <text x="64" y="142" font-size="14" font-weight="800" font-style="italic" fill="#990000">x</text>
+              </svg>`;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: '°',
+              prompt: `The triangle shown is isosceles with two equal sides. Calculate the size of base angle x.`,
+              visualSvg: svg,
+              placeholder: 'Degrees',
+              answer: String(baseAngle),
+              altAnswers: [`${baseAngle}°`],
+              explanation: `Base angles in an isosceles triangle are equal: (180° − ${topAngle}°) ÷ 2 = ${180 - topAngle}° ÷ 2 = ${baseAngle}°.`
+            };
+          } else {
+            const zAngle = randInt(48, 128);
+            const svg = `
+              <svg viewBox="0 0 260 165" class="w-64 h-auto">
+                <line x1="25" y1="40" x2="235" y2="40" stroke="#111827" stroke-width="2.5"/>
+                <line x1="25" y1="125" x2="235" y2="125" stroke="#111827" stroke-width="2.5"/>
+                <polyline points="122,35 130,40 122,45" fill="none" stroke="#990000" stroke-width="2"/>
+                <polyline points="122,120 130,125 122,130" fill="none" stroke="#990000" stroke-width="2"/>
+                <line x1="75" y1="150" x2="185" y2="15" stroke="#990000" stroke-width="2.2"/>
+                <text x="128" y="57" font-size="12.5" font-weight="700" fill="#1E293B">${zAngle}°</text>
+                <text x="108" y="118" font-size="14" font-weight="800" font-style="italic" fill="#990000">y</text>
+              </svg>`;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: '°',
+              prompt: `The two horizontal lines are parallel. Calculate the size of alternate (Z) angle y.`,
+              visualSvg: svg,
+              placeholder: 'Degrees',
+              answer: String(zAngle),
+              altAnswers: [`${zAngle}°`],
+              explanation: `Alternate (Z) angles between parallel lines are equal, so y = ${zAngle}°.`
+            };
+          }
+        }
+
+        // T10.1 Simplifying & Sharing in a Ratio
+        case 't10_ratio_share': {
+          if (variantIdx === 0) {
+            const r1 = pick([2, 3, 4]), r2 = pick([5, 7]);
+            const shareVal = randInt(6, 12), total = (r1 + r2) * shareVal;
+            const larger = r2 * shareVal;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prefix: '£',
+              prompt: `Share £${total} in the ratio ${r1} : ${r2}. What is the value of the larger share?`,
+              placeholder: 'Enter amount',
+              answer: String(larger),
+              altAnswers: [`£${larger}`],
+              explanation: `Total parts = ${r1} + ${r2} = ${r1 + r2}. 1 share = £${total} ÷ ${r1 + r2} = £${shareVal}. Larger share = ${r2} × £${shareVal} = £${larger}.`
+            };
+          } else {
+            const hcf = pick([4, 6, 8]), a = 3 * hcf, b = 5 * hcf;
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `Simplify the ratio ${a} : ${b} fully.`,
+              options: shuffle(['3 : 5', '5 : 3', `${a / 2} : ${b / 2}`, '2 : 3']),
+              answer: '3 : 5',
+              explanation: `Divide both sides by their highest common factor (${hcf}) to get 3 : 5.`
+            };
+          }
+        }
+
+        // T10.2 Direct Proportion
+        case 't10_direct_proportion': {
+          if (variantIdx === 0) {
+            const q1 = pick([4, 5, 6]), unit = pick([3, 4, 5, 6]), q2 = pick([7, 8, 9]);
+            const cost1 = q1 * unit, cost2 = q2 * unit;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prefix: '£',
+              prompt: `If ${q1} identical cinema tickets cost £${cost1}, how much will ${q2} tickets cost?`,
+              placeholder: 'Enter amount',
+              answer: String(cost2),
+              altAnswers: [`£${cost2}`],
+              explanation: `1 ticket = £${cost1} ÷ ${q1} = £${unit}. Therefore ${q2} tickets = ${q2} × £${unit} = £${cost2}.`
+            };
+          } else {
+            const packs1 = pick([3, 4]), perPack = pick([15, 20, 25]), packs2 = pick([5, 6, 7]);
+            const total1 = packs1 * perPack, total2 = packs2 * perPack;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `If ${packs1} identical boxes hold ${total1} pens in total, how many pens do ${packs2} boxes hold?`,
+              placeholder: 'Enter integer',
+              answer: String(total2),
+              explanation: `1 box holds ${total1} ÷ ${packs1} = ${perPack} pens, so ${packs2} boxes hold ${packs2} × ${perPack} = ${total2} pens.`
             };
           }
         }
@@ -983,13 +1155,9 @@
       jotterBtn.classList.add('inline-flex');
 
       const badge = document.getElementById('quiz-mode-badge');
-      if (currentMode === 'focus') {
-        badge.textContent = 'Focus Practice';
-      } else if (currentMode === 'quick') {
-        badge.textContent = 'Quick Check';
-      } else {
-        badge.textContent = 'Full Diagnostic';
-      }
+      if (currentMode === 'focus') badge.textContent = 'Focus Practice';
+      else if (currentMode === 'quick') badge.textContent = 'Quick Check';
+      else badge.textContent = 'Full Diagnostic';
 
       document.getElementById('q-total-num').textContent = questions.length;
       renderQuestion();
@@ -1128,15 +1296,15 @@
 
     function isAnswerCorrect(q, rawUserAns) {
       if (!rawUserAns) return false;
-      const cleanUser = String(rawUserAns).trim().replace(/,/g, '').replace(/^£/, '').replace(/°$/, '').replace(/\s+/g, '');
-      const cleanAns = String(q.answer).trim().replace(/,/g, '').replace(/^£/, '').replace(/°$/, '').replace(/\s+/g, '');
+      const cleanUser = String(rawUserAns).trim().replace(/,/g, '').replace(/^£/, '').replace(/^€/, '').replace(/°$/, '').replace(/%$/, '');
+      const cleanAns = String(q.answer).trim().replace(/,/g, '').replace(/^£/, '').replace(/^€/, '').replace(/°$/, '').replace(/%$/, '');
       if (q.type === 'mcq') {
         return String(rawUserAns).trim() === String(q.answer).trim();
       }
-      if (cleanUser.toLowerCase() === cleanAns.toLowerCase()) return true;
-      if (q.altAnswers && q.altAnswers.some(a => String(a).trim().replace(/,/g, '').replace(/\s+/g, '').toLowerCase() === cleanUser.toLowerCase())) return true;
+      if (cleanUser === cleanAns) return true;
+      if (q.altAnswers && q.altAnswers.some(a => String(a).trim().replace(/,/g, '') === cleanUser)) return true;
       if (!isNaN(Number(cleanUser)) && !isNaN(Number(cleanAns)) && cleanUser !== '') {
-        return Math.abs(Number(cleanUser) - Number(cleanAns)) < 1e-4;
+        return Math.abs(Number(cleanUser) - Number(cleanAns)) < 1e-6;
       }
       return false;
     }
@@ -1150,9 +1318,9 @@
 
       const name = document.getElementById('pupil-name').value.trim();
       const cls = document.getElementById('pupil-class').value.trim();
-      const title = name ? `${name}${cls ? ' (' + cls + ')' : ''} — Diagnostic Profile` : 'Your S2 Maths Diagnostic Profile';
+      const title = name ? `${name}${cls ? ' (' + cls + ')' : ''} — S2 Diagnostic Profile` : 'Your S2 Maths Diagnostic Profile';
       document.getElementById('res-heading').textContent = title;
-      document.getElementById('res-subheading').textContent = `Completed on ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} • S2 Mathematics Block Test Preparation`;
+      document.getElementById('res-subheading').textContent = `Completed on ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} • Synced with S2 Question Generator`;
 
       let totalCorrect = 0;
       const statsBySubtopic = {};
@@ -1196,7 +1364,12 @@
               <span>${st.name}</span>
               <span class="font-mono">${st.correct}/${st.total}</span>
             </div>
-            <p class="text-rose-800/90 leading-relaxed">${st.tip}</p>`;
+            <p class="text-rose-800/90 leading-relaxed">${st.tip}</p>
+            <div class="pt-1 no-print">
+              <a href="s2.html?topic=${st.topicId}" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-crimson hover:underline">
+                Practise ${st.strand} in S2 Generator ↗
+              </a>
+            </div>`;
           listRed.appendChild(card);
         } else if (ratio < 0.8) {
           amberCount++;
@@ -1207,7 +1380,12 @@
               <span>${st.name}</span>
               <span class="font-mono">${st.correct}/${st.total}</span>
             </div>
-            <p class="text-amber-900/90 leading-relaxed">${st.tip}</p>`;
+            <p class="text-amber-900/90 leading-relaxed">${st.tip}</p>
+            <div class="pt-1 no-print">
+              <a href="s2.html?topic=${st.topicId}" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-900 hover:underline">
+                Practise ${st.strand} in S2 Generator ↗
+              </a>
+            </div>`;
           listAmber.appendChild(card);
         } else {
           greenCount++;

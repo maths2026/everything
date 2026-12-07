@@ -1190,20 +1190,50 @@
         paper: 'Paper 1 (Non-Calc)',
         marks: 3,
         build: () => {
-          const p = randInt(2, 5);
-          const q = randInt(2, 5);
-          const a = randInt(1, 4);
-          const b = randInt(1, 4);
-          const xCoef = p - q;
-          const num = -p * b - q * a;
-          const numHtml = `${xCoef}${v('x')} ${fmtSign(num)}`;
-          const denHtml = `(${v('x')} + ${a})(${v('x')} &minus; ${b})`;
+          const op = pick(['add', 'sub', 'mul', 'div']);
+
+          if (op === 'add' || op === 'sub') {
+            let p = randInt(2, 5);
+            let q = randInt(2, 5);
+            if (op === 'sub' && p === q) p++;
+            const a = randInt(1, 4);
+            const b = randInt(1, 4);
+            const xCoef = op === 'add' ? p + q : p - q;
+            const num = op === 'add' ? (-p * b + q * a) : (-p * b - q * a);
+            const signSym = op === 'add' ? '+' : '&minus;';
+            const numHtml = num === 0 ? `${xCoef}${v('x')}` : `${xCoef}${v('x')} ${fmtSign(num)}`;
+            const numAscii = num === 0 ? `${xCoef}x` : `${xCoef}x ${fmtSignAscii(num)}`;
+            const denHtml = `(${v('x')} + ${a})(${v('x')} &minus; ${b})`;
+            return {
+              promptHtml: `Express as a single fraction: &nbsp;${frac(p, `${v('x')} + ${a}`)} ${signSym} ${frac(q, `${v('x')} &minus; ${b}`)}`,
+              placeholder: 'e.g. (5x - 1)/((x + 1)(x - 2))',
+              answer: `(${numAscii})/((x + ${a})(x - ${b}))`,
+              answerHtml: frac(numHtml, denHtml, true),
+              solutionHtml: `${frac(`${p}(${v('x')} &minus; ${b}) ${signSym} ${q}(${v('x')} + ${a})`, denHtml, true)} = ${frac(numHtml, denHtml, true)}.`
+            };
+          }
+
+          if (op === 'mul') {
+            const a = pick([2, 3, 4, 5]);
+            const k = pick([2, 3, 4]);
+            return {
+              promptHtml: `Simplify fully: &nbsp;${frac(`${v('x')}${sup(2)} &minus; ${a * a}`, `${k}${v('x')}`)} &times; ${frac(`${v('x')}${sup(2)}`, `${v('x')} + ${a}`)}`,
+              placeholder: 'e.g. x(x - 3)/2',
+              answer: `x(x - ${a})/${k}`,
+              answerHtml: frac(`${v('x')}(${v('x')} &minus; ${a})`, k, true),
+              solutionHtml: `Factorise and cancel (${v('x')} + ${a}) and ${v('x')}: ${frac(`(${v('x')} &minus; ${a})(${v('x')} + ${a})`, `${k}${v('x')}`, true)} &times; ${frac(`${v('x')}${sup(2)}`, `${v('x')} + ${a}`, true)} = ${frac(`${v('x')}(${v('x')} &minus; ${a})`, k, true)}.`
+            };
+          }
+
+          // op === 'div'
+          const a = pick([2, 3, 4, 5]);
+          const k = pick([2, 3, 4, 5]);
           return {
-            promptHtml: `Express as a single fraction: &nbsp;${frac(p, `${v('x')} + ${a}`)} &minus; ${frac(q, `${v('x')} &minus; ${b}`)}`,
-            placeholder: 'e.g. (x - 8)/((x + 1)(x - 2))',
-            answer: `(${xCoef}x ${fmtSignAscii(num)})/((x + ${a})(x - ${b}))`,
-            answerHtml: frac(numHtml, denHtml, true),
-            solutionHtml: `${frac(`${p}(${v('x')} &minus; ${b}) &minus; ${q}(${v('x')} + ${a})`, denHtml, true)} = ${frac(numHtml, denHtml, true)}.`
+            promptHtml: `Simplify fully: &nbsp;${frac(`${v('x')}${sup(2)} &minus; ${a * a}`, `${v('x')}`)} &divide; ${frac(`${k}(${v('x')} &minus; ${a})`, `${v('x')}${sup(2)}`)}`,
+            placeholder: 'e.g. x(x + 3)/2',
+            answer: `x(x + ${a})/${k}`,
+            answerHtml: frac(`${v('x')}(${v('x')} + ${a})`, k, true),
+            solutionHtml: `Invert and multiply: ${frac(`(${v('x')} &minus; ${a})(${v('x')} + ${a})`, `${v('x')}`, true)} &times; ${frac(`${v('x')}${sup(2)}`, `${k}(${v('x')} &minus; ${a})`, true)} = ${frac(`${v('x')}(${v('x')} + ${a})`, k, true)}.`
           };
         }
       },

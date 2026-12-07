@@ -48,6 +48,63 @@
       margin-top: auto;
     }
 
+    /* Proper Mathematical Fraction, Index & Radical Notation */
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      line-height: 1.08;
+      font-weight: 700;
+    }
+    .math-frac .num {
+      padding: 0 0.25em 2px 0.25em;
+      border-bottom: 1.75px solid currentColor;
+      text-align: center;
+    }
+    .math-frac .den {
+      padding: 2px 0.25em 0 0.25em;
+      text-align: center;
+    }
+    .math-frac-sm {
+      font-size: 0.84em;
+    }
+    .math-frac-sm .num {
+      border-bottom-width: 1.4px;
+      padding-bottom: 1px;
+    }
+    .math-frac-sm .den {
+      padding-top: 1px;
+    }
+    .math-sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: -0.52em;
+      font-weight: 700;
+      margin-left: 1px;
+    }
+    .math-sup .math-frac {
+      font-size: 0.82em;
+      vertical-align: middle;
+    }
+    .math-sqrt {
+      display: inline-flex;
+      align-items: baseline;
+      vertical-align: baseline;
+    }
+    .math-sqrt-rad {
+      border-top: 1.75px solid currentColor;
+      padding: 0 0.15em 0 0.1em;
+      margin-left: 1px;
+    }
+    .math-var {
+      font-style: italic;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
     /* Viewport-safe diagram container */
     .q-diagram-box {
       margin-top: 0.75rem;
@@ -204,19 +261,44 @@
         <div id="topicTree" class="space-y-1.5"></div>
       </div>
 
-      <!-- Official N5 Formula Sheet Reference -->
-      <div class="mx-3 mt-3 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs space-y-1.5">
+      <!-- Official N5 Formula Sheet Reference (Proper Stacked Fraction & Index Notation) -->
+      <div class="mx-3 mt-3 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs space-y-2">
         <div class="font-extrabold text-crimson-dark uppercase tracking-wider text-[10px] flex items-center justify-between">
           <span>📋 N5 Exam Formula Sheet</span>
           <span class="text-[9px] bg-white px-1.5 py-0.5 rounded border border-amber-200 text-slate-600">C847 75</span>
         </div>
-        <div class="font-mono text-[11px] text-slate-700 space-y-1 leading-snug">
-          <div>• <strong>Quadratic:</strong> x = [-b ± √(b² − 4ac)] / 2a</div>
-          <div>• <strong>Sine Rule:</strong> a/sinA = b/sinB = c/sinC</div>
-          <div>• <strong>Cosine Rule:</strong> a² = b² + c² − 2bc cosA</div>
-          <div>• <strong>Triangle Area:</strong> A = ½ab sinC</div>
-          <div>• <strong>Sphere / Cone:</strong> V = ⁴⁄₃πr³ | V = ⅓πr²h</div>
-          <div>• <strong>Std Dev:</strong> s = √[Σ(x − x̄)² / (n − 1)]</div>
+        <div class="text-[11px] text-slate-800 space-y-2 leading-relaxed">
+          <div>
+            <strong>Quadratic:</strong>
+            <span class="math-var">x</span> =
+            <span class="math-frac math-frac-sm">
+              <span class="num">&minus;<span class="math-var">b</span> &plusmn; <span class="math-sqrt">&radic;<span class="math-sqrt-rad"><span class="math-var">b</span><sup class="math-sup">2</sup> &minus; 4<span class="math-var">ac</span></span></span></span>
+              <span class="den">2<span class="math-var">a</span></span>
+            </span>
+          </div>
+          <div>
+            <strong>Sine Rule:</strong>
+            <span class="math-frac math-frac-sm"><span class="num"><span class="math-var">a</span></span><span class="den">sin <span class="math-var">A</span></span></span> =
+            <span class="math-frac math-frac-sm"><span class="num"><span class="math-var">b</span></span><span class="den">sin <span class="math-var">B</span></span></span> =
+            <span class="math-frac math-frac-sm"><span class="num"><span class="math-var">c</span></span><span class="den">sin <span class="math-var">C</span></span></span>
+          </div>
+          <div>
+            <strong>Cosine Rule:</strong>
+            <span class="math-var">a</span><sup class="math-sup">2</sup> = <span class="math-var">b</span><sup class="math-sup">2</sup> + <span class="math-var">c</span><sup class="math-sup">2</sup> &minus; 2<span class="math-var">bc</span> cos <span class="math-var">A</span>
+          </div>
+          <div>
+            <strong>Triangle Area:</strong>
+            <span class="math-var">A</span> = <span class="math-frac math-frac-sm"><span class="num">1</span><span class="den">2</span></span><span class="math-var">ab</span> sin <span class="math-var">C</span>
+          </div>
+          <div>
+            <strong>Sphere / Cone:</strong>
+            <span class="math-var">V</span> = <span class="math-frac math-frac-sm"><span class="num">4</span><span class="den">3</span></span>&pi;<span class="math-var">r</span><sup class="math-sup">3</sup> &nbsp;|&nbsp;
+            <span class="math-var">V</span> = <span class="math-frac math-frac-sm"><span class="num">1</span><span class="den">3</span></span>&pi;<span class="math-var">r</span><sup class="math-sup">2</sup><span class="math-var">h</span>
+          </div>
+          <div>
+            <strong>Std Dev:</strong>
+            <span class="math-var">s</span> = <span class="math-sqrt">&radic;<span class="math-sqrt-rad"><span class="math-frac math-frac-sm"><span class="num">&Sigma;(<span class="math-var">x</span> &minus; <span style="text-decoration:overline">x</span>)<sup class="math-sup">2</sup></span><span class="den"><span class="math-var">n</span> &minus; 1</span></span></span></span>
+          </div>
         </div>
       </div>
 
@@ -275,9 +357,8 @@
             <span id="drillMetaBadge" class="px-3 py-1 rounded-full bg-crimson-50 text-crimson text-xs font-extrabold">Topic</span>
             <span id="drillPaperBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">Paper</span>
           </div>
-          <div id="drillPrompt" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-3"></div>
+          <div id="drillPrompt" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-3"></div>
           <div id="drillDiagram" class="mb-4"></div>
-          <div id="drillHint" class="text-xs text-slate-500 font-mono mb-2"></div>
           <div class="flex flex-col sm:flex-row gap-3">
             <input id="drillInput" type="text" placeholder="Type your answer..." class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-crimson outline-none font-mono font-bold text-slate-900" />
             <button onclick="checkDrillAnswer()" class="px-6 py-3 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm transition">Check Answer</button>
@@ -314,9 +395,19 @@
     </main>
   </div>
 
-  <footer class="app-footer no-print">PHS | acamapps 2026 | v2.0 Unlimited Engine</footer>
+  <footer class="app-footer no-print">PHS | acamapps 2026 | v2.2 Proper Mathematical Notation</footer>
 
   <script>
+    // =========================================================================
+    // 0. MATHEMATICAL TYPOGRAPHY HELPERS (STACKED FRACTIONS, INDICES & SURDS)
+    // =========================================================================
+    const frac = (n, d, small = false) =>
+      `<span class="math-frac${small ? ' math-frac-sm' : ''}"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+    const sup = (exp) => `<sup class="math-sup">${exp}</sup>`;
+    const mixed = (whole, n, d, small = false) => `${whole}${frac(n, d, small)}`;
+    const sqrt = (inner) => `<span class="math-sqrt">&radic;<span class="math-sqrt-rad">${inner}</span></span>`;
+    const v = (ch) => `<span class="math-var">${ch}</span>`;
+
     // =========================================================================
     // 1. NATIONAL 5 MATHEMATICS CURRICULUM (QUALIFICATIONS SCOTLAND C847 75)
     // =========================================================================
@@ -422,7 +513,7 @@
         name: 'Indices & Scientific Notation',
         icon: '⚡',
         subtopics: [
-          { id: 'indices_laws', name: 'Laws of Indices & Fractional Powers (aᵐ/ⁿ)' },
+          { id: 'indices_laws', name: 'Laws of Indices & Fractional Powers' },
           { id: 'sci_notation', name: 'Calculations Using Scientific Notation' }
         ]
       },
@@ -528,12 +619,12 @@
     ];
 
     // =========================================================================
-    // 2. UNLIMITED PARAMETRIC QUESTION GENERATORS (EVERY RUN IS UNIQUE)
+    // 2. UNLIMITED PARAMETRIC QUESTION GENERATORS (PROPER FRACTION & INDEX HTML)
     // =========================================================================
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
     const gcd = (a, b) => (b === 0 ? Math.abs(a) : gcd(b, a % b));
-    const fmtSign = (n) => (n >= 0 ? `+ ${n}` : `− ${Math.abs(n)}`);
+    const fmtSign = (n) => (n >= 0 ? `+ ${n}` : `&minus; ${Math.abs(n)}`);
     const fmtSignAscii = (n) => (n >= 0 ? `+ ${n}` : `- ${Math.abs(n)}`);
 
     const GENERATORS = [
@@ -552,12 +643,14 @@
           const x2 = a * c + b;
           const x1 = a * d + b * c;
           const x0 = b * d;
-          const ans = `${x3}x³ ${fmtSignAscii(x2)}x² ${fmtSignAscii(x1)}x ${fmtSignAscii(x0)}`.replace(/\s+/g, ' ');
+          const ansAscii = `${x3}x^3 ${fmtSignAscii(x2)}x^2 ${fmtSignAscii(x1)}x ${fmtSignAscii(x0)}`.replace(/\s+/g, ' ');
+          const ansHtml = `${x3}${v('x')}${sup(3)} ${fmtSign(x2)}${v('x')}${sup(2)} ${fmtSign(x1)}${v('x')} ${fmtSign(x0)}`;
           return {
-            prompt: `Expand and simplify fully:  (${a}x ${fmtSign(b)})(x² ${fmtSign(c)}x ${fmtSign(d)})`,
+            promptHtml: `Expand and simplify fully: &nbsp;(${a}${v('x')} ${fmtSign(b)})(${v('x')}${sup(2)} ${fmtSign(c)}${v('x')} ${fmtSign(d)})`,
             placeholder: 'e.g. 2x^3 + 5x^2 - 22x + 15',
-            answer: ans,
-            solution: `${a}x(x² ${fmtSign(c)}x ${fmtSign(d)}) ${fmtSign(b)}(x² ${fmtSign(c)}x ${fmtSign(d)}) = ${ans}`
+            answer: ansAscii,
+            answerHtml: ansHtml,
+            solutionHtml: `${a}${v('x')}(${v('x')}${sup(2)} ${fmtSign(c)}${v('x')} ${fmtSign(d)}) ${fmtSign(b)}(${v('x')}${sup(2)} ${fmtSign(c)}${v('x')} ${fmtSign(d)}) = ${ansHtml}`
           };
         }
       },
@@ -571,10 +664,11 @@
           const r = pick([2, 3, 4, 5, 6, 7]);
           const c = k * r * r;
           return {
-            prompt: `Factorise fully:  ${k}x² − ${c}`,
+            promptHtml: `Factorise fully: &nbsp;${k}${v('x')}${sup(2)} &minus; ${c}`,
             placeholder: 'e.g. 3(x - 4)(x + 4)',
             answer: `${k}(x - ${r})(x + ${r})`,
-            solution: `Take out common factor ${k}: ${k}(x² − ${r * r}). Difference of two squares: ${k}(x − ${r})(x + ${r}).`
+            answerHtml: `${k}(${v('x')} &minus; ${r})(${v('x')} + ${r})`,
+            solutionHtml: `Take out common factor ${k}: ${k}(${v('x')}${sup(2)} &minus; ${r * r}). Difference of two squares: ${k}(${v('x')} &minus; ${r})(${v('x')} + ${r}).`
           };
         }
       },
@@ -591,10 +685,11 @@
           const B = a * n + m;
           const C = m * n;
           return {
-            prompt: `Factorise:  ${a}x² ${fmtSign(B)}x ${fmtSign(C)}`,
+            promptHtml: `Factorise: &nbsp;${a}${v('x')}${sup(2)} ${fmtSign(B)}${v('x')} ${fmtSign(C)}`,
             placeholder: 'e.g. (2x - 3)(x + 4)',
             answer: `(${a}x ${fmtSignAscii(m)})(x ${fmtSignAscii(n)})`,
-            solution: `(${a}x ${fmtSign(m)})(x ${fmtSign(n)})`
+            answerHtml: `(${a}${v('x')} ${fmtSign(m)})(${v('x')} ${fmtSign(n)})`,
+            solutionHtml: `(${a}${v('x')} ${fmtSign(m)})(${v('x')} ${fmtSign(n)})`
           };
         }
       },
@@ -610,10 +705,11 @@
           const orig = pick([240, 320, 400, 480, 560, 640, 720, 800]);
           const sale = orig * (100 - pct) / 100;
           return {
-            prompt: `After a ${pct}% discount in a sale, a laptop costs £${sale}. Calculate the original price of the laptop.`,
+            promptHtml: `After a ${pct}% discount in a sale, a laptop costs £${sale}. Calculate the original price of the laptop.`,
             placeholder: 'e.g. £640 or 640',
             answer: `£${orig}`,
-            solution: `${100 - pct}% = £${sale} → 1% = £${sale / (100 - pct)} → 100% = £${orig}.`
+            answerHtml: `£${orig}`,
+            solutionHtml: `${100 - pct}% = £${sale} &rarr; 1% = £${sale / (100 - pct)} &rarr; 100% = £${orig}.`
           };
         }
       },
@@ -629,10 +725,11 @@
           const mult = (100 - rate) / 100;
           const finalVal = Math.round(start * Math.pow(mult, yrs));
           return {
-            prompt: `A car bought for £${start.toLocaleString()} depreciates in value by ${rate}% per year. Calculate its value after ${yrs} years, correct to the nearest pound.`,
+            promptHtml: `A car bought for £${start.toLocaleString()} depreciates in value by ${rate}% per year. Calculate its value after ${yrs} years, correct to the nearest pound.`,
             placeholder: 'Nearest £ (e.g. 11094)',
             answer: `£${finalVal}`,
-            solution: `Multiplier = ${mult.toFixed(2)}. Value = ${start} × ${mult.toFixed(2)}^${yrs} = £${finalVal}.`
+            answerHtml: `£${finalVal}`,
+            solutionHtml: `Multiplier = ${mult.toFixed(2)}. Value = ${start} &times; ${mult.toFixed(2)}${sup(yrs)} = £${finalVal}.`
           };
         }
       },
@@ -643,17 +740,38 @@
         marks: 3,
         build: () => {
           const cases = [
-            { q: '2 ⅓ + 1 ⁴⁄₅ ÷ 3', ans: '2 14/15', sol: '1 ⁴⁄₅ ÷ 3 = ³⁄₅; 2 ⁵⁄₁₅ + ⁹⁄₁₅ = 2 ¹⁴⁄₁₅' },
-            { q: '3 ½ − 1 ⅔ × ¾', ans: '2 1/4', sol: '1 ⅔ × ¾ = ⁵⁄₃ × ¾ = ⁵⁄₄ = 1 ¼; 3 ½ − 1 ¼ = 2 ¼' },
-            { q: '1 ¾ + 2 ½ ÷ 5', ans: '2 1/4', sol: '2 ½ ÷ 5 = ½; 1 ¾ + ½ = 2 ¼' },
-            { q: '4 ⅕ − 1 ⅗ × 1 ½', ans: '1 4/5', sol: '⁸⁄₅ × ³⁄₂ = ²⁴⁄₁₀ = 2 ⅖; 4 ⅕ − 2 ⅖ = 1 ⅘' }
+            {
+              qHtml: `${mixed(2, 1, 3)} + ${mixed(1, 4, 5)} &divide; 3`,
+              ans: '2 14/15',
+              ansHtml: mixed(2, 14, 15),
+              solHtml: `${mixed(1, 4, 5, true)} &divide; 3 = ${frac(9, 5, true)} &times; ${frac(1, 3, true)} = ${frac(3, 5, true)}; &nbsp;${mixed(2, 5, 15, true)} + ${frac(9, 15, true)} = ${mixed(2, 14, 15, true)}`
+            },
+            {
+              qHtml: `${mixed(3, 1, 2)} &minus; ${mixed(1, 2, 3)} &times; ${frac(3, 4)}`,
+              ans: '2 1/4',
+              ansHtml: mixed(2, 1, 4),
+              solHtml: `${mixed(1, 2, 3, true)} &times; ${frac(3, 4, true)} = ${frac(5, 3, true)} &times; ${frac(3, 4, true)} = ${frac(5, 4, true)} = ${mixed(1, 1, 4, true)}; &nbsp;${mixed(3, 1, 2, true)} &minus; ${mixed(1, 1, 4, true)} = ${mixed(2, 1, 4, true)}`
+            },
+            {
+              qHtml: `${mixed(1, 3, 4)} + ${mixed(2, 1, 2)} &divide; 5`,
+              ans: '2 1/4',
+              ansHtml: mixed(2, 1, 4),
+              solHtml: `${mixed(2, 1, 2, true)} &divide; 5 = ${frac(5, 2, true)} &times; ${frac(1, 5, true)} = ${frac(1, 2, true)}; &nbsp;${mixed(1, 3, 4, true)} + ${frac(1, 2, true)} = ${mixed(2, 1, 4, true)}`
+            },
+            {
+              qHtml: `${mixed(4, 1, 5)} &minus; ${mixed(1, 3, 5)} &times; ${mixed(1, 1, 2)}`,
+              ans: '1 4/5',
+              ansHtml: mixed(1, 4, 5),
+              solHtml: `${frac(8, 5, true)} &times; ${frac(3, 2, true)} = ${frac(24, 10, true)} = ${mixed(2, 2, 5, true)}; &nbsp;${mixed(4, 1, 5, true)} &minus; ${mixed(2, 2, 5, true)} = ${mixed(1, 4, 5, true)}`
+            }
           ];
           const item = pick(cases);
           return {
-            prompt: `Evaluate:  ${item.q}`,
+            promptHtml: `Evaluate: &nbsp;${item.qHtml}`,
             placeholder: 'e.g. 2 14/15',
             answer: item.ans,
-            solution: item.sol
+            answerHtml: item.ansHtml,
+            solutionHtml: item.solHtml
           };
         }
       },
@@ -672,12 +790,14 @@
           const x2 = x1 + dx;
           const y2 = y1 + m * dx;
           const c = y1 - m * x1;
-          const ans = c === 0 ? `y = ${m}x` : `y = ${m}x ${fmtSignAscii(c)}`;
+          const ansAscii = c === 0 ? `y = ${m}x` : `y = ${m}x ${fmtSignAscii(c)}`;
+          const ansHtml = c === 0 ? `${v('y')} = ${m}${v('x')}` : `${v('y')} = ${m}${v('x')} ${fmtSign(c)}`;
           return {
-            prompt: `Find the equation of the straight line passing through A(${x1}, ${y1}) and B(${x2}, ${y2}).`,
+            promptHtml: `Find the equation of the straight line passing through A(${x1}, ${y1}) and B(${x2}, ${y2}).`,
             placeholder: 'e.g. y = -2x + 1',
-            answer: ans,
-            solution: `m = (${y2} − ${y1}) / (${x2} − ${x1}) = ${m}. Using y − ${y1} = ${m}(x − ${x1}) → ${ans}.`
+            answer: ansAscii,
+            answerHtml: ansHtml,
+            solutionHtml: `${v('m')} = ${frac(`${y2} &minus; (${y1})`, `${x2} &minus; (${x1})`, true)} = ${m}. &nbsp;Using ${v('y')} &minus; (${y1}) = ${m}(${v('x')} &minus; (${x1})) &rarr; ${ansHtml}.`
           };
         }
       },
@@ -692,12 +812,16 @@
           const k = randInt(2, 5);
           const cVal = b * k;
           const g = gcd(a, b);
-          const mStr = `-${a / g}/${b / g}`;
+          const num = a / g;
+          const den = b / g;
+          const mAscii = den === 1 ? `-${num}` : `-${num}/${den}`;
+          const mHtml = den === 1 ? `&minus;${num}` : `&minus;${frac(num, den, true)}`;
           return {
-            prompt: `State the gradient and coordinates of the y-intercept of the line  ${a}x + ${b}y − ${cVal} = 0.`,
+            promptHtml: `State the gradient and coordinates of the ${v('y')}-intercept of the line &nbsp;${a}${v('x')} + ${b}${v('y')} &minus; ${cVal} = 0.`,
             placeholder: 'e.g. m = -3/4, (0, 3)',
-            answer: `m = ${mStr}, (0, ${k})`,
-            solution: `${b}y = −${a}x + ${cVal} → y = ${mStr}x + ${k}. Gradient m = ${mStr}, y-intercept = (0, ${k}).`
+            answer: `m = ${mAscii}, (0, ${k})`,
+            answerHtml: `${v('m')} = ${mHtml}, (0, ${k})`,
+            solutionHtml: `${b}${v('y')} = &minus;${a}${v('x')} + ${cVal} &rarr; ${v('y')} = ${mHtml}${v('x')} + ${k}. &nbsp;Gradient ${v('m')} = ${mHtml}, ${v('y')}-intercept = (0, ${k}).`
           };
         }
       },
@@ -712,10 +836,11 @@
           const x = pick([-5, -4, -3, -2, 3, 4, 5]);
           const ans = x * x - b * x + c;
           return {
-            prompt: `Given f(x) = x² − ${b}x + ${c}, evaluate f(${x}).`,
+            promptHtml: `Given ${v('f')}(${v('x')}) = ${v('x')}${sup(2)} &minus; ${b}${v('x')} + ${c}, evaluate ${v('f')}(${x}).`,
             placeholder: 'Enter number',
             answer: String(ans),
-            solution: `f(${x}) = (${x})² − ${b}(${x}) + ${c} = ${x * x} − (${b * x}) + ${c} = ${ans}.`
+            answerHtml: String(ans),
+            solutionHtml: `${v('f')}(${x}) = (${x})${sup(2)} &minus; ${b}(${x}) + ${c} = ${x * x} &minus; (${b * x}) + ${c} = ${ans}.`
           };
         }
       },
@@ -728,17 +853,38 @@
         marks: 3,
         build: () => {
           const items = [
-            { q: 'v² = u² + 2as  to  u', ans: 'u = √(v² - 2as)', sol: 'u² = v² − 2as → u = √(v² − 2as)' },
-            { q: 'E = ½mv²  to  v', ans: 'v = √(2E/m)', sol: '2E = mv² → v² = 2E/m → v = √(2E/m)' },
-            { q: 'T = 2π√(L/g)  to  L', ans: 'L = gT²/(4π²)', sol: 'T/(2π) = √(L/g) → L/g = T²/(4π²) → L = gT²/(4π²)' },
-            { q: 'P = 3q² − r  to  q', ans: 'q = √((P + r)/3)', sol: '3q² = P + r → q² = (P + r)/3 → q = √((P + r)/3)' }
+            {
+              qHtml: `${v('v')}${sup(2)} = ${v('u')}${sup(2)} + 2${v('as')} &nbsp;to&nbsp; ${v('u')}`,
+              ans: 'u = √(v^2 - 2as)',
+              ansHtml: `${v('u')} = ${sqrt(`${v('v')}${sup(2)} &minus; 2${v('as')}`)}`,
+              solHtml: `${v('u')}${sup(2)} = ${v('v')}${sup(2)} &minus; 2${v('as')} &rarr; ${v('u')} = ${sqrt(`${v('v')}${sup(2)} &minus; 2${v('as')}`)}`
+            },
+            {
+              qHtml: `${v('E')} = ${frac(1, 2)}${v('mv')}${sup(2)} &nbsp;to&nbsp; ${v('v')}`,
+              ans: 'v = √(2E/m)',
+              ansHtml: `${v('v')} = ${sqrt(frac(`2${v('E')}`, v('m'), true))}`,
+              solHtml: `2${v('E')} = ${v('mv')}${sup(2)} &rarr; ${v('v')}${sup(2)} = ${frac(`2${v('E')}`, v('m'), true)} &rarr; ${v('v')} = ${sqrt(frac(`2${v('E')}`, v('m'), true))}`
+            },
+            {
+              qHtml: `${v('T')} = 2&pi;${sqrt(frac(v('L'), v('g')))} &nbsp;to&nbsp; ${v('L')}`,
+              ans: 'L = gT^2/(4π^2)',
+              ansHtml: `${v('L')} = ${frac(`${v('gT')}${sup(2)}`, `4&pi;${sup(2)}`, true)}`,
+              solHtml: `${frac(v('T'), '2&pi;', true)} = ${sqrt(frac(v('L'), v('g'), true))} &rarr; ${frac(v('L'), v('g'), true)} = ${frac(`${v('T')}${sup(2)}`, `4&pi;${sup(2)}`, true)} &rarr; ${v('L')} = ${frac(`${v('gT')}${sup(2)}`, `4&pi;${sup(2)}`, true)}`
+            },
+            {
+              qHtml: `${v('P')} = 3${v('q')}${sup(2)} &minus; ${v('r')} &nbsp;to&nbsp; ${v('q')}`,
+              ans: 'q = √((P + r)/3)',
+              ansHtml: `${v('q')} = ${sqrt(frac(`${v('P')} + ${v('r')}`, 3, true))}`,
+              solHtml: `3${v('q')}${sup(2)} = ${v('P')} + ${v('r')} &rarr; ${v('q')}${sup(2)} = ${frac(`${v('P')} + ${v('r')}`, 3, true)} &rarr; ${v('q')} = ${sqrt(frac(`${v('P')} + ${v('r')}`, 3, true))}`
+            }
           ];
           const item = pick(items);
           return {
-            prompt: `Change the subject of the formula  ${item.q}.`,
+            promptHtml: `Change the subject of the formula &nbsp;${item.qHtml}.`,
             placeholder: 'Enter rearranged formula',
             answer: item.ans,
-            solution: item.sol
+            answerHtml: item.ansHtml,
+            solutionHtml: item.solHtml
           };
         }
       },
@@ -755,12 +901,13 @@
           const ang = randInt(42, 68);
           const qr = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos((ang * Math.PI) / 180)).toFixed(1);
           return {
-            prompt: `In triangle PQR shown below, PQ = ${b} cm, PR = ${c} cm and angle QPR = ${ang}°. Calculate the length of QR to 1 decimal place.`,
+            promptHtml: `In triangle PQR shown below, PQ = ${b} cm, PR = ${c} cm and angle QPR = ${ang}°. Calculate the length of QR to 1 decimal place.`,
             diagramType: 'cosine_triangle',
             visData: { b, c, ang },
             placeholder: 'e.g. 9.3 cm',
             answer: `${qr} cm`,
-            solution: `q² = ${b}² + ${c}² − 2(${b})(${c})cos(${ang}°) → QR = ${qr} cm.`
+            answerHtml: `${qr} cm`,
+            solutionHtml: `${v('p')}${sup(2)} = ${b}${sup(2)} + ${c}${sup(2)} &minus; 2(${b})(${c}) cos(${ang}°) &rarr; QR = ${qr} cm.`
           };
         }
       },
@@ -775,10 +922,11 @@
           const c = randInt(35, 75);
           const area = (0.5 * a * b * Math.sin((c * Math.PI) / 180)).toFixed(1);
           return {
-            prompt: `Calculate the area of triangle ABC where AB = ${a} cm, AC = ${b} cm and angle BAC = ${c}°, giving your answer to 1 decimal place.`,
-            placeholder: 'e.g. 48.2 cm²',
-            answer: `${area} cm²`,
-            solution: `Area = ½ab sin C = ½ × ${a} × ${b} × sin(${c}°) = ${area} cm².`
+            promptHtml: `Calculate the area of triangle ABC where AB = ${a} cm, AC = ${b} cm and angle BAC = ${c}°, giving your answer to 1 decimal place.`,
+            placeholder: 'e.g. 48.2 cm^2',
+            answer: `${area} cm^2`,
+            answerHtml: `${area} cm${sup(2)}`,
+            solutionHtml: `Area = ${frac(1, 2, true)}${v('ab')} sin ${v('C')} = ${frac(1, 2, true)} &times; ${a} &times; ${b} &times; sin(${c}°) = ${area} cm${sup(2)}.`
           };
         }
       },
@@ -793,12 +941,13 @@
           const interior = 180 - b1;
           const angleHBL = 360 - (interior + b2);
           return {
-            prompt: `A yacht sails from harbour H on a bearing of 0${b1}° to buoy B, then turns onto a bearing of ${b2}° to lighthouse L. Calculate the size of angle HBL.`,
+            promptHtml: `A yacht sails from harbour H on a bearing of 0${b1}° to buoy B, then turns onto a bearing of ${b2}° to lighthouse L. Calculate the size of angle HBL.`,
             diagramType: 'n5_bearing',
             visData: { b1: `0${b1}`, b2 },
             placeholder: 'e.g. 105°',
             answer: `${angleHBL}°`,
-            solution: `Interior angle at B = 180° − ${b1}° = ${interior}°. Angle HBL = 360° − (${interior}° + ${b2}°) = ${angleHBL}°.`
+            answerHtml: `${angleHBL}°`,
+            solutionHtml: `Interior angle at B = 180° &minus; ${b1}° = ${interior}°. Angle HBL = 360° &minus; (${interior}° + ${b2}°) = ${angleHBL}°.`
           };
         }
       },
@@ -812,16 +961,17 @@
         build: () => {
           const k = pick([2, 3, 4]);
           const h = randInt(2, 5);
-          const v = -randInt(2, 7);
+          const vVal = -randInt(2, 7);
           const px = h + 2;
-          const py = k * 4 + v;
+          const py = k * 4 + vVal;
           return {
-            prompt: `The parabola shown has a minimum turning point at (${h}, ${v}) and passes through (${px}, ${py}). Determine its equation in the form y = k(x + p)² + q.`,
+            promptHtml: `The parabola shown has a minimum turning point at (${h}, ${vVal}) and passes through (${px}, ${py}). Determine its equation in the form ${v('y')} = ${v('k')}(${v('x')} + ${v('p')})${sup(2)} + ${v('q')}.`,
             diagramType: 'parabola_tp',
-            visData: { h, v, px, py },
+            visData: { h, v: vVal, px, py },
             placeholder: 'e.g. y = 3(x - 3)^2 - 4',
-            answer: `y = ${k}(x - ${h})² ${fmtSignAscii(v)}`,
-            solution: `y = k(x − ${h})² ${fmtSign(v)}. Sub (${px}, ${py}): ${py} = 4k ${fmtSign(v)} → k = ${k}. Equation: y = ${k}(x − ${h})² ${fmtSign(v)}.`
+            answer: `y = ${k}(x - ${h})^2 ${fmtSignAscii(vVal)}`,
+            answerHtml: `${v('y')} = ${k}(${v('x')} &minus; ${h})${sup(2)} ${fmtSign(vVal)}`,
+            solutionHtml: `${v('y')} = ${v('k')}(${v('x')} &minus; ${h})${sup(2)} ${fmtSign(vVal)}. Sub (${px}, ${py}): ${py} = 4${v('k')} ${fmtSign(vVal)} &rarr; ${v('k')} = ${k}. Equation: ${v('y')} = ${k}(${v('x')} &minus; ${h})${sup(2)} ${fmtSign(vVal)}.`
           };
         }
       },
@@ -837,10 +987,11 @@
           const nature = k > 0 ? 'Minimum' : 'Maximum';
           const tpX = -p;
           return {
-            prompt: `State the nature and coordinates of the turning point of the parabola  y = ${k}(x ${fmtSign(p)})² ${fmtSign(q)}.`,
+            promptHtml: `State the nature and coordinates of the turning point of the parabola &nbsp;${v('y')} = ${k}(${v('x')} ${fmtSign(p)})${sup(2)} ${fmtSign(q)}.`,
             placeholder: 'e.g. Minimum (-3, 7)',
             answer: `${nature} (${tpX}, ${q})`,
-            solution: `Since k = ${k} (${k > 0 ? '> 0' : '< 0'}), it is a ${nature} turning point at (${tpX}, ${q}).`
+            answerHtml: `${nature} (${tpX}, ${q})`,
+            solutionHtml: `Since ${v('k')} = ${k} (${k > 0 ? '&gt; 0' : '&lt; 0'}), it is a ${nature} turning point at (${tpX}, ${q}).`
           };
         }
       },
@@ -859,10 +1010,11 @@
           const r1 = ((-b + Math.sqrt(disc)) / (2 * a)).toFixed(1);
           const r2 = ((-b - Math.sqrt(disc)) / (2 * a)).toFixed(1);
           return {
-            prompt: `Solve  ${a}x² + ${b}x ${fmtSign(c)} = 0  using the quadratic formula, giving your answers correct to 1 decimal place.`,
+            promptHtml: `Solve &nbsp;${a}${v('x')}${sup(2)} + ${b}${v('x')} ${fmtSign(c)} = 0 &nbsp;using the quadratic formula, giving your answers correct to 1 decimal place.`,
             placeholder: 'e.g. x = 0.6 or x = -3.1',
             answer: `x = ${r1} or x = ${r2}`,
-            solution: `x = [−${b} ± √${disc}] / ${2 * a} → x = ${r1} or x = ${r2}.`
+            answerHtml: `${v('x')} = ${r1} or ${v('x')} = ${r2}`,
+            solutionHtml: `${v('x')} = ${frac(`&minus;${b} &plusmn; ${sqrt(disc)}`, 2 * a, true)} &rarr; ${v('x')} = ${r1} or ${v('x')} = ${r2}.`
           };
         }
       },
@@ -879,26 +1031,29 @@
             const c = randInt(4, 7);
             const d = b * b - 4 * a * c;
             return {
-              prompt: `Determine the nature of the roots of  ${a}x² − ${b}x + ${c} = 0.`,
+              promptHtml: `Determine the nature of the roots of &nbsp;${a}${v('x')}${sup(2)} &minus; ${b}${v('x')} + ${c} = 0.`,
               placeholder: 'Two real distinct / Equal / No real roots',
               answer: 'No real roots',
-              solution: `b² − 4ac = (−${b})² − 4(${a})(${c}) = ${d} < 0 → No real roots.`
+              answerHtml: 'No real roots',
+              solutionHtml: `${v('b')}${sup(2)} &minus; 4${v('ac')} = (&minus;${b})${sup(2)} &minus; 4(${a})(${c}) = ${d} &lt; 0 &rarr; No real roots.`
             };
           } else if (mode === 'equal') {
             const r = randInt(2, 6);
             return {
-              prompt: `Determine the nature of the roots of  x² − ${2 * r}x + ${r * r} = 0.`,
+              promptHtml: `Determine the nature of the roots of &nbsp;${v('x')}${sup(2)} &minus; ${2 * r}${v('x')} + ${r * r} = 0.`,
               placeholder: 'Two real distinct / Equal / No real roots',
               answer: 'Two equal real roots',
-              solution: `b² − 4ac = (−${2 * r})² − 4(1)(${r * r}) = 0 → Two equal real roots (one repeated root).`
+              answerHtml: 'Two equal real roots',
+              solutionHtml: `${v('b')}${sup(2)} &minus; 4${v('ac')} = (&minus;${2 * r})${sup(2)} &minus; 4(1)(${r * r}) = 0 &rarr; Two equal real roots (one repeated root).`
             };
           }
           const a = 2, b = 7, c = 3;
           return {
-            prompt: `Determine the nature of the roots of  ${a}x² + ${b}x + ${c} = 0.`,
+            promptHtml: `Determine the nature of the roots of &nbsp;${a}${v('x')}${sup(2)} + ${b}${v('x')} + ${c} = 0.`,
             placeholder: 'Two real distinct / Equal / No real roots',
             answer: 'Two real and distinct roots',
-            solution: `b² − 4ac = ${b * b - 4 * a * c} > 0 → Two real and distinct roots.`
+            answerHtml: 'Two real and distinct roots',
+            solutionHtml: `${v('b')}${sup(2)} &minus; 4${v('ac')} = ${b * b - 4 * a * c} &gt; 0 &rarr; Two real and distinct roots.`
           };
         }
       },
@@ -916,10 +1071,11 @@
           const m3 = pick([2, 3]);
           const total = m1 + m2 - m3;
           return {
-            prompt: `Express  √${m1 * m1 * base} + √${m2 * m2 * base} − √${m3 * m3 * base}  as a single surd in its simplest form.`,
+            promptHtml: `Express &nbsp;${sqrt(m1 * m1 * base)} + ${sqrt(m2 * m2 * base)} &minus; ${sqrt(m3 * m3 * base)} &nbsp;as a single surd in its simplest form.`,
             placeholder: 'e.g. 8√2',
             answer: `${total}√${base}`,
-            solution: `${m1}√${base} + ${m2}√${base} − ${m3}√${base} = ${total}√${base}.`
+            answerHtml: `${total}${sqrt(base)}`,
+            solutionHtml: `${m1}${sqrt(base)} + ${m2}${sqrt(base)} &minus; ${m3}${sqrt(base)} = ${total}${sqrt(base)}.`
           };
         }
       },
@@ -933,15 +1089,16 @@
           const k = randInt(2, 5);
           const top = k * b;
           return {
-            prompt: `Express  ${top} / √${b}  with a rational denominator in its simplest form.`,
+            promptHtml: `Express &nbsp;${frac(top, sqrt(b))} &nbsp;with a rational denominator in its simplest form.`,
             placeholder: 'e.g. 2√6',
             answer: `${k}√${b}`,
-            solution: `(${top} / √${b}) × (√${b} / √${b}) = ${top}√${b} / ${b} = ${k}√${b}.`
+            answerHtml: `${k}${sqrt(b)}`,
+            solutionHtml: `${frac(top, sqrt(b), true)} &times; ${frac(sqrt(b), sqrt(b), true)} = ${frac(`${top}${sqrt(b)}`, b, true)} = ${k}${sqrt(b)}.`
           };
         }
       },
 
-      // N5-9 Indices & Scientific Notation
+      // N5-9 Indices & Scientific Notation (Proper Fractional Exponents)
       {
         topicId: 'indices_sci_notation',
         subtopicId: 'indices_laws',
@@ -949,18 +1106,39 @@
         marks: 2,
         build: () => {
           const items = [
-            { q: '27^(2/3)', ans: '9', sol: '(∛27)² = 3² = 9' },
-            { q: '16^(3/4)', ans: '8', sol: '(⁴√16)³ = 2³ = 8' },
-            { q: '32^(2/5)', ans: '4', sol: '(⁵√32)² = 2² = 4' },
-            { q: '8^(4/3)', ans: '16', sol: '(∛8)⁴ = 2⁴ = 16' },
-            { q: '25^(3/2)', ans: '125', sol: '(√25)³ = 5³ = 125' }
+            {
+              qHtml: `27${sup(frac(2, 3, true))}`,
+              ans: '9',
+              solHtml: `(&#8731;27)${sup(2)} = 3${sup(2)} = 9`
+            },
+            {
+              qHtml: `16${sup(frac(3, 4, true))}`,
+              ans: '8',
+              solHtml: `(&#8732;16)${sup(3)} = 2${sup(3)} = 8`
+            },
+            {
+              qHtml: `32${sup(frac(2, 5, true))}`,
+              ans: '4',
+              solHtml: `(${sup(5)}${sqrt(32)})${sup(2)} = 2${sup(2)} = 4`
+            },
+            {
+              qHtml: `8${sup(frac(4, 3, true))}`,
+              ans: '16',
+              solHtml: `(&#8731;8)${sup(4)} = 2${sup(4)} = 16`
+            },
+            {
+              qHtml: `25${sup(frac(3, 2, true))}`,
+              ans: '125',
+              solHtml: `(${sqrt(25)})${sup(3)} = 5${sup(3)} = 125`
+            }
           ];
           const item = pick(items);
           return {
-            prompt: `Evaluate:  ${item.q}`,
+            promptHtml: `Evaluate: &nbsp;${item.qHtml}`,
             placeholder: 'Enter integer',
             answer: item.ans,
-            solution: item.sol
+            answerHtml: item.ans,
+            solutionHtml: item.solHtml
           };
         }
       },
@@ -977,15 +1155,16 @@
           const coeff = (a / b) * 10;
           const pow = p1 - p2 - 1;
           return {
-            prompt: `Calculate  (${a} × 10^${p1}) ÷ (${b} × 10^${p2}), giving your answer in scientific notation.`,
-            placeholder: 'e.g. 7 × 10^10',
+            promptHtml: `Calculate &nbsp;${frac(`${a} &times; 10${sup(p1)}`, `${b} &times; 10${sup(p2)}`)}, giving your answer in scientific notation.`,
+            placeholder: 'e.g. 7 x 10^10',
             answer: `${coeff} × 10^${pow}`,
-            solution: `(${a} ÷ ${b}) × 10^(${p1} − (${p2})) = ${(a / b).toFixed(2)} × 10^${p1 - p2} = ${coeff} × 10^${pow}.`
+            answerHtml: `${coeff} &times; 10${sup(pow)}`,
+            solutionHtml: `(${a} &divide; ${b}) &times; 10${sup(`${p1} &minus; (${p2})`)} = ${(a / b).toFixed(2)} &times; 10${sup(p1 - p2)} = ${coeff} &times; 10${sup(pow)}.`
           };
         }
       },
 
-      // N5-10 Algebraic Fractions
+      // N5-10 Algebraic Fractions (Proper Stacked Algebraic Fractions)
       {
         topicId: 'algebraic_fractions',
         subtopicId: 'alg_frac_simplify',
@@ -997,10 +1176,11 @@
           const sum = a + b;
           const prod = a * b;
           return {
-            prompt: `Simplify fully:  (x² − ${a * a}) / (x² + ${sum}x + ${prod})`,
+            promptHtml: `Simplify fully: &nbsp;${frac(`${v('x')}${sup(2)} &minus; ${a * a}`, `${v('x')}${sup(2)} + ${sum}${v('x')} + ${prod}`)}`,
             placeholder: 'e.g. (x - 3)/(x + 2)',
             answer: `(x - ${a})/(x + ${b})`,
-            solution: `[(x − ${a})(x + ${a})] / [(x + ${a})(x + ${b})] = (x − ${a})/(x + ${b}).`
+            answerHtml: frac(`${v('x')} &minus; ${a}`, `${v('x')} + ${b}`, true),
+            solutionHtml: `${frac(`(${v('x')} &minus; ${a})(${v('x')} + ${a})`, `(${v('x')} + ${a})(${v('x')} + ${b})`, true)} = ${frac(`${v('x')} &minus; ${a}`, `${v('x')} + ${b}`, true)}.`
           };
         }
       },
@@ -1016,11 +1196,14 @@
           const b = randInt(1, 4);
           const xCoef = p - q;
           const num = -p * b - q * a;
+          const numHtml = `${xCoef}${v('x')} ${fmtSign(num)}`;
+          const denHtml = `(${v('x')} + ${a})(${v('x')} &minus; ${b})`;
           return {
-            prompt: `Express as a single fraction:  ${p}/(x + ${a}) − ${q}/(x − ${b})`,
+            promptHtml: `Express as a single fraction: &nbsp;${frac(p, `${v('x')} + ${a}`)} &minus; ${frac(q, `${v('x')} &minus; ${b}`)}`,
             placeholder: 'e.g. (x - 8)/((x + 1)(x - 2))',
             answer: `(${xCoef}x ${fmtSignAscii(num)})/((x + ${a})(x - ${b}))`,
-            solution: `[${p}(x − ${b}) − ${q}(x + ${a})] / [(x + ${a})(x − ${b})] = (${xCoef}x ${fmtSign(num)}) / [(x + ${a})(x − ${b})].`
+            answerHtml: frac(numHtml, denHtml, true),
+            solutionHtml: `${frac(`${p}(${v('x')} &minus; ${b}) &minus; ${q}(${v('x')} + ${a})`, denHtml, true)} = ${frac(numHtml, denHtml, true)}.`
           };
         }
       },
@@ -1038,12 +1221,13 @@
           const v1 = pick([200, 300, 400, 500]);
           const v2 = Math.round(v1 * Math.pow(k, 3));
           return {
-            prompt: `Two mathematically similar bottles have heights ${h1} cm and ${h2} cm. If the smaller bottle holds ${v1} ml, calculate the capacity of the larger bottle.`,
+            promptHtml: `Two mathematically similar bottles have heights ${h1} cm and ${h2} cm. If the smaller bottle holds ${v1} ml, calculate the capacity of the larger bottle.`,
             diagramType: 'similar_bottles',
             visData: { h1, h2 },
             placeholder: 'e.g. 1350 ml',
             answer: `${v2} ml`,
-            solution: `Linear scale factor k = ${h2}/${h1} = ${k}. Volume scale factor k³ = ${Math.pow(k, 3)}. Capacity = ${v1} × ${Math.pow(k, 3)} = ${v2} ml.`
+            answerHtml: `${v2} ml`,
+            solutionHtml: `Linear scale factor ${v('k')} = ${frac(h2, h1, true)} = ${k}. Volume scale factor ${v('k')}${sup(3)} = ${Math.pow(k, 3)}. Capacity = ${v1} &times; ${Math.pow(k, 3)} = ${v2} ml.`
           };
         }
       },
@@ -1059,12 +1243,13 @@
           const y = randInt(3, 7);
           const z = randInt(4, 8);
           return {
-            prompt: `OABCDEFG is a cuboid with OA = ${x} units, OC = ${y} units and OD = ${z} units. State the coordinates of vertex F.`,
+            promptHtml: `OABCDEFG is a cuboid with OA = ${x} units, OC = ${y} units and OD = ${z} units. State the coordinates of vertex F.`,
             diagramType: 'cuboid_3d',
             visData: { x, y, z },
             placeholder: 'e.g. (6, 4, 5)',
             answer: `(${x}, ${y}, ${z})`,
-            solution: `Move ${x} along x, ${y} along y, and ${z} up z → F(${x}, ${y}, ${z}).`
+            answerHtml: `(${x}, ${y}, ${z})`,
+            solutionHtml: `Move ${x} along ${v('x')}, ${y} along ${v('y')}, and ${z} up ${v('z')} &rarr; F(${x}, ${y}, ${z}).`
           };
         }
       },
@@ -1079,12 +1264,13 @@
           const amp = pick([2, 3, 4, 5]);
           const freq = pick([2, 3]);
           return {
-            prompt: `Write down the equation of the sine graph shown below (amplitude ${amp}, completing ${freq} cycles in 360°).`,
+            promptHtml: `Write down the equation of the sine graph shown below (amplitude ${amp}, completing ${freq} cycles in 360°).`,
             diagramType: 'trig_wave',
             visData: { amp, freq },
             placeholder: 'e.g. y = 3sin(2x)',
             answer: `y = ${amp}sin(${freq}x)`,
-            solution: `Amplitude = ${amp} and ${freq} waves in 360° → y = ${amp}sin(${freq}x).`
+            answerHtml: `${v('y')} = ${amp} sin(${freq}${v('x')})`,
+            solutionHtml: `Amplitude = ${amp} and ${freq} waves in 360° &rarr; ${v('y')} = ${amp} sin(${freq}${v('x')}).`
           };
         }
       },
@@ -1102,10 +1288,11 @@
           const x1 = (180 - parseFloat(acute)).toFixed(1);
           const x2 = (180 + parseFloat(acute)).toFixed(1);
           return {
-            prompt: `Solve the equation  ${a} cos x° + ${b} = 0  for  0 ≤ x ≤ 360 (to 1 d.p.).`,
+            promptHtml: `Solve the equation &nbsp;${a} cos ${v('x')}° + ${b} = 0 &nbsp;for &nbsp;0 &le; ${v('x')} &le; 360 (to 1 d.p.).`,
             placeholder: 'e.g. 138.6° and 221.4°',
             answer: `${x1}° and ${x2}°`,
-            solution: `cos x° = −${b}/${a}. Acute angle = ${acute}°. In Q2 & Q3: x = ${x1}° and ${x2}°.`
+            answerHtml: `${x1}° and ${x2}°`,
+            solutionHtml: `cos ${v('x')}° = &minus;${frac(b, a, true)}. Acute angle = ${acute}°. In Q2 &amp; Q3: ${v('x')} = ${x1}° and ${x2}°.`
           };
         }
       },
@@ -1122,10 +1309,11 @@
           const c1 = 3 * x + 2 * y;
           const c2 = 2 * x - y;
           return {
-            prompt: `Solve algebraically the system of equations:  3x + 2y = ${c1}  and  2x − y = ${c2}.`,
+            promptHtml: `Solve algebraically the system of equations: &nbsp;3${v('x')} + 2${v('y')} = ${c1} &nbsp;and&nbsp; 2${v('x')} &minus; ${v('y')} = ${c2}.`,
             placeholder: 'e.g. x = 5, y = 1',
             answer: `x = ${x}, y = ${y}`,
-            solution: `Multiply second equation by 2: 4x − 2y = ${2 * c2}. Add to first: 7x = ${c1 + 2 * c2} → x = ${x}, y = ${y}.`
+            answerHtml: `${v('x')} = ${x}, ${v('y')} = ${y}`,
+            solutionHtml: `Multiply second equation by 2: 4${v('x')} &minus; 2${v('y')} = ${2 * c2}. Add to first: 7${v('x')} = ${c1 + 2 * c2} &rarr; ${v('x')} = ${x}, ${v('y')} = ${y}.`
           };
         }
       },
@@ -1141,12 +1329,13 @@
           const ang = pick([45, 60, 72, 90, 120]);
           const arc = ((ang / 360) * 3.14 * 2 * r).toFixed(2);
           return {
-            prompt: `Calculate the length of minor arc AB in a circle of radius ${r} cm with central angle ${ang}° (use π = 3.14).`,
+            promptHtml: `Calculate the length of minor arc AB in a circle of radius ${r} cm with central angle ${ang}° (use &pi; = 3.14).`,
             diagramType: 'sector_arc',
             visData: { r, ang },
             placeholder: 'e.g. 12.56 cm',
             answer: `${arc} cm`,
-            solution: `Arc = (${ang}/360) × 3.14 × ${2 * r} = ${arc} cm.`
+            answerHtml: `${arc} cm`,
+            solutionHtml: `Arc = ${frac(ang, 360, true)} &times; 3.14 &times; ${2 * r} = ${arc} cm.`
           };
         }
       },
@@ -1162,10 +1351,11 @@
           const h = pick([10, 12, 14, 15]);
           const vol = ((1 / 3) * Math.PI * r * r * h).toFixed(1);
           return {
-            prompt: `Calculate the volume of a cone with base radius ${r} cm and vertical height ${h} cm, correct to 1 decimal place.`,
-            placeholder: 'e.g. 527.8 cm³',
-            answer: `${vol} cm³`,
-            solution: `V = ⅓πr²h = ⅓ × π × ${r}² × ${h} = ${vol} cm³.`
+            promptHtml: `Calculate the volume of a cone with base radius ${r} cm and vertical height ${h} cm, correct to 1 decimal place.`,
+            placeholder: 'e.g. 527.8 cm^3',
+            answer: `${vol} cm^3`,
+            answerHtml: `${vol} cm${sup(3)}`,
+            solutionHtml: `${v('V')} = ${frac(1, 3, true)}&pi;${v('r')}${sup(2)}${v('h')} = ${frac(1, 3, true)} &times; &pi; &times; ${r}${sup(2)} &times; ${h} = ${vol} cm${sup(3)}.`
           };
         }
       },
@@ -1180,10 +1370,11 @@
           const m = randInt(14, 24);
           const data = [m - 4, m - 1, m, m + 2, m + 3];
           return {
-            prompt: `Five test scores are: ${data.join(', ')}. Calculate the mean and sample standard deviation (to 1 d.p.).`,
+            promptHtml: `Five test scores are: ${data.join(', ')}. Calculate the mean and sample standard deviation (to 1 d.p.).`,
             placeholder: 'e.g. Mean = 16, s = 2.7',
             answer: `Mean = ${m}, s = 2.7`,
-            solution: `Mean x̄ = ${m}. Σ(x − x̄)² = 16 + 1 + 0 + 4 + 9 = 30. s = √(30 ÷ 4) = √7.5 = 2.7.`
+            answerHtml: `Mean = ${m}, ${v('s')} = 2.7`,
+            solutionHtml: `Mean <span style="text-decoration:overline">x</span> = ${m}. &Sigma;(${v('x')} &minus; <span style="text-decoration:overline">x</span>)${sup(2)} = 16 + 1 + 0 + 4 + 9 = 30. ${v('s')} = ${sqrt(frac(30, 4, true))} = ${sqrt(7.5)} = 2.7.`
           };
         }
       }
@@ -1194,8 +1385,6 @@
     // =========================================================================
     function buildDiagramSVG(type, d = {}) {
       if (type === 'cosine_triangle') {
-        // P=(55,160), R=(295,160), Q=(140,35)
-        // Angle at P between PR (0 rad) and PQ: atan2(160-35, 140-55) = 55.8 deg
         const arcR = 30;
         const rad = Math.atan2(125, 85);
         const ax = (55 + arcR * Math.cos(rad)).toFixed(1);
@@ -1229,50 +1418,49 @@
       }
 
       if (type === 'parabola_tp') {
-        // Mathematically exact mapping so the parabola passes through BOTH (h, v) and (px, py)
         const h = Number(d.h ?? 3);
-        const v = Number(d.v ?? -4);
+        const vVal = Number(d.v ?? -4);
         const px = Number(d.px ?? 5);
         const py = Number(d.py ?? 8);
-        const k = (py - v) / Math.pow(px - h, 2);
+        const k = (py - vVal) / Math.pow(px - h, 2);
 
-        const xMin = Math.min(-1, h - 3.2);
-        const xMax = Math.max(px + 1.4, h + 3.2);
-        const yLeft = k * Math.pow(xMin - h, 2) + v;
-        const yRight = k * Math.pow(xMax - h, 2) + v;
-        const yMin = Math.min(v - 2.5, -1.5);
-        const yMax = Math.max(py + 2.5, yLeft, yRight, 2);
+        // Symmetric domain around vertex h so both branches are balanced
+        const halfSpan = Math.max(h + 1.2, Math.abs(px - h) + 1.2);
+        const xMin = Math.min(-0.8, h - halfSpan);
+        const xMax = h + halfSpan;
 
-        const W = 340, H = 220, padL = 32, padR = 24, padT = 20, padB = 24;
+        const yEdge = k * Math.pow(xMax - h, 2) + vVal;
+        const yMin = Math.min(vVal - 3.5, -2);
+        const yMax = Math.max(py + 3, yEdge, 3);
+
+        const W = 340, H = 220, padL = 32, padR = 26, padT = 20, padB = 26;
         const toX = (x) => padL + ((x - xMin) / (xMax - xMin)) * (W - padL - padR);
         const toY = (y) => H - padB - ((y - yMin) / (yMax - yMin)) * (H - padT - padB);
 
         const x0 = toX(0), y0 = toY(0);
-        const vx = toX(h), vy = toY(v);
+        const vx = toX(h), vy = toY(vVal);
         const ppx = toX(px), ppy = toY(py);
 
-        // Exact quadratic Bezier control point for a parabola with vertex (vx, vy)
-        const xStart = toX(xMin), yStart = toY(yLeft);
-        const xEnd = toX(xMax), yEnd = toY(yRight);
-        const ctrlX = vx;
-        const ctrlY = 2 * vy - 0.5 * (yStart + yEnd);
+        // Sample 80 exact points along y = k(x - h)^2 + v so the curve passes through every point
+        const pts = [];
+        const steps = 80;
+        for (let i = 0; i <= steps; i++) {
+          const x = xMin + (i / steps) * (xMax - xMin);
+          const y = k * Math.pow(x - h, 2) + vVal;
+          if (y <= yMax + 0.5) {
+            pts.push(`${toX(x).toFixed(1)},${toY(y).toFixed(1)}`);
+          }
+        }
 
         return `<div class="q-diagram-box"><svg viewBox="0 0 ${W} ${H}">
-          <!-- Axes at true (0,0) -->
           <line x1="${padL - 8}" y1="${y0.toFixed(1)}" x2="${W - padR + 8}" y2="${y0.toFixed(1)}" stroke="#1E293B" stroke-width="1.8"/>
           <line x1="${x0.toFixed(1)}" y1="${padT - 6}" x2="${x0.toFixed(1)}" y2="${H - padB + 6}" stroke="#1E293B" stroke-width="1.8"/>
           <text x="${W - padR + 11}" y="${(y0 + 4).toFixed(1)}" font-size="11" font-weight="800" fill="#1E293B">x</text>
           <text x="${(x0 - 4).toFixed(1)}" y="${padT - 9}" font-size="11" font-weight="800" fill="#1E293B">y</text>
           <text x="${(x0 - 11).toFixed(1)}" y="${(y0 + 13).toFixed(1)}" font-size="10" font-weight="700" fill="#64748B">0</text>
-
-          <!-- Exact Parabola Curve -->
-          <path d="M ${xStart.toFixed(1)} ${yStart.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${xEnd.toFixed(1)} ${yEnd.toFixed(1)}" fill="none" stroke="#990000" stroke-width="2.6" stroke-linecap="round"/>
-
-          <!-- Turning Point (h, v) -->
+          <polyline points="${pts.join(' ')}" fill="none" stroke="#990000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="4.5" fill="#990000"/>
-          <text x="${vx.toFixed(1)}" y="${(vy + 16).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#990000">(${h}, ${v})</text>
-
-          <!-- Point on Curve (px, py) -->
+          <text x="${vx.toFixed(1)}" y="${(vy + 16).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#990000">(${h}, ${vVal})</text>
           <circle cx="${ppx.toFixed(1)}" cy="${ppy.toFixed(1)}" r="4.5" fill="#C99A18" stroke="#1E293B" stroke-width="1"/>
           <text x="${(ppx + 8).toFixed(1)}" y="${(ppy + 4).toFixed(1)}" font-size="11" font-weight="800" fill="#785600">(${px}, ${py})</text>
         </svg></div>`;
@@ -1362,6 +1550,7 @@
         .toLowerCase()
         .replace(/−/g, '-')
         .replace(/×/g, '*')
+        .replace(/x10/g, '*10')
         .replace(/²/g, '^2')
         .replace(/³/g, '^3')
         .replace(/[£°,\s]/g, '');
@@ -1372,8 +1561,7 @@
       const t = normalizeAns(targetRaw);
       if (!u) return false;
       if (u === t) return true;
-      // Allow omitting "y=", "x=", "m=", or units like "cm", "ml"
-      const stripPrefix = s => s.replace(/^(y=|x=|u=|v=|l=|q=|mean=|s=)/, '').replace(/(cm3|cm2|cm|ml|mins)$/, '');
+      const stripPrefix = s => s.replace(/^(y=|x=|u=|v=|l=|q=|mean=|s=)/, '').replace(/(cm\^3|cm\^2|cm3|cm2|cm|ml|mins)$/, '');
       if (stripPrefix(u) === stripPrefix(t)) return true;
       const nu = parseFloat(stripPrefix(u));
       const nt = parseFloat(stripPrefix(t));
@@ -1513,7 +1701,7 @@
             </div>
           </div>
 
-          <p class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${q.prompt}</p>
+          <div class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">${q.promptHtml}</div>
           ${q.diagramType ? buildDiagramSVG(q.diagramType, q.visData) : ''}
 
           <!-- Interactive Answer Input Bar -->
@@ -1536,9 +1724,9 @@
           <div id="${prefix}-fb-${idx}" class="hidden mt-3 p-3.5 rounded-xl text-xs sm:text-sm font-semibold no-print"></div>
 
           <!-- Worked Solution Drawer -->
-          <div id="${prefix}-sol-${idx}" class="hidden mt-3 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm space-y-1">
-            <div class="font-extrabold text-emerald-900">Expected Answer: <span class="font-mono">${q.answer}</span></div>
-            <div class="text-slate-700"><strong>Worked Method:</strong> ${q.solution}</div>
+          <div id="${prefix}-sol-${idx}" class="hidden mt-3 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm space-y-1.5 leading-relaxed">
+            <div class="font-extrabold text-emerald-900">Expected Answer: <span class="font-semibold">${q.answerHtml || q.answer}</span></div>
+            <div class="text-slate-700"><strong>Worked Method:</strong> ${q.solutionHtml}</div>
           </div>
         </div>`;
     }
@@ -1567,10 +1755,10 @@
       fb.classList.remove('hidden');
       if (right) {
         fb.className = 'mt-3 p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 border border-emerald-300 text-emerald-900 no-print';
-        fb.innerHTML = `✓ Correct! <span class="font-mono font-extrabold">${q.answer}</span>`;
+        fb.innerHTML = `✓ Correct! &nbsp;${q.answerHtml || q.answer}`;
       } else {
-        fb.className = 'mt-3 p-3.5 rounded-xl text-xs sm:text-sm bg-rose-50 border border-rose-300 text-rose-950 no-print';
-        fb.innerHTML = `<div class="font-bold">✗ Not quite — Expected: <span class="font-mono">${q.answer}</span></div><div class="mt-1 text-xs text-slate-700"><strong>Method:</strong> ${q.solution}</div>`;
+        fb.className = 'mt-3 p-3.5 rounded-xl text-xs sm:text-sm bg-rose-50 border border-rose-300 text-rose-950 no-print leading-relaxed';
+        fb.innerHTML = `<div class="font-bold">✗ Not quite — Expected: &nbsp;${q.answerHtml || q.answer}</div><div class="mt-1 text-xs text-slate-700"><strong>Method:</strong> ${q.solutionHtml}</div>`;
       }
     }
 
@@ -1609,7 +1797,7 @@
       const t = CURRICULUM.find(x => x.id === state.currentDrill.topicId);
       document.getElementById('drillMetaBadge').textContent = t ? t.name : '';
       document.getElementById('drillPaperBadge').textContent = `${state.currentDrill.paper} • ${state.currentDrill.marks} marks`;
-      document.getElementById('drillPrompt').textContent = state.currentDrill.prompt;
+      document.getElementById('drillPrompt').innerHTML = state.currentDrill.promptHtml;
       document.getElementById('drillDiagram').innerHTML = state.currentDrill.diagramType ? buildDiagramSVG(state.currentDrill.diagramType, state.currentDrill.visData) : '';
       document.getElementById('drillInput').placeholder = state.currentDrill.placeholder || 'Type your answer...';
       document.getElementById('drillInput').value = '';
@@ -1633,8 +1821,8 @@
       updateStatsUI();
 
       fb.classList.remove('hidden');
-      fb.className = isRight ? 'mt-4 p-4 rounded-xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-950' : 'mt-4 p-4 rounded-xl text-sm bg-rose-50 border border-rose-200 text-rose-950';
-      fb.innerHTML = `<div class="font-extrabold mb-1">${isRight ? '✓ Correct!' : '✗ Check Worked Method'} — Expected: <span class="font-mono">${state.currentDrill.answer}</span></div><div>${state.currentDrill.solution}</div>`;
+      fb.className = isRight ? 'mt-4 p-4 rounded-xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-950 leading-relaxed' : 'mt-4 p-4 rounded-xl text-sm bg-rose-50 border border-rose-200 text-rose-950 leading-relaxed';
+      fb.innerHTML = `<div class="font-extrabold mb-1">${isRight ? '✓ Correct!' : '✗ Check Worked Method'} — Expected: &nbsp;${state.currentDrill.answerHtml || state.currentDrill.answer}</div><div>${state.currentDrill.solutionHtml}</div>`;
     }
 
     function generatePrelimPaper() {

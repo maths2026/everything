@@ -7,9 +7,9 @@
   <!-- Custom PHS Crimson, Gold & White Coordinate/Maths SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23990000'/%3E%3Cpath d='M12 32h40M32 12v40' stroke='%23FFFFFF' stroke-opacity='0.45' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='5.5' fill='%23EAB932' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ctext x='15' y='52' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3E%CF%80%3C/text%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -34,15 +34,10 @@
           }
         }
       }
-    };
+    }
   </script>
   <script data-goatcounter="https://acamapps.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #FAFAFA;
-      color: #1E293B;
-    }
     .app-footer {
       text-align: center;
       padding: 14px 16px;
@@ -53,46 +48,15 @@
       border-top: 2px solid #EAB932;
       margin-top: auto;
     }
-    /* Custom scrollbar for scratchpad / review */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #FAFAFA; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* Interactive Grid & Shape Hover Transitions */
-    .grid-point-target {
-      cursor: pointer;
-      transition: r 0.15s ease, fill 0.15s ease;
-    }
-    .grid-point-target:hover {
-      fill: rgba(153, 0, 0, 0.28);
-    }
-
-    /* Print Styling for Pupil Report */
     @media print {
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-only {
-        display: block !important;
-      }
-      .print-card {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-        break-inside: avoid;
-      }
-      #app-container {
-        max-width: 100% !important;
-        padding: 0 !important;
-      }
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; break-inside: avoid; }
     }
   </style>
 </head>
-<body class="bg-[#FAFAFA] text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-crimson selection:text-white">
+<body class="bg-[#FAFAFA] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- TOP HEADER BAR (PHS Crimson, Gold & Crisp White) -->
   <header class="bg-crimson text-white shadow-md sticky top-0 z-30 border-b-4 border-gold no-print">
@@ -112,25 +76,19 @@
     <!-- Main Diagnostic Header -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-xl shadow-inner border-2 border-white shrink-0">
-          🧭
+        <div class="w-10 h-10 rounded-xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-xl shadow-inner border-2 border-white">
+          🎯
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">S1 Mathematics Diagnostic Check</h1>
-          <p class="text-xs text-amber-200 font-semibold">PHS • Curriculum for Excellence (Third Level) • Self-Assessment &amp; RAG Tracker</p>
+          <p class="text-xs text-amber-200 font-semibold">PHS • Curriculum for Excellence (Third Level) • Self-Evaluation Tool</p>
         </div>
       </div>
 
-      <!-- Header Right Controls -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-        <button id="toggle-jotter-btn" type="button" onclick="toggleJotter()" class="hidden items-center gap-2 px-3.5 py-1.5 rounded-xl bg-gold hover:bg-amber-300 text-crimson-dark text-xs font-extrabold transition shadow-xs">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-          </svg>
+      <div class="flex items-center gap-2">
+        <button id="toggle-jotter-btn" onclick="toggleJotter()" class="hidden px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white transition items-center gap-1.5">
+          <span>📝</span>
           <span>Rough Jotter</span>
-        </button>
-        <button id="restart-header-btn" type="button" onclick="confirmReset()" class="hidden px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition border border-white/20">
-          Exit Check
         </button>
         <a href="resources.html" class="px-3.5 py-1.5 rounded-xl bg-crimson-dark hover:bg-white/15 border border-white/20 text-xs font-bold text-amber-200 transition">
           ← Back to Resources
@@ -139,326 +97,274 @@
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main id="app-container" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
-    <!-- ===================================================================== -->
-    <!-- SCREEN 1: WELCOME / CONFIGURATION                                     -->
-    <!-- ===================================================================== -->
-    <section id="screen-welcome" class="max-w-3xl mx-auto">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 border-t-4 border-t-crimson overflow-hidden">
-        <!-- Hero Banner -->
-        <div class="bg-gradient-to-br from-crimson via-crimson to-crimson-dark text-white p-6 sm:p-9 border-b-4 border-gold">
-          <div class="flex flex-wrap items-center gap-2 mb-4">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-amber-200 text-xs font-extrabold uppercase tracking-wider">
-              PHS BGE Mathematics • S1 Revision &amp; Mastery Check
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold text-crimson-dark text-xs font-extrabold uppercase tracking-wider shadow-xs">
-              ⚠️ FOR DECEMBER 2026 BLOCK TEST ⚠️
-            </span>
+    <!-- ==================== VIEW 1: START / ONBOARDING SCREEN ==================== -->
+    <section id="view-start" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-t-4 border-t-crimson">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-crimson-dark border-2 border-gold font-extrabold text-xs uppercase tracking-wider shadow-xs">
+              <span>⚠️ FOR DECEMBER 2026 BLOCK TEST ⚠️</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Check Your S1 Maths Strengths &amp; Focus Areas
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Work through this interactive non-calculator check at your own pace. Every attempt generates <strong>brand-new questions</strong> across all 12 S1 subtopics—giving you a personalised <strong>Red / Amber / Green</strong> breakdown and targeted practice on the exact areas you need to revise before your December 2026 Block Test.
+            </p>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
-            Find Out Your S1 Maths Strengths &amp; Next Steps
-          </h2>
-          <p class="text-amber-50 text-sm sm:text-base leading-relaxed max-w-2xl">
-            Work through this non-calculator diagnostic check at your own pace. At the end, you will receive a personalised <strong class="text-gold">Red / Amber / Green mastery profile</strong> across all 12 S1 subtopics and targeted practice for anything you want to strengthen.
-          </p>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5 shrink-0 lg:w-72 space-y-2 text-xs text-slate-700">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">Before You Begin</div>
+            <div class="flex items-start gap-2"><span class="font-bold text-crimson">1.</span><span>Have a <strong>jotter and pencil</strong> ready (or use the built-in Rough Jotter).</span></div>
+            <div class="flex items-start gap-2"><span class="font-bold text-crimson">2.</span><span><strong>No calculators</strong> are allowed for this diagnostic check.</span></div>
+            <div class="flex items-start gap-2"><span class="font-bold text-crimson">3.</span><span>Answer honestly—finding gaps now helps you fix them before the test!</span></div>
+          </div>
         </div>
 
-        <!-- Setup Form -->
-        <div class="p-6 sm:p-8 space-y-6">
-          <!-- Pupil Name Input -->
-          <div>
-            <label for="pupil-name" class="block text-sm font-bold text-slate-800 mb-1.5">
-              Your Name &amp; Class <span class="text-slate-400 font-normal">(optional — appears on your printable report)</span>
-            </label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input id="pupil-name" type="text" placeholder="e.g. Callum MacLeod" class="sm:col-span-2 w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-crimson focus:ring-2 focus:ring-crimson/20 outline-none text-slate-800 font-medium transition" />
-              <input id="pupil-class" type="text" placeholder="Class (e.g. 1B2)" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-crimson focus:ring-2 focus:ring-crimson/20 outline-none text-slate-800 font-medium transition" />
-            </div>
+        <!-- Pupil Details & Mode Selection -->
+        <div class="mt-8 pt-6 border-t border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <div class="md:col-span-4">
+            <label for="pupil-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Your Name (Optional)</label>
+            <input id="pupil-name" type="text" placeholder="e.g. Cameron Reid" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-crimson focus:ring-2 focus:ring-crimson/20 outline-none text-sm font-medium" />
           </div>
-
-          <!-- Assessment Length Selection -->
-          <div>
-            <label class="block text-sm font-bold text-slate-800 mb-2">Choose Your Diagnostic Mode</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <button type="button" id="mode-full-btn" onclick="selectMode('full')" class="mode-card text-left p-4 rounded-2xl border-2 border-crimson bg-crimson-50/70 transition relative">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-extrabold text-crimson-dark text-base">Full Diagnostic</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-gold text-crimson-dark text-xs font-extrabold">Recommended</span>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600 mb-2">24 questions (2 per subtopic). Gives the most accurate Green / Amber / Red mastery profile.</p>
-                <span class="text-xs font-bold text-crimson">~25–35 mins • Non-calculator</span>
-              </button>
-
-              <button type="button" id="mode-quick-btn" onclick="selectMode('quick')" class="mode-card text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-gold bg-white transition relative">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-extrabold text-slate-800 text-base">Quick Check</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">12 Questions</span>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600 mb-2">12 questions (1 per subtopic). A fast snapshot across all S1 revision areas.</p>
-                <span class="text-xs font-semibold text-slate-500">~12–15 mins • Non-calculator</span>
-              </button>
-            </div>
+          <div class="md:col-span-3">
+            <label for="pupil-class" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Class (Optional)</label>
+            <input id="pupil-class" type="text" placeholder="e.g. 1M2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-crimson focus:ring-2 focus:ring-crimson/20 outline-none text-sm font-medium" />
           </div>
-
-          <!-- Topics Covered Preview -->
-          <div class="bg-amber-50/50 rounded-2xl p-4 sm:p-5 border border-amber-200/80">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-crimson mb-2.5">12 S1 Curriculum Subtopics Assessed</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs font-medium text-slate-700">
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span>Whole Numbers &amp; Place Value</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span>Rounding Whole Numbers</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span>Whole Number 4 Operations</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span>Order of Operations (BODMAS)</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span>Angle Types &amp; Protractor</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span>90°/180° &amp; Compass Angles</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span>Decimals: Order &amp; Round</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span>Decimals: 4 Operations</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span>× / ÷ by 10, 100, 1000 &amp; Multiples</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span>Money &amp; Profit / Loss</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span>Four-Quadrant Coordinates</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span>Line Symmetry in 2D Shapes</div>
-            </div>
-          </div>
-
-          <!-- Start Action -->
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="text-xs text-slate-500 text-center sm:text-left">
-              Tip: Have a pencil and jotter ready—or use the built-in <strong>Rough Jotter</strong> button at the top.
-            </p>
-            <button type="button" onclick="startDiagnostic('standard')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-crimson hover:bg-crimson-dark active:scale-[0.99] text-white font-bold text-base shadow-sm transition flex items-center justify-center gap-2">
-              <span>Start Diagnostic Check</span>
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
+          <div class="md:col-span-5 flex flex-col sm:flex-row gap-3">
+            <button onclick="startDiagnostic('full')" class="flex-1 py-3 px-4 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-sm transition flex flex-col items-center justify-center">
+              <span>Start Full Diagnostic</span>
+              <span class="text-[11px] font-semibold text-amber-200">24 Fresh Questions (2 per subtopic)</span>
             </button>
+            <button onclick="startDiagnostic('quick')" class="flex-1 py-3 px-4 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-crimson-dark border border-amber-300 font-bold text-sm transition flex flex-col items-center justify-center">
+              <span>Quick Check</span>
+              <span class="text-[11px] font-semibold text-amber-900">12 Fresh Questions (1 per subtopic)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Curriculum Strands & 12 Subtopics Preview -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">Topics &amp; Subtopics Assessed (12 Subtopics)</h3>
+          <span class="text-xs font-semibold text-slate-500">Dynamic Question Engine • Fresh numbers every attempt</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">1. Whole Numbers</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Place value, reading &amp; ordering</li>
+              <li>• Rounding (10 to 100,000)</li>
+              <li>• Four operations (+, −, ×, ÷)</li>
+              <li>• Order of operations (BODMAS)</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">2. Decimals &amp; Money</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Ordering &amp; rounding decimals</li>
+              <li>• Decimal calculations (to 2 d.p.)</li>
+              <li>• Multiply/divide by 10, 100, 1000</li>
+              <li>• Money &amp; profit/loss problems</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">3. Angles &amp; Compass</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Angle types &amp; protractor reading</li>
+              <li>• Complementary (90°) &amp; supplementary (180°)</li>
+              <li>• Eight-point compass turns</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-extrabold text-crimson uppercase tracking-wider">4. Coordinates &amp; Symmetry</div>
+            <ul class="space-y-1 text-slate-600 font-medium">
+              <li>• Four-quadrant coordinates</li>
+              <li>• Line symmetry in 2D shapes</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- SCREEN 2: INTERACTIVE QUIZ INTERFACE                                  -->
-    <!-- ===================================================================== -->
-    <section id="screen-quiz" class="hidden max-w-4xl mx-auto">
-      <!-- Mode Banner if Targeted Practice -->
-      <div id="practice-mode-banner" class="hidden mb-4 px-4 py-3 rounded-2xl bg-amber-50 border-2 border-gold flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="px-2.5 py-0.5 rounded-lg bg-gold text-crimson-dark text-xs font-extrabold uppercase">Focus Practice</span>
-          <span class="text-xs sm:text-sm font-semibold text-slate-800">Practising your Amber &amp; Red focus subtopics</span>
-        </div>
-        <span id="practice-count-label" class="text-xs font-extrabold text-crimson"></span>
-      </div>
-
-      <!-- Progress Header Card -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 border-l-4 border-l-gold mb-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+    <!-- ==================== VIEW 2: ACTIVE QUIZ SCREEN ==================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Progress & Top Strip -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
           <div class="flex items-center gap-2">
-            <span id="q-counter-badge" class="px-3 py-1 rounded-lg bg-crimson text-white text-xs font-extrabold">
-              Question 1 of 24
-            </span>
-            <span id="q-topic-badge" class="px-3 py-1 rounded-lg bg-amber-50 text-crimson-dark border border-gold text-xs font-bold">
-              Whole Numbers &amp; Place Value
-            </span>
+            <span id="quiz-mode-badge" class="px-2.5 py-1 rounded-full bg-crimson text-white uppercase tracking-wider text-[11px]">Full Diagnostic</span>
+            <span id="quiz-strand-label" class="text-crimson font-extrabold">Whole Numbers</span>
+            <span class="text-slate-300">•</span>
+            <span id="quiz-subtopic-label" class="text-slate-600">Place Value &amp; Ordering</span>
           </div>
-          <span id="q-progress-pct" class="text-xs font-bold text-slate-500">0% Complete</span>
+          <div class="font-mono text-slate-700">
+            Question <span id="q-current-num" class="text-crimson font-extrabold">1</span> of <span id="q-total-num">24</span>
+          </div>
         </div>
-        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-          <div id="q-progress-bar" class="h-full bg-crimson rounded-full transition-all duration-300" style="width: 4%"></div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-crimson to-gold transition-all duration-300" style="width: 4%"></div>
         </div>
       </div>
 
-      <!-- Main Layout: Question Card + Optional Side/Bottom Jotter -->
+      <!-- Main Workspace: Question Card + Optional Rough Jotter -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Question Card -->
-        <div id="question-column" class="lg:col-span-12 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-t-4 border-t-crimson transition-all">
-          <!-- Question Prompt -->
-          <div class="mb-6">
-            <p id="q-skill-tag" class="text-xs font-extrabold uppercase tracking-wider text-crimson mb-1.5">Skill Check</p>
-            <h2 id="q-prompt" class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug">
-              Loading question...
-            </h2>
-            <p id="q-subprompt" class="text-sm text-slate-600 mt-1.5 hidden"></p>
+        <!-- Question Container -->
+        <div id="question-col" class="lg:col-span-12 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-t-4 border-t-crimson space-y-6">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span id="q-number-pill" class="inline-flex items-center px-3 py-1 rounded-lg bg-amber-100 text-crimson-dark font-extrabold text-xs">Question 1</span>
+              <span id="q-hint-tag" class="text-xs font-semibold text-slate-400">Non-Calculator</span>
+            </div>
+            <h3 id="q-prompt" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug pt-1"></h3>
+            <p id="q-subtext" class="text-sm text-slate-600 hidden"></p>
           </div>
 
-          <!-- Visual / Interactive Diagram Area -->
-          <div id="q-visual-container" class="hidden mb-6 flex justify-center"></div>
+          <!-- Dynamic Visual / Diagram Area -->
+          <div id="q-visual-container" class="hidden flex justify-center bg-slate-50 rounded-2xl p-4 border border-slate-200"></div>
 
-          <!-- Answer Input Area -->
-          <div id="q-input-container" class="space-y-3"></div>
+          <!-- Answer Input Area (MCQ, Numeric/Text, or Interactive Grid) -->
+          <div id="q-answer-area" class="space-y-3"></div>
 
-          <!-- Subtle Status / Validation Message -->
-          <div id="q-feedback-msg" class="hidden mt-4 px-4 py-3 rounded-xl text-sm font-semibold"></div>
+          <!-- Instant Feedback Banner (Optional check or navigation) -->
+          <div id="q-feedback-box" class="hidden rounded-xl p-4 border text-sm"></div>
 
-          <!-- Navigation Footer -->
-          <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
-            <button id="prev-btn" type="button" onclick="prevQuestion()" class="px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:pointer-events-none flex items-center gap-1.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-              <span>Previous</span>
+          <!-- Footer Controls -->
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition disabled:opacity-40 disabled:pointer-events-none">
+              ← Previous
             </button>
 
-            <div class="flex items-center gap-2">
-              <button id="skip-btn" type="button" onclick="skipQuestion()" class="px-4 py-3 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 font-semibold text-sm transition">
-                Not sure (Skip)
+            <div class="flex items-center gap-2.5">
+              <button id="btn-skip" onclick="nextQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-500 font-semibold text-xs sm:text-sm transition">
+                Skip for now
               </button>
-              <button id="next-btn" type="button" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
-                <span id="next-btn-text">Next Question</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
+              <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                Next Question →
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Toggleable Rough Working Jotter Drawer -->
-        <aside id="jotter-panel" class="hidden lg:col-span-5 bg-amber-50/90 rounded-2xl p-5 border-2 border-gold shadow-sm">
-          <div class="flex items-center justify-between mb-3">
+        <!-- Collapsible Rough Jotter Panel -->
+        <aside id="jotter-panel" class="hidden lg:col-span-4 bg-white rounded-2xl p-5 shadow-sm border-2 border-gold space-y-3">
+          <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-crimson"></span>
-              <h3 class="text-sm font-extrabold text-crimson-dark">Rough Working Jotter</h3>
+              <span>📝</span>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-crimson">Rough Working Jotter</h4>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="clearJotter()" class="px-2.5 py-1 rounded-lg bg-gold/60 hover:bg-gold text-crimson-dark text-xs font-extrabold transition">
-                Clear
-              </button>
-              <button type="button" onclick="toggleJotter()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 transition">
-                Hide
-              </button>
-            </div>
+            <button onclick="document.getElementById('jotter-textarea').value=''" class="text-xs font-bold text-slate-400 hover:text-crimson">Clear</button>
           </div>
-          <p class="text-xs text-slate-700 mb-2">Use this space for column sums, BODMAS steps, or rough working:</p>
-          <textarea id="jotter-textarea" rows="10" placeholder="Write your rough working here...&#10;e.g.&#10;  47,685&#10;+ 18,947&#10;--------" class="w-full p-3.5 rounded-xl bg-white border border-amber-300 focus:border-crimson focus:ring-2 focus:ring-crimson/20 outline-none font-mono text-sm text-slate-800 leading-relaxed resize-y"></textarea>
+          <p class="text-[11px] text-slate-500">Use this space to line up decimal points, write BODMAS steps, or do chimney sums.</p>
+          <textarea id="jotter-textarea" rows="12" placeholder="Write your rough working here..." class="w-full p-3 rounded-xl bg-amber-50/40 border border-slate-200 font-mono text-xs text-slate-800 focus:outline-none focus:border-crimson resize-y"></textarea>
         </aside>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- SCREEN 3: COMPREHENSIVE DIAGNOSTIC REPORT & ACTION PLAN               -->
-    <!-- ===================================================================== -->
-    <section id="screen-results" class="hidden space-y-6">
-      <!-- Top Summary & Print Header -->
+    <!-- ==================== VIEW 3: DIAGNOSTIC REPORT & ACTION PLAN ==================== -->
+    <section id="view-results" class="hidden space-y-6">
+      <!-- Summary Header Card -->
       <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-t-4 border-t-crimson print-card">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-2">
-              <span class="px-3 py-1 rounded-full bg-gold text-crimson-dark text-xs font-extrabold uppercase tracking-wider">
-                PHS S1 Maths Diagnostic Profile
-              </span>
-              <span id="report-date" class="text-xs font-semibold text-slate-500"></span>
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-crimson-dark border border-amber-300 font-extrabold text-xs uppercase tracking-wider">
+              <span>📊 Personalised Diagnostic Profile</span>
             </div>
-            <h2 id="report-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Your Diagnostic Results
+            <h2 id="res-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Diagnostic Results
             </h2>
-            <p id="report-subtext" class="text-sm sm:text-base text-slate-600 mt-1">
-              Here is your topic-by-topic breakdown showing your strengths and where to focus next.
-            </p>
+            <p id="res-subheading" class="text-sm text-slate-600"></p>
           </div>
 
-          <!-- Overall Score Dial / Card -->
-          <div class="flex items-center gap-4 bg-crimson-50 border-2 border-gold rounded-2xl p-4 sm:px-6 shrink-0">
+          <div class="flex items-center gap-4 bg-slate-50 px-5 py-4 rounded-2xl border border-slate-200 shrink-0">
             <div class="text-center">
-              <div id="report-score-fraction" class="text-3xl sm:text-4xl font-extrabold text-crimson-dark font-mono">0/24</div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-crimson mt-0.5">Total Score</div>
+              <div id="res-score-big" class="text-3xl font-extrabold text-crimson font-mono">0/24</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Overall Score</div>
             </div>
-            <div class="h-12 w-px bg-amber-300"></div>
+            <div class="h-10 w-px bg-slate-200"></div>
             <div class="text-center">
-              <div id="report-score-pct" class="text-3xl sm:text-4xl font-extrabold text-emerald-600 font-mono">0%</div>
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mt-0.5">Accuracy</div>
+              <div id="res-pct-big" class="text-3xl font-extrabold text-slate-800 font-mono">0%</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Accuracy</div>
             </div>
           </div>
         </div>
 
-        <!-- Action Toolbar (Hidden when printing) -->
+        <!-- Action Buttons -->
         <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 no-print">
-          <div class="flex flex-wrap items-center gap-3">
-            <button id="practice-weak-btn" type="button" onclick="startWeakAreaPractice()" class="px-5 py-3 rounded-xl bg-gold hover:bg-amber-400 text-crimson-dark font-extrabold text-sm shadow-sm transition flex items-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btn-practice-focus" onclick="startFocusPractice()" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2">
+              <span>🎯</span>
               <span>Practice My Focus Areas</span>
             </button>
-            <button type="button" onclick="window.print()" class="px-5 py-3 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-              </svg>
-              <span>Print / Save PDF Report</span>
+            <button onclick="startDiagnostic(currentMode)" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-crimson-dark border border-amber-300 font-bold text-xs sm:text-sm transition">
+              🔄 Take Fresh Diagnostic
             </button>
           </div>
-          <button type="button" onclick="resetToHome()" class="px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
-            Start New Assessment
+
+          <button onclick="window.print()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+            <span>🖨️</span>
+            <span>Print / Save PDF Report</span>
           </button>
         </div>
       </div>
 
-      <!-- RAG Summary Counters -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4 print-card">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-xl shrink-0 font-mono" id="count-green">0</div>
-          <div>
-            <h3 class="font-extrabold text-emerald-950 text-base">Strong / Secure</h3>
-            <p class="text-xs text-emerald-800">100% correct — great mastery!</p>
+      <!-- RAG Subtopic Breakdown Grid (Strong / Developing / Priority Focus) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- RED: Priority Focus -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-rose-600 space-y-3 print-card">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-rose-700 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🔴</span> Priority Focus Areas
+            </h3>
+            <span id="count-red" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">0</span>
           </div>
+          <p class="text-xs text-slate-500">Subtopics scoring under 50%. Revise these first before your December Block Test.</p>
+          <div id="list-red" class="space-y-2.5"></div>
         </div>
-        <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4 print-card">
-          <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-extrabold text-xl shrink-0 font-mono" id="count-amber">0</div>
-          <div>
-            <h3 class="font-extrabold text-amber-950 text-base">Developing</h3>
-            <p class="text-xs text-amber-800">Partially secure — review mistakes</p>
+
+        <!-- AMBER: Developing -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-amber-500 space-y-3 print-card">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-amber-800 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🟡</span> Developing / Nearly There
+            </h3>
+            <span id="count-amber" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-xs">0</span>
           </div>
+          <p class="text-xs text-slate-500">Subtopics scoring 50%–79%. You know the basics—practise avoiding small slips.</p>
+          <div id="list-amber" class="space-y-2.5"></div>
         </div>
-        <div class="bg-rose-50/90 border border-rose-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4 print-card">
-          <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center font-extrabold text-xl shrink-0 font-mono" id="count-red">0</div>
-          <div>
-            <h3 class="font-extrabold text-rose-950 text-base">Priority Focus</h3>
-            <p class="text-xs text-rose-800">Needs revision &amp; extra practice</p>
+
+        <!-- GREEN: Strong & Secure -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-emerald-600 space-y-3 print-card">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🟢</span> Strong &amp; Secure
+            </h3>
+            <span id="count-green" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">0</span>
           </div>
+          <p class="text-xs text-slate-500">Subtopics scoring 80%–100%. Great work—keep these sharp with quick starters.</p>
+          <div id="list-green" class="space-y-2.5"></div>
         </div>
       </div>
 
-      <!-- Personalised Action Plan (Strengths vs Focus Areas) -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Focus Areas Column (Red & Amber) -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-l-4 border-l-crimson print-card">
-          <div class="flex items-center gap-2.5 mb-4">
-            <span class="w-3 h-3 rounded-full bg-rose-600"></span>
-            <h3 class="text-lg font-extrabold text-slate-900">Your Priority Focus Areas</h3>
-          </div>
-          <div id="focus-areas-list" class="space-y-3"></div>
-        </div>
-
-        <!-- Strong Areas Column (Green) -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-l-4 border-l-gold print-card">
-          <div class="flex items-center gap-2.5 mb-4">
-            <span class="w-3 h-3 rounded-full bg-emerald-600"></span>
-            <h3 class="text-lg font-extrabold text-slate-900">Topics You Are Strong At</h3>
-          </div>
-          <div id="strong-areas-list" class="space-y-3"></div>
-        </div>
-      </div>
-
-      <!-- Full 12-Subtopic Traffic-Light Grid -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 print-card">
-        <h3 class="text-lg font-extrabold text-slate-900 mb-1">Full Curriculum Subtopic Breakdown</h3>
-        <p class="text-xs sm:text-sm text-slate-500 mb-5">RAG status across all 12 S1 Mathematics outcomes</p>
-        <div id="subtopic-rag-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-      </div>
-
-      <!-- Detailed Question-by-Question Review -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 print-card">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div>
-            <h3 class="text-lg font-extrabold text-slate-900">Question-by-Question Review &amp; Worked Solutions</h3>
-            <p class="text-xs sm:text-sm text-slate-500">Check your answers and read the worked steps for every question</p>
-          </div>
-          <div class="flex items-center gap-2 no-print">
-            <button type="button" onclick="filterReview('all')" id="filter-all-btn" class="px-3 py-1.5 rounded-lg bg-crimson text-white text-xs font-bold">All</button>
-            <button type="button" onclick="filterReview('incorrect')" id="filter-incorrect-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold">Incorrect Only</button>
+      <!-- Question-by-Question Review Accordion -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-slate-900">Question-by-Question Review &amp; Worked Solutions</h3>
+          <div class="flex items-center gap-2 text-xs font-bold no-print">
+            <button onclick="filterReview('all')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">All</button>
+            <button onclick="filterReview('wrong')" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700">Incorrect Only</button>
           </div>
         </div>
-        <div id="question-review-list" class="space-y-3.5"></div>
+        <div id="review-list" class="space-y-3"></div>
       </div>
     </section>
 
@@ -466,1295 +372,1112 @@
 
   <!-- PERSISTENT FOOTER -->
   <footer class="app-footer no-print">
-    PHS | acamapps 2026 | v1.0
+    PHS | acamapps 2026 | v1.1
   </footer>
 
-  <!-- Custom Confirmation Modal (Replaces window.confirm/alert) -->
-  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 border-t-4 border-t-crimson">
-      <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-2">Exit Diagnostic?</h3>
-      <p id="modal-body" class="text-sm text-slate-600 mb-6">Your current progress will be lost if you return to the start screen.</p>
-      <div class="flex items-center justify-end gap-3">
-        <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm">Keep Going</button>
-        <button id="modal-confirm-btn" type="button" class="px-4 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm">Exit Assessment</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Application Logic & Question Bank -->
+  <!-- ==================== JAVASCRIPT: DYNAMIC QUESTION ENGINE & DIAGNOSTIC LOGIC ==================== -->
   <script>
-    // =========================================================================
-    // 1. CURRICULUM SUBTOPICS & REVISION ADVICE
-    // =========================================================================
+    // Utility helpers
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const shuffle = (arr) => {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    const fmtInt = (n) => n.toLocaleString('en-GB');
+
+    // 12 Curriculum Subtopics Metadata
     const SUBTOPICS = [
       {
-        id: 'whole_pv',
-        title: 'Whole Numbers & Place Value',
-        strand: 'Number & Number Processes',
-        tip: 'Use a place value grid (HTh, TTh, Th, H, T, U). Each column to the left is 10 times larger. Line digits up carefully when ordering numbers up to 1,000,000.'
+        id: 'wn_place_order',
+        strand: 'Whole Numbers',
+        name: 'Place Value, Reading & Ordering',
+        tip: 'Compare numbers column by column from left to right (Hundred Thousands → Units). Moving one place left multiplies a digit’s value by 10.'
       },
       {
-        id: 'whole_round',
-        title: 'Rounding Whole Numbers',
-        strand: 'Estimation & Rounding',
-        tip: 'Underline the rounding column (10, 100, 1,000, 10,000 or 100,000) and look at the digit to its right: 5 or more rounds up, 4 or less rounds down.'
+        id: 'wn_rounding',
+        strand: 'Whole Numbers',
+        name: 'Rounding Whole Numbers (10 to 100,000)',
+        tip: 'Find your rounding digit and look one place to its right: 5 or more rounds up, 4 or less stays the same. Fill remaining places with zeros.'
       },
       {
-        id: 'whole_ops',
-        title: 'Whole Number Four Operations',
-        strand: 'Number & Number Processes',
-        tip: 'Set out addition and subtraction in neat columns right-aligned by units. For single-digit multiplication and division, use chimney sums or the bus-stop method.'
+        id: 'wn_four_ops',
+        strand: 'Whole Numbers',
+        name: 'Four Operations (+, −, ×, ÷)',
+        tip: 'Line up units under units carefully for chimney sums. For division by a single digit, carry remainders cleanly across each column.'
       },
       {
-        id: 'bodmas',
-        title: 'Order of Operations (BODMAS)',
-        strand: 'Number & Number Processes',
-        tip: 'Always follow BODMAS: Brackets first, then Orders (powers like 3²), then Division & Multiplication (left to right), and finally Addition & Subtraction.'
-      },
-      {
-        id: 'angles_measure',
-        title: 'Angle Types & Protractor',
-        strand: 'Angles, Symmetry & Transformation',
-        tip: 'Acute < 90°, Right = 90°, Obtuse is between 90° and 180°, Straight = 180°, and Reflex is between 180° and 360°. On a protractor, count up from 0° on the baseline.'
-      },
-      {
-        id: 'angles_calc',
-        title: '90°/180° & Compass Angles',
-        strand: 'Angles, Symmetry & Transformation',
-        tip: 'Complementary angles add to 90°; supplementary angles on a straight line add to 180°. Each step on an 8-point compass (e.g. N to NE) is 45°.'
+        id: 'wn_bodmas',
+        strand: 'Whole Numbers',
+        name: 'Order of Operations (BODMAS)',
+        tip: 'Always evaluate Brackets first, then Orders (powers/squares), then Division/Multiplication (left to right), and finally Addition/Subtraction.'
       },
       {
         id: 'dec_order_round',
-        title: 'Decimals: Order & Round',
-        strand: 'Fractions, Decimal Fractions & Percentages',
-        tip: 'Add trailing zeros so all decimals have 3 decimal places before ordering (e.g. 4.3 = 4.300). To round to 2dp, check the 3rd decimal digit (thousandths).'
+        strand: 'Decimals & Money',
+        name: 'Ordering & Rounding Decimals',
+        tip: 'Add trailing zeros so all decimals have 3 decimal places before comparing (e.g. 4.3 = 4.300). Look at the 3rd decimal digit when rounding to 2 d.p.'
       },
       {
-        id: 'dec_ops',
-        title: 'Decimals: Four Operations',
-        strand: 'Fractions, Decimal Fractions & Percentages',
-        tip: 'Line up the decimal points vertically when adding, subtracting, multiplying, or dividing decimals. Fill empty spaces with placeholder zeros.'
+        id: 'dec_four_ops',
+        strand: 'Decimals & Money',
+        name: 'Decimal Calculations (to 2 d.p.)',
+        tip: 'Line up the decimal points vertically when adding or subtracting. In multiplication/division, keep the decimal point fixed in place.'
       },
       {
-        id: 'powers_10',
-        title: '× / ÷ by 10, 100, 1000 & Multiples',
-        strand: 'Number & Number Processes',
-        tip: 'Multiplying by 10, 100, 1000 shifts digits 1, 2, or 3 places left; dividing shifts right. For ×30, multiply by 3 then by 10; for ÷20, divide by 10 then by 2.'
+        id: 'dec_powers10',
+        strand: 'Decimals & Money',
+        name: 'Multiply & Divide by 10, 100, 1000',
+        tip: 'Multiplying shifts digits left (1 place for 10, 2 for 100, 3 for 1000). For × 30 or ÷ 20, split into × 3 then × 10 (or ÷ 2 then ÷ 10).'
       },
       {
-        id: 'money_profit',
-        title: 'Money & Profit / Loss',
-        strand: 'Money',
-        tip: 'Keep pounds and pence aligned to 2 decimal places. Compare total income (sales) against total cost: if sales > cost you make a Profit; if sales < cost it is a Loss.'
+        id: 'dec_money_profit',
+        strand: 'Decimals & Money',
+        name: 'Money & Profit / Loss Calculations',
+        tip: 'Total your shopping items first before subtracting from the note paid. Profit = Selling Price − Cost Price (when selling price is higher).'
       },
       {
-        id: 'coordinates',
-        title: 'Four-Quadrant Coordinates',
-        strand: 'Angles, Symmetry & Transformation',
-        tip: 'Remember "Along the corridor (x), then up or down the stairs (y)". Negative x goes left of 0; negative y goes below 0.'
+        id: 'ang_measure_type',
+        strand: 'Angles & Compass',
+        name: 'Angle Types & Measuring',
+        tip: 'Acute < 90°, Obtuse is between 90° and 180°, Straight = 180°, Reflex is between 180° and 360°. Read the protractor scale starting from 0° on the baseline.'
       },
       {
-        id: 'symmetry',
-        title: 'Line Symmetry in 2D Shapes',
-        strand: 'Angles, Symmetry & Transformation',
-        tip: 'A line of symmetry folds a shape into two identical matching halves. Regular polygons with n sides have n lines of symmetry; a standard parallelogram has 0.'
+        id: 'ang_comp_supp',
+        strand: 'Angles & Compass',
+        name: 'Complementary (90°) & Supplementary (180°)',
+        tip: 'Complementary angles in a right angle add to 90°. Supplementary angles on a straight line add to 180°.'
+      },
+      {
+        id: 'ang_compass',
+        strand: 'Angles & Compass',
+        name: 'Eight-Point Compass & Turns',
+        tip: 'Each step between adjacent compass points (e.g. N to NE) is 45°. Two steps = 90°, three steps = 135°, four steps (half-turn) = 180°.'
+      },
+      {
+        id: 'coord_symmetry',
+        strand: 'Coordinates & Symmetry',
+        name: 'Four-Quadrant Coordinates & Symmetry',
+        tip: 'Remember "along the corridor (x), then up or down the stairs (y)". A line of symmetry folds a shape in half with both sides matching exactly.'
       }
     ];
 
-    // =========================================================================
-    // 2. RICH QUESTION BANK (3 DISTINCT ITEMS PER SUBTOPIC FOR FULL/QUICK/PRACTICE)
-    // =========================================================================
-    const QUESTION_BANK = [
-      // --- SUBTOPIC 1: WHOLE NUMBERS & PLACE VALUE ---
-      {
-        id: 'wpv_1',
-        subtopicId: 'whole_pv',
-        skill: 'Place Value & Number Sense',
-        type: 'mcq',
-        prompt: 'In the number 648,291, what is the value of the digit 4?',
-        options: ['400', '4,000', '40,000', '400,000'],
-        correct: '40,000',
-        explanation: 'Reading from right to left: 1 is units, 9 is tens, 2 is hundreds, 8 is thousands, and 4 is in the ten-thousands column = 40,000.'
-      },
-      {
-        id: 'wpv_2',
-        subtopicId: 'whole_pv',
-        skill: 'Reading & Writing Whole Numbers',
-        type: 'mcq',
-        prompt: 'Which number represents "four hundred and eight thousand, nine hundred and two" in figures?',
-        options: ['480,902', '408,920', '408,902', '48,902'],
-        correct: '408,902',
-        explanation: '408 thousands = 408,000, plus 902 = 408,902. Notice the zero placeholder in the ten-thousands and tens columns.'
-      },
-      {
-        id: 'wpv_3',
-        subtopicId: 'whole_pv',
-        skill: 'Ordering Whole Numbers',
-        type: 'mcq',
-        prompt: 'Which list shows these numbers in ascending order (smallest first)?\n304,590   |   340,095   |   304,950   |   34,950',
-        options: [
-          '34,950,  304,590,  304,950,  340,095',
-          '304,590,  304,950,  340,095,  34,950',
-          '34,950,  304,950,  304,590,  340,095',
-          '340,095,  304,950,  304,590,  34,950'
-        ],
-        correct: '34,950,  304,590,  304,950,  340,095',
-        explanation: '34,950 only has 5 digits so it is smallest. Next compare 304,590 and 304,950 (5 hundreds < 9 hundreds), followed by 340,095.'
-      },
-
-      // --- SUBTOPIC 2: ROUNDING WHOLE NUMBERS ---
-      {
-        id: 'wr_1',
-        subtopicId: 'whole_round',
-        skill: 'Rounding to Nearest 1,000',
-        type: 'numeric',
-        prompt: 'Round 486,372 to the nearest 1,000.',
-        placeholder: 'Enter whole number (e.g. 486000)',
-        correct: '486000',
-        explanation: 'The thousands digit is 6. The digit to its right is 3 (less than 5), so we round down to 486,000.'
-      },
-      {
-        id: 'wr_2',
-        subtopicId: 'whole_round',
-        skill: 'Rounding to Nearest 10,000',
-        type: 'mcq',
-        prompt: 'Round 738,465 to the nearest 10,000.',
-        options: ['730,000', '738,000', '740,000', '700,000'],
-        correct: '740,000',
-        explanation: 'The ten-thousands digit is 3. Looking right, the thousands digit is 8 (5 or more), so round up to 740,000.'
-      },
-      {
-        id: 'wr_3',
-        subtopicId: 'whole_round',
-        skill: 'Rounding to Nearest 100,000',
-        type: 'mcq',
-        prompt: 'A stadium attendance is 652,190. What is this rounded to the nearest 100,000?',
-        options: ['600,000', '650,000', '700,000', '652,000'],
-        correct: '700,000',
-        explanation: 'The hundred-thousands digit is 6 and the next digit is 5, so 652,190 rounds up to 700,000.'
-      },
-
-      // --- SUBTOPIC 3: WHOLE NUMBER FOUR OPERATIONS ---
-      {
-        id: 'wo_1',
-        subtopicId: 'whole_ops',
-        skill: 'Subtraction up to 1,000,000',
-        type: 'numeric',
-        prompt: 'Calculate:  60,412 − 23,856',
-        placeholder: 'Enter your answer',
-        correct: '36556',
-        explanation: 'Using column subtraction with decomposition (borrowing across the zero): 60,412 − 23,856 = 36,556.'
-      },
-      {
-        id: 'wo_2',
-        subtopicId: 'whole_ops',
-        skill: 'Single-Digit Division',
-        type: 'numeric',
-        prompt: 'Calculate:  5,832 ÷ 8',
-        placeholder: 'Enter your answer',
-        correct: '729',
-        explanation: 'Using short division: 58 ÷ 8 = 7 remainder 2; 23 ÷ 8 = 2 remainder 7; 72 ÷ 8 = 9. Answer = 729.'
-      },
-      {
-        id: 'wo_3',
-        subtopicId: 'whole_ops',
-        skill: 'Multiplication by Single Digit',
-        type: 'numeric',
-        prompt: 'Calculate:  3,478 × 7',
-        placeholder: 'Enter your answer',
-        correct: '24346',
-        explanation: '8×7=56 (6, carry 5); 7×7+5=54 (4, carry 5); 4×7+5=33 (3, carry 3); 3×7+3=24 → 24,346.'
-      },
-
-      // --- SUBTOPIC 4: BODMAS ---
-      {
-        id: 'bod_1',
-        subtopicId: 'bodmas',
-        skill: 'Order of Operations (BODMAS)',
-        type: 'numeric',
-        prompt: 'Evaluate:  24 − 3 × 5',
-        placeholder: 'Enter a number',
-        correct: '9',
-        explanation: 'Multiply before subtracting (BODMAS): 3 × 5 = 15, then 24 − 15 = 9.'
-      },
-      {
-        id: 'bod_2',
-        subtopicId: 'bodmas',
-        skill: 'Brackets & Orders (BODMAS)',
-        type: 'numeric',
-        prompt: 'Evaluate:  (15 − 7) × 3 + 4²',
-        placeholder: 'Enter a number',
-        correct: '40',
-        explanation: 'Brackets first: (15 − 7) = 8. Orders next: 4² = 16. Multiply: 8 × 3 = 24. Finally add: 24 + 16 = 40.'
-      },
-      {
-        id: 'bod_3',
-        subtopicId: 'bodmas',
-        skill: 'Brackets & Division (BODMAS)',
-        type: 'numeric',
-        prompt: 'Evaluate:  18 + 36 ÷ (4 + 2)',
-        placeholder: 'Enter a number',
-        correct: '24',
-        explanation: 'Brackets: (4 + 2) = 6. Division: 36 ÷ 6 = 6. Addition: 18 + 6 = 24.'
-      },
-
-      // --- SUBTOPIC 5: ANGLES TYPES & PROTRACTOR MEASUREMENT ---
-      {
-        id: 'ang_1',
-        subtopicId: 'angles_measure',
-        skill: 'Classifying Angles',
-        type: 'mcq',
-        prompt: 'An angle measures 215°. Which mathematical word describes this type of angle?',
-        options: ['Acute', 'Obtuse', 'Straight', 'Reflex'],
-        correct: 'Reflex',
-        explanation: 'An angle greater than 180° and less than 360° is called a reflex angle.'
-      },
-      {
-        id: 'ang_2',
-        subtopicId: 'angles_measure',
-        skill: 'Reading a Protractor',
-        type: 'numeric',
-        prompt: 'Read the size of the angle shown on the protractor below (in degrees).',
-        visualType: 'protractor',
-        visualAngle: 125,
-        unit: '°',
-        placeholder: 'Enter angle in degrees',
-        correct: '125',
-        tolerance: 2,
-        explanation: 'Starting from 0° on the right-hand baseline and reading the inner scale anti-clockwise, the ray points halfway between 120° and 130° at 125°.'
-      },
-      {
-        id: 'ang_3',
-        subtopicId: 'angles_measure',
-        skill: 'Reading an Acute Angle on a Protractor',
-        type: 'numeric',
-        prompt: 'Read the size of the acute angle shown on the protractor below (in degrees).',
-        visualType: 'protractor',
-        visualAngle: 58,
-        unit: '°',
-        placeholder: 'Enter angle in degrees',
-        correct: '58',
-        tolerance: 2,
-        explanation: 'Starting from 0° on the right baseline, the ray sits 2 degrees before 60°, giving 58°.'
-      },
-
-      // --- SUBTOPIC 6: COMPLEMENTARY, SUPPLEMENTARY & COMPASS ANGLES ---
-      {
-        id: 'ac_1',
-        subtopicId: 'angles_calc',
-        skill: 'Complementary & Supplementary Angles',
-        type: 'numeric',
-        prompt: 'Two angles lie on a straight line (supplementary). One angle is 124°. Calculate the missing angle y.',
-        visualType: 'supplementary',
-        givenAngle: 124,
-        unit: '°',
-        placeholder: 'Enter missing angle',
-        correct: '56',
-        explanation: 'Angles on a straight line add up to 180°. Therefore y = 180° − 124° = 56°.'
-      },
-      {
-        id: 'ac_2',
-        subtopicId: 'angles_calc',
-        skill: 'Eight-Point Compass Turns',
-        type: 'mcq',
-        prompt: 'You are facing West (W) and turn 225° anti-clockwise. Which direction are you now facing?',
-        visualType: 'compass',
-        options: ['North-East (NE)', 'South-East (SE)', 'North-West (NW)', 'South (S)'],
-        correct: 'North-East (NE)',
-        explanation: 'Each eighth of a turn on an 8-point compass is 45°. 225° ÷ 45° = 5 steps anti-clockwise from W: SW → S → SE → E → NE.'
-      },
-      {
-        id: 'ac_3',
-        subtopicId: 'angles_calc',
-        skill: 'Complementary Angles (Right Angle)',
-        type: 'numeric',
-        prompt: 'Two angles are complementary (they form a 90° right angle). One angle is 38°. What is the other angle?',
-        unit: '°',
-        placeholder: 'Enter angle in degrees',
-        correct: '52',
-        explanation: 'Complementary angles add up to 90°. 90° − 38° = 52°.'
-      },
-
-      // --- SUBTOPIC 7: DECIMALS: ORDERING & ROUNDING ---
-      {
-        id: 'dor_1',
-        subtopicId: 'dec_order_round',
-        skill: 'Ordering Decimals to 3dp',
-        type: 'mcq',
-        prompt: 'Arrange these decimals in descending order (largest first):\n4.308   |   4.38   |   4.083   |   4.3',
-        options: [
-          '4.38,  4.308,  4.3,  4.083',
-          '4.308,  4.083,  4.38,  4.3',
-          '4.38,  4.3,  4.308,  4.083',
-          '4.083,  4.3,  4.308,  4.38'
-        ],
-        correct: '4.38,  4.308,  4.3,  4.083',
-        explanation: 'Write all numbers to 3 decimal places: 4.380, 4.308, 4.300, 4.083. From largest to smallest: 4.38, 4.308, 4.3, 4.083.'
-      },
-      {
-        id: 'dor_2',
-        subtopicId: 'dec_order_round',
-        skill: 'Rounding to 2 Decimal Places',
-        type: 'numeric',
-        prompt: 'Round 17.4682 to 2 decimal places.',
-        placeholder: 'e.g. 17.46',
-        correct: '17.47',
-        explanation: 'The 2nd decimal place is 6 (hundredths). The 3rd decimal digit is 8 (5 or more), so round up to 17.47.'
-      },
-      {
-        id: 'dor_3',
-        subtopicId: 'dec_order_round',
-        skill: 'Reading & Rounding Decimals',
-        type: 'numeric',
-        prompt: 'Round 28.6349 to 2 decimal places.',
-        placeholder: 'e.g. 28.64',
-        correct: '28.63',
-        explanation: 'The 2nd decimal digit is 3 and the 3rd decimal digit is 4 (less than 5), so it rounds down to 28.63.'
-      },
-
-      // --- SUBTOPIC 8: DECIMALS: FOUR OPERATIONS ---
-      {
-        id: 'dop_1',
-        subtopicId: 'dec_ops',
-        skill: 'Subtracting Decimals to 2dp',
-        type: 'numeric',
-        prompt: 'Calculate:  25.4 − 9.86',
-        placeholder: 'Enter decimal answer',
-        correct: '15.54',
-        explanation: 'Write 25.4 as 25.40 so the decimal points align: 25.40 − 9.86 = 15.54.'
-      },
-      {
-        id: 'dop_2',
-        subtopicId: 'dec_ops',
-        skill: 'Dividing Decimals to 2dp',
-        type: 'numeric',
-        prompt: 'Calculate:  19.44 ÷ 4',
-        placeholder: 'Enter decimal answer',
-        correct: '4.86',
-        explanation: '19 ÷ 4 = 4 remainder 3; place decimal point; 34 ÷ 4 = 8 remainder 2; 24 ÷ 4 = 6. Answer = 4.86.'
-      },
-      {
-        id: 'dop_3',
-        subtopicId: 'dec_ops',
-        skill: 'Multiplying Decimals to 2dp',
-        type: 'numeric',
-        prompt: 'Calculate:  6.48 × 6',
-        placeholder: 'Enter decimal answer',
-        correct: '38.88',
-        explanation: '648 × 6 = 3888. With 2 decimal places in the question, the answer is 38.88.'
-      },
-
-      // --- SUBTOPIC 9: MULTIPLYING & DIVIDING BY 10, 100, 1000 & MULTIPLES ---
-      {
-        id: 'p10_1',
-        subtopicId: 'powers_10',
-        skill: 'Multiplying by 1,000',
-        type: 'numeric',
-        prompt: 'Calculate:  0.64 × 1,000',
-        placeholder: 'Enter your answer',
-        correct: '640',
-        explanation: 'Multiplying by 1,000 moves all digits 3 places to the left: 0.64 → 6.4 → 64 → 640.'
-      },
-      {
-        id: 'p10_2',
-        subtopicId: 'powers_10',
-        skill: 'Multiplying & Dividing by Multiples of 10',
-        type: 'numeric',
-        prompt: 'Calculate:  4.2 × 30',
-        placeholder: 'Enter your answer',
-        correct: '126',
-        explanation: 'Split ×30 into ×10 then ×3:  4.2 × 10 = 42, then 42 × 3 = 126.'
-      },
-      {
-        id: 'p10_3',
-        subtopicId: 'powers_10',
-        skill: 'Dividing by Multiples of 10',
-        type: 'numeric',
-        prompt: 'Calculate:  840 ÷ 20',
-        placeholder: 'Enter your answer',
-        correct: '42',
-        explanation: 'Divide by 10 first (840 ÷ 10 = 84), then divide by 2 (84 ÷ 2 = 42).'
-      },
-
-      // --- SUBTOPIC 10: MONEY & PROFIT / LOSS ---
-      {
-        id: 'mon_1',
-        subtopicId: 'money_profit',
-        skill: 'Multi-Step Money Calculation',
-        type: 'numeric',
-        prompt: 'At a café, 4 friends buy 3 sandwiches at £4.65 each and 4 drinks at £2.30 each. How much change do they receive from a £30 note?',
-        prefix: '£',
-        placeholder: '0.00',
-        correct: '6.85',
-        explanation: 'Sandwiches: 3 × £4.65 = £13.95. Drinks: 4 × £2.30 = £9.20. Total = £23.15. Change: £30.00 − £23.15 = £6.85.'
-      },
-      {
-        id: 'mon_2',
-        subtopicId: 'money_profit',
-        skill: 'Calculating Profit or Loss',
-        type: 'mcq',
-        prompt: 'A sports shop buys 15 footballs for £180 in total and sells all 15 footballs for £14.50 each. What is the overall result?',
-        options: [
-          'Profit of £37.50',
-          'Loss of £37.50',
-          'Profit of £27.50',
-          'Loss of £165.50'
-        ],
-        correct: 'Profit of £37.50',
-        explanation: 'Total sales = 15 × £14.50 = £217.50. Since sales (£217.50) > cost (£180.00), they made a Profit of £217.50 − £180.00 = £37.50.'
-      },
-      {
-        id: 'mon_3',
-        subtopicId: 'money_profit',
-        skill: 'Profit or Loss Problem',
-        type: 'mcq',
-        prompt: 'A school tuck shop buys 24 water bottles for £16.80 and sells all 24 for £0.95 each. What is the profit or loss?',
-        options: [
-          'Profit of £6.00',
-          'Loss of £6.00',
-          'Profit of £22.80',
-          'Loss of £15.85'
-        ],
-        correct: 'Profit of £6.00',
-        explanation: 'Sales = 24 × £0.95 = £22.80. Profit = £22.80 − £16.80 = £6.00.'
-      },
-
-      // --- SUBTOPIC 11: FOUR-QUADRANT COORDINATES ---
-      {
-        id: 'coo_1',
-        subtopicId: 'coordinates',
-        skill: 'Reading Four-Quadrant Coordinates',
-        type: 'mcq',
-        prompt: 'Look at the four-quadrant coordinate grid below. What are the coordinates of point C?',
-        visualType: 'coord_read',
-        options: ['(−2, −3)', '(−3, −2)', '(2, −3)', '(−2, 3)'],
-        correct: '(−2, −3)',
-        explanation: 'Start at the origin (0, 0). Move 2 units left along the x-axis (−2) and 3 units down the y-axis (−3) → (−2, −3).'
-      },
-      {
-        id: 'coo_2',
-        subtopicId: 'coordinates',
-        skill: 'Plotting Points in All Four Quadrants',
-        type: 'coord_plot',
-        prompt: 'Click directly on the grid below to plot the point  P(−3, 2).',
-        visualType: 'coord_plot',
-        targetX: -3,
-        targetY: 2,
-        correct: '(-3, 2)',
-        explanation: 'For (−3, 2), go 3 units left from 0 on the horizontal x-axis, then 2 units up on the vertical y-axis (2nd quadrant).'
-      },
-      {
-        id: 'coo_3',
-        subtopicId: 'coordinates',
-        skill: 'Completing a Rectangle on a Grid',
-        type: 'coord_plot',
-        prompt: 'Three corners of a rectangle are at (−3, 1), (2, 1), and (2, −3). Click on the grid to plot the fourth corner S.',
-        visualType: 'coord_rect',
-        targetX: -3,
-        targetY: -3,
-        correct: '(-3, -3)',
-        explanation: 'To align vertically with (−3, 1) and horizontally with (2, −3), the fourth corner S must be at (−3, −3).'
-      },
-
-      // --- SUBTOPIC 12: LINE SYMMETRY IN 2D SHAPES ---
-      {
-        id: 'sym_1',
-        subtopicId: 'symmetry',
-        skill: 'Identifying Lines of Symmetry',
-        type: 'mcq',
-        prompt: 'How many lines of symmetry does a standard Parallelogram (shown below) have?',
-        visualType: 'sym_parallelogram',
-        options: ['0 lines of symmetry', '1 line of symmetry', '2 lines of symmetry', '4 lines of symmetry'],
-        correct: '0 lines of symmetry',
-        explanation: 'A standard parallelogram (with non-right angles and unequal adjacent sides) has 0 lines of symmetry—folding along diagonals or midpoints does not match up.'
-      },
-      {
-        id: 'sym_2',
-        subtopicId: 'symmetry',
-        skill: 'Interactive Line Symmetry',
-        type: 'sym_select',
-        prompt: 'Look at the Isosceles Trapezium below with dashed lines A, B, and C drawn on it. Which dashed line is a true line of symmetry?',
-        visualType: 'sym_trapezium',
-        options: ['Line A (Vertical)', 'Line B (Horizontal)', 'Line C (Diagonal)', 'None of them'],
-        correct: 'Line A (Vertical)',
-        explanation: 'An isosceles trapezium has 1 vertical line of symmetry (Line A) cutting straight down the middle of the top and bottom parallel sides.'
-      },
-      {
-        id: 'sym_3',
-        subtopicId: 'symmetry',
-        skill: 'Regular Polygons & Symmetry',
-        type: 'mcq',
-        prompt: 'How many lines of symmetry does a Regular Pentagon have?',
-        visualType: 'sym_pentagon',
-        options: ['1', '3', '5', '10'],
-        correct: '5',
-        explanation: 'A regular pentagon has 5 equal sides and 5 equal angles, giving 5 lines of symmetry (each passing from a vertex to the midpoint of the opposite side).'
-      }
-    ];
-
-    // =========================================================================
-    // 3. APPLICATION STATE
-    // =========================================================================
-    let state = {
-      mode: 'full',           // 'full' (24 Qs) or 'quick' (12 Qs)
-      sessionType: 'standard',// 'standard' or 'practice'
-      pupilName: '',
-      pupilClass: '',
-      questions: [],
-      currentIndex: 0,
-      answers: {},            // { questionId: userAnswerString }
-      jotterOpen: false
-    };
-
-    // =========================================================================
-    // 4. INITIALIZATION & NAVIGATION
-    // =========================================================================
-    function selectMode(mode) {
-      state.mode = mode;
-      const fullBtn = document.getElementById('mode-full-btn');
-      const quickBtn = document.getElementById('mode-quick-btn');
-      if (mode === 'full') {
-        fullBtn.className = 'mode-card text-left p-4 rounded-2xl border-2 border-crimson bg-crimson-50/70 transition relative';
-        quickBtn.className = 'mode-card text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-gold bg-white transition relative';
-      } else {
-        quickBtn.className = 'mode-card text-left p-4 rounded-2xl border-2 border-crimson bg-crimson-50/70 transition relative';
-        fullBtn.className = 'mode-card text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-gold bg-white transition relative';
-      }
-    }
-
-    function buildQuestionSet(sessionType, targetSubtopicIds = []) {
-      const selected = [];
-      if (sessionType === 'practice' && targetSubtopicIds.length > 0) {
-        targetSubtopicIds.forEach(subId => {
-          const pool = QUESTION_BANK.filter(q => q.subtopicId === subId);
-          const shuffled = [...pool].sort(() => Math.random() - 0.5);
-          selected.push(...shuffled.slice(0, 2));
-        });
-        return selected;
-      }
-
-      const perSubtopic = state.mode === 'full' ? 2 : 1;
-      SUBTOPICS.forEach(sub => {
-        const pool = QUESTION_BANK.filter(q => q.subtopicId === sub.id);
-        const chosen = pool.slice(0, perSubtopic);
-        selected.push(...chosen);
-      });
-      return selected;
-    }
-
-    function startDiagnostic(sessionType = 'standard', targetSubtopicIds = []) {
-      state.pupilName = document.getElementById('pupil-name').value.trim();
-      state.pupilClass = document.getElementById('pupil-class').value.trim();
-      state.sessionType = sessionType;
-      state.questions = buildQuestionSet(sessionType, targetSubtopicIds);
-      state.currentIndex = 0;
-      state.answers = {};
-
-      document.getElementById('screen-welcome').classList.add('hidden');
-      document.getElementById('screen-results').classList.add('hidden');
-      document.getElementById('screen-quiz').classList.remove('hidden');
-
-      const jotterBtn = document.getElementById('toggle-jotter-btn');
-      jotterBtn.classList.remove('hidden');
-      jotterBtn.classList.add('flex');
-      document.getElementById('restart-header-btn').classList.remove('hidden');
-
-      const practiceBanner = document.getElementById('practice-mode-banner');
-      if (sessionType === 'practice') {
-        practiceBanner.classList.remove('hidden');
-        document.getElementById('practice-count-label').textContent = `${state.questions.length} Focus Questions`;
-      } else {
-        practiceBanner.classList.add('hidden');
-      }
-
-      renderQuestion();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleJotter() {
-      state.jotterOpen = !state.jotterOpen;
-      const qCol = document.getElementById('question-column');
-      const jotter = document.getElementById('jotter-panel');
-      if (state.jotterOpen) {
-        qCol.classList.remove('lg:col-span-12');
-        qCol.classList.add('lg:col-span-7');
-        jotter.classList.remove('hidden');
-      } else {
-        qCol.classList.remove('lg:col-span-7');
-        qCol.classList.add('lg:col-span-12');
-        jotter.classList.add('hidden');
-      }
-    }
-
-    function clearJotter() {
-      document.getElementById('jotter-textarea').value = '';
-    }
-
-    // =========================================================================
-    // 5. QUESTION RENDERING & VISUAL SVG GENERATORS
-    // =========================================================================
-    function renderQuestion() {
-      const q = state.questions[state.currentIndex];
-      const total = state.questions.length;
-      const subtopic = SUBTOPICS.find(s => s.id === q.subtopicId);
-
-      // Update Progress Bar
-      document.getElementById('q-counter-badge').textContent = `Question ${state.currentIndex + 1} of ${total}`;
-      document.getElementById('q-topic-badge').textContent = subtopic ? subtopic.title : '';
-      const pct = Math.round((state.currentIndex / total) * 100);
-      document.getElementById('q-progress-pct').textContent = `${pct}% Complete`;
-      document.getElementById('q-progress-bar').style.width = `${Math.max(4, pct)}%`;
-
-      // Update Prompt
-      document.getElementById('q-skill-tag').textContent = q.skill;
-      document.getElementById('q-prompt').innerHTML = q.prompt.replace(/\n/g, '<br/>');
-
-      // Render Visual Diagram if present
-      const visualContainer = document.getElementById('q-visual-container');
-      if (q.visualType) {
-        visualContainer.classList.remove('hidden');
-        visualContainer.innerHTML = buildVisualSVG(q, state.answers[q.id]);
-      } else {
-        visualContainer.classList.add('hidden');
-        visualContainer.innerHTML = '';
-      }
-
-      // Render Input Controls
-      const inputContainer = document.getElementById('q-input-container');
-      const savedAns = state.answers[q.id] ?? '';
-      inputContainer.innerHTML = '';
-
-      if (q.type === 'mcq' || q.type === 'sym_select') {
-        const gridCols = q.options.length === 4 && q.options.every(o => o.length < 24)
-          ? 'grid-cols-1 sm:grid-cols-2'
-          : 'grid-cols-1';
-        const wrapper = document.createElement('div');
-        wrapper.className = `grid ${gridCols} gap-3`;
-
-        q.options.forEach((opt, idx) => {
-          const letter = ['A', 'B', 'C', 'D'][idx];
-          const isSelected = savedAns === opt;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = isSelected
-            ? 'w-full text-left p-4 rounded-2xl border-2 border-crimson bg-crimson-50 text-crimson-dark font-bold flex items-center gap-3.5 transition shadow-xs'
-            : 'w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-gold hover:bg-amber-50/30 text-slate-800 font-semibold flex items-center gap-3.5 transition';
-          btn.innerHTML = `
-            <span class="w-8 h-8 rounded-xl ${isSelected ? 'bg-crimson text-white' : 'bg-slate-100 text-slate-600'} flex items-center justify-center text-sm font-extrabold shrink-0">${letter}</span>
-            <span class="text-sm sm:text-base">${opt}</span>
-          `;
-          btn.onclick = () => {
-            state.answers[q.id] = opt;
-            renderQuestion();
-          };
-          wrapper.appendChild(btn);
-        });
-        inputContainer.appendChild(wrapper);
-
-      } else if (q.type === 'numeric') {
-        const box = document.createElement('div');
-        box.className = 'max-w-md';
-        box.innerHTML = `
-          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Your Answer</label>
-          <div class="flex items-center rounded-2xl border-2 border-slate-300 focus-within:border-crimson focus-within:ring-2 focus-within:ring-crimson/20 bg-white overflow-hidden transition">
-            ${q.prefix ? `<span class="pl-4 pr-2 text-lg font-extrabold text-slate-500 select-none">${q.prefix}</span>` : ''}
-            <input id="numeric-answer-input" type="text" inputmode="decimal" autocomplete="off"
-              value="${savedAns}"
-              placeholder="${q.placeholder || 'Type your answer...'}"
-              class="w-full px-4 py-3.5 text-lg font-bold font-mono text-slate-900 outline-none" />
-            ${q.unit ? `<span class="pr-4 pl-2 text-lg font-extrabold text-slate-500 select-none">${q.unit}</span>` : ''}
-          </div>
-        `;
-        inputContainer.appendChild(box);
-        const inp = document.getElementById('numeric-answer-input');
-        inp.addEventListener('input', (e) => {
-          state.answers[q.id] = e.target.value;
-        });
-        inp.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') nextQuestion();
-        });
-        setTimeout(() => inp.focus(), 50);
-
-      } else if (q.type === 'coord_plot') {
-        const statusText = savedAns
-          ? `<span class="text-crimson font-extrabold font-mono">Selected Coordinate: ${savedAns}</span>`
-          : `<span class="text-slate-600">Tap an intersection on the grid above to place your point.</span>`;
-        inputContainer.innerHTML = `
-          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-gold text-sm text-center">
-            ${statusText}
-          </div>
-        `;
-      }
-
-      document.getElementById('prev-btn').disabled = state.currentIndex === 0;
-      document.getElementById('next-btn-text').textContent =
-        state.currentIndex === total - 1 ? 'Finish & View Diagnostic Report' : 'Next Question';
-      document.getElementById('q-feedback-msg').classList.add('hidden');
-    }
-
-    // Build custom educational SVGs for visual questions
-    function buildVisualSVG(q, savedAns) {
-      if (q.visualType === 'protractor') {
-        const angle = q.visualAngle;
-        const cx = 200, cy = 195, r = 155;
-        const rad = (angle * Math.PI) / 180;
-        const rayX = cx + r * Math.cos(rad);
-        const rayY = cy - r * Math.sin(rad);
-
-        let ticks = '';
-        for (let deg = 0; deg <= 180; deg += 5) {
-          const a = (deg * Math.PI) / 180;
-          const isMajor = deg % 10 === 0;
-          const innerR = isMajor ? r - 14 : r - 8;
-          const x1 = cx + innerR * Math.cos(a);
-          const y1 = cy - innerR * Math.sin(a);
-          const x2 = cx + r * Math.cos(a);
-          const y2 = cy - r * Math.sin(a);
-          ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#334155" stroke-width="${isMajor ? 1.5 : 0.8}" />`;
-          if (isMajor && deg % 20 === 0) {
-            const labelR = r - 26;
-            const lx = cx + labelR * Math.cos(a);
-            const ly = cy - labelR * Math.sin(a);
-            ticks += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${deg}°</text>`;
+    // Dynamic Question Generators (2 distinct variants per subtopic = 24 fresh questions)
+    function generateQuestionForSubtopic(subtopicId, variantIdx) {
+      switch (subtopicId) {
+        // 1. Place value, reading & ordering
+        case 'wn_place_order': {
+          if (variantIdx === 0) {
+            const hTh = randInt(2, 8);
+            const tTh = randInt(1, 9);
+            const th = randInt(1, 9);
+            const h = randInt(1, 9);
+            const t = randInt(1, 9);
+            const u = randInt(1, 9);
+            const num = hTh * 100000 + tTh * 10000 + th * 1000 + h * 100 + t * 10 + u;
+            const correct = fmtInt(tTh * 10000);
+            const opts = shuffle([
+              correct,
+              fmtInt(tTh * 1000),
+              fmtInt(tTh * 100000),
+              fmtInt(tTh * 100)
+            ]);
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `In the whole number ${fmtInt(num)}, what is the value of the digit ${tTh}?`,
+              options: opts,
+              answer: correct,
+              explanation: `In ${fmtInt(num)}, the digit ${tTh} sits in the ten-thousands column, so its value is ${correct}.`
+            };
+          } else {
+            const base = randInt(3, 7) * 100000;
+            const a = base + randInt(10, 40) * 1000 + randInt(100, 490);
+            const b = base + randInt(50, 89) * 1000 + randInt(10, 95);
+            const c = base + randInt(10, 40) * 1000 + randInt(510, 990);
+            const small = randInt(40, 89) * 1000 + randInt(100, 900);
+            const sorted = [small, a, c, b].sort((x, y) => x - y);
+            const correct = sorted.map(fmtInt).join(', ');
+            const wrong1 = [a, small, c, b].map(fmtInt).join(', ');
+            const wrong2 = [...sorted].reverse().map(fmtInt).join(', ');
+            const wrong3 = [small, c, a, b].map(fmtInt).join(', ');
+            const displayed = shuffle([small, a, b, c]).map(fmtInt).join('   |   ');
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `Arrange these whole numbers in ascending order (smallest first):`,
+              subtext: displayed,
+              options: shuffle([correct, wrong1, wrong2, wrong3]),
+              answer: correct,
+              explanation: `Comparing place values from left to right gives: ${correct}.`
+            };
           }
         }
 
-        const arcR = 46;
-        const ax = cx + arcR * Math.cos(rad);
-        const ay = cy - arcR * Math.sin(rad);
-        const largeArc = angle > 180 ? 1 : 0;
-
-        return `
-          <div class="bg-[#FAFAFA] border border-slate-200 rounded-2xl p-3 sm:p-4 max-w-md w-full">
-            <svg viewBox="0 0 400 225" class="w-full h-auto">
-              <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy} Z" fill="rgba(254, 249, 195, 0.65)" stroke="#C99A18" stroke-width="2" />
-              ${ticks}
-              <path d="M ${cx} ${cy} L ${cx + arcR} ${cy} A ${arcR} ${arcR} 0 ${largeArc} 0 ${ax.toFixed(1)} ${ay.toFixed(1)} Z" fill="rgba(153, 0, 0, 0.2)" />
-              <line x1="${cx}" y1="${cy}" x2="${cx + r + 12}" y2="${cy}" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" />
-              <line x1="${cx}" y1="${cy}" x2="${rayX.toFixed(1)}" y2="${rayY.toFixed(1)}" stroke="#990000" stroke-width="3.5" stroke-linecap="round" />
-              <circle cx="${cx}" cy="${cy}" r="5" fill="#1E293B" />
-            </svg>
-          </div>
-        `;
-      }
-
-      if (q.visualType === 'supplementary') {
-        const given = q.givenAngle;
-        const cx = 180, cy = 135, r = 105;
-        const rad = ((180 - given) * Math.PI) / 180;
-        const rx = cx + r * Math.cos(rad);
-        const ry = cy - r * Math.sin(rad);
-        return `
-          <div class="bg-[#FAFAFA] border border-slate-200 rounded-2xl p-4 max-w-sm w-full">
-            <svg viewBox="0 0 360 165" class="w-full h-auto">
-              <line x1="30" y1="${cy}" x2="330" y2="${cy}" stroke="#1E293B" stroke-width="3" stroke-linecap="round" />
-              <line x1="${cx}" y1="${cy}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#990000" stroke-width="3" stroke-linecap="round" />
-              <text x="122" y="112" font-size="16" font-weight="800" fill="#1e293b">${given}°</text>
-              <text x="216" y="116" font-size="18" font-weight="800" fill="#C99A18">y</text>
-              <text x="180" y="156" text-anchor="middle" font-size="11" fill="#64748b">(Not drawn to scale)</text>
-            </svg>
-          </div>
-        `;
-      }
-
-      if (q.visualType === 'compass') {
-        return `
-          <div class="bg-[#FAFAFA] border border-slate-200 rounded-2xl p-4 max-w-xs w-full">
-            <svg viewBox="0 0 240 240" class="w-full h-auto">
-              <circle cx="120" cy="120" r="82" fill="#ffffff" stroke="#EAB932" stroke-width="2" stroke-dasharray="4 4" />
-              <line x1="120" y1="36" x2="120" y2="204" stroke="#990000" stroke-width="3" />
-              <line x1="36" y1="120" x2="204" y2="120" stroke="#990000" stroke-width="3" />
-              <line x1="62" y1="62" x2="178" y2="178" stroke="#64748b" stroke-width="2" />
-              <line x1="178" y1="62" x2="62" y2="178" stroke="#64748b" stroke-width="2" />
-              <circle cx="120" cy="120" r="5" fill="#EAB932" stroke="#990000" stroke-width="1.5" />
-              <text x="120" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#990000">N</text>
-              <text x="120" y="226" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">S</text>
-              <text x="220" y="125" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">E</text>
-              <text x="20" y="125" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">W</text>
-              <text x="190" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">NE</text>
-              <text x="190" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">SE</text>
-              <text x="50" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">SW</text>
-              <text x="50" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">NW</text>
-            </svg>
-          </div>
-        `;
-      }
-
-      if (q.visualType === 'coord_read' || q.visualType === 'coord_plot' || q.visualType === 'coord_rect') {
-        const size = 320;
-        const pad = 28;
-        const step = (size - 2 * pad) / 10;
-        const toPx = (val) => pad + (val + 5) * step;
-        const toPy = (val) => pad + (5 - val) * step;
-
-        let gridLines = '';
-        for (let i = -5; i <= 5; i++) {
-          const x = toPx(i);
-          const y = toPy(i);
-          const isAxis = i === 0;
-          gridLines += `<line x1="${x}" y1="${pad}" x2="${x}" y2="${size - pad}" stroke="${isAxis ? '#1E293B' : '#cbd5e1'}" stroke-width="${isAxis ? 2.4 : 1}" />`;
-          gridLines += `<line x1="${pad}" y1="${y}" x2="${size - pad}" y2="${y}" stroke="${isAxis ? '#1E293B' : '#cbd5e1'}" stroke-width="${isAxis ? 2.4 : 1}" />`;
-          if (i !== 0) {
-            gridLines += `<text x="${x}" y="${toPy(0) + 14}" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${i}</text>`;
-            gridLines += `<text x="${toPx(0) - 9}" y="${y + 3}" text-anchor="end" font-size="10" font-weight="600" fill="#475569">${i}</text>`;
+        // 2. Rounding Whole Numbers
+        case 'wn_rounding': {
+          if (variantIdx === 0) {
+            const num = randInt(234150, 876840);
+            const rounded = Math.round(num / 1000) * 1000;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Round ${fmtInt(num)} to the nearest 1,000.`,
+              placeholder: 'Enter rounded whole number',
+              answer: String(rounded),
+              altAnswers: [fmtInt(rounded)],
+              explanation: `Look at the hundreds digit of ${fmtInt(num)}. Rounding to the nearest 1,000 gives ${fmtInt(rounded)}.`
+            };
+          } else {
+            const num = randInt(142000, 848000);
+            const target = pick([10000, 100000]);
+            const rounded = Math.round(num / target) * target;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Round ${fmtInt(num)} to the nearest ${fmtInt(target)}.`,
+              placeholder: 'Enter rounded whole number',
+              answer: String(rounded),
+              altAnswers: [fmtInt(rounded)],
+              explanation: `Rounding ${fmtInt(num)} to the nearest ${fmtInt(target)} gives ${fmtInt(rounded)}.`
+            };
           }
         }
 
-        let extraElements = '';
-        if (q.visualType === 'coord_read') {
-          const pts = [
-            { label: 'A', x: 3, y: 4, dx: 8, dy: -6 },
-            { label: 'B', x: -4, y: 2, dx: -14, dy: -6 },
-            { label: 'C', x: -2, y: -3, dx: -14, dy: 14 },
-            { label: 'D', x: 4, y: -1, dx: 8, dy: 12 }
-          ];
-          pts.forEach(p => {
-            extraElements += `
-              <circle cx="${toPx(p.x)}" cy="${toPy(p.y)}" r="5.5" fill="${p.label === 'C' ? '#990000' : '#334155'}" />
-              <text x="${toPx(p.x) + p.dx}" y="${toPy(p.y) + p.dy}" font-size="13" font-weight="800" fill="${p.label === 'C' ? '#990000' : '#334155'}">${p.label}</text>
-            `;
-          });
-        } else {
-          if (q.visualType === 'coord_rect') {
-            const rectPts = [
-              { label: 'P(-3, 1)', x: -3, y: 1, dx: -8, dy: -10 },
-              { label: 'Q(2, 1)', x: 2, y: 1, dx: 6, dy: -10 },
-              { label: 'R(2, -3)', x: 2, y: -3, dx: 6, dy: 15 }
-            ];
-            extraElements += `<polyline points="${toPx(-3)},${toPy(1)} ${toPx(2)},${toPy(1)} ${toPx(2)},${toPy(-3)}" fill="none" stroke="#990000" stroke-width="2" stroke-dasharray="4 3" />`;
-            rectPts.forEach(p => {
-              extraElements += `
-                <circle cx="${toPx(p.x)}" cy="${toPy(p.y)}" r="5" fill="#990000" />
-                <text x="${toPx(p.x) + p.dx}" y="${toPy(p.y) + p.dy}" font-size="10" font-weight="700" fill="#990000">${p.label}</text>
-              `;
-            });
-          }
-
-          for (let gx = -5; gx <= 5; gx++) {
-            for (let gy = -5; gy <= 5; gy++) {
-              const coordStr = `(${gx}, ${gy})`;
-              const isSelected = savedAns === coordStr;
-              extraElements += `
-                <circle cx="${toPx(gx)}" cy="${toPy(gy)}" r="${isSelected ? 7.5 : 9}"
-                  fill="${isSelected ? '#990000' : 'transparent'}"
-                  stroke="${isSelected ? '#EAB932' : 'none'}"
-                  stroke-width="2.5"
-                  class="grid-point-target"
-                  onclick="selectGridCoord('${q.id}', ${gx}, ${gy})" />
-              `;
+        // 3. Four Operations (+, -, x, ÷)
+        case 'wn_four_ops': {
+          if (variantIdx === 0) {
+            if (Math.random() < 0.5) {
+              const a = randInt(24500, 68900);
+              const b = randInt(12400, 29800);
+              const ans = a + b;
+              return {
+                subtopicId,
+                type: 'numeric',
+                prompt: `Calculate:   ${fmtInt(a)} + ${fmtInt(b)}`,
+                placeholder: 'Enter your answer',
+                answer: String(ans),
+                altAnswers: [fmtInt(ans)],
+                explanation: `Adding column by column from right to left gives ${fmtInt(ans)}.`
+              };
+            } else {
+              const a = randInt(52000, 91000);
+              const b = randInt(14500, 38900);
+              const ans = a - b;
+              return {
+                subtopicId,
+                type: 'numeric',
+                prompt: `Calculate:   ${fmtInt(a)} − ${fmtInt(b)}`,
+                placeholder: 'Enter your answer',
+                answer: String(ans),
+                altAnswers: [fmtInt(ans)],
+                explanation: `Subtracting column by column gives ${fmtInt(ans)}.`
+              };
+            }
+          } else {
+            if (Math.random() < 0.5) {
+              const a = randInt(2140, 6890);
+              const d = randInt(6, 9);
+              const ans = a * d;
+              return {
+                subtopicId,
+                type: 'numeric',
+                prompt: `Calculate:   ${fmtInt(a)} × ${d}`,
+                placeholder: 'Enter your answer',
+                answer: String(ans),
+                altAnswers: [fmtInt(ans)],
+                explanation: `${fmtInt(a)} × ${d} = ${fmtInt(ans)}.`
+              };
+            } else {
+              const d = randInt(6, 9);
+              const quotient = randInt(420, 890);
+              const dividend = d * quotient;
+              return {
+                subtopicId,
+                type: 'numeric',
+                prompt: `Calculate:   ${fmtInt(dividend)} ÷ ${d}`,
+                placeholder: 'Enter your answer',
+                answer: String(quotient),
+                altAnswers: [fmtInt(quotient)],
+                explanation: `Dividing ${fmtInt(dividend)} by ${d} gives ${fmtInt(quotient)}.`
+              };
             }
           }
         }
 
-        return `
-          <div class="bg-white border-2 border-slate-200 rounded-2xl p-3 max-w-sm w-full shadow-xs">
-            <svg viewBox="0 0 ${size} ${size}" class="w-full h-auto select-none">
-              ${gridLines}
-              <text x="${size - 12}" y="${toPy(0) - 6}" font-size="12" font-weight="800" fill="#1E293B">x</text>
-              <text x="${toPx(0) + 8}" y="${pad - 8}" font-size="12" font-weight="800" fill="#1E293B">y</text>
-              <text x="${toPx(0) - 8}" y="${toPy(0) + 13}" font-size="10" font-weight="700" fill="#475569">0</text>
-              ${extraElements}
-            </svg>
-          </div>
-        `;
-      }
+        // 4. BODMAS
+        case 'wn_bodmas': {
+          if (variantIdx === 0) {
+            const multA = randInt(3, 6);
+            const multB = randInt(4, 8);
+            const start = multA * multB + randInt(5, 19);
+            const ans = start - multA * multB;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Use BODMAS to calculate:   ${start} − ${multA} × ${multB}`,
+              placeholder: 'Enter your answer',
+              answer: String(ans),
+              explanation: `Multiply before subtracting: ${multA} × ${multB} = ${multA * multB}, then ${start} − ${multA * multB} = ${ans}.`
+            };
+          } else {
+            const b1 = randInt(8, 15);
+            const b2 = randInt(3, 6);
+            const mult = randInt(3, 5);
+            const sq = pick([2, 3, 4]);
+            const ans = (b1 - b2) * mult + sq * sq;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Use BODMAS to calculate:   (${b1} − ${b2}) × ${mult} + ${sq}²`,
+              placeholder: 'Enter your answer',
+              answer: String(ans),
+              explanation: `Brackets first: (${b1} − ${b2}) = ${b1 - b2}. Orders: ${sq}² = ${sq * sq}. Then ${(b1 - b2)} × ${mult} + ${sq * sq} = ${(b1 - b2) * mult} + ${sq * sq} = ${ans}.`
+            };
+          }
+        }
 
-      if (q.visualType === 'sym_parallelogram') {
-        return `
-          <div class="bg-[#FAFAFA] border border-slate-200 rounded-2xl p-4 max-w-xs w-full">
-            <svg viewBox="0 0 260 150" class="w-full h-auto">
-              <polygon points="75,30 225,30 185,120 35,120" fill="#FEF9C3" stroke="#990000" stroke-width="3" />
-              <text x="130" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Parallelogram</text>
-            </svg>
-          </div>
-        `;
-      }
+        // 5. Ordering & Rounding Decimals
+        case 'dec_order_round': {
+          if (variantIdx === 0) {
+            const whole = randInt(12, 48);
+            const d1 = randInt(1, 8);
+            const d2 = randInt(1, 8);
+            const d3 = randInt(5, 9);
+            const d4 = randInt(1, 9);
+            const raw = Number(`${whole}.${d1}${d2}${d3}${d4}`);
+            const rounded = raw.toFixed(2);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Round ${raw} to 2 decimal places.`,
+              placeholder: 'e.g. 14.37',
+              answer: rounded,
+              explanation: `The 3rd decimal digit is ${d3} (5 or more), so round up to ${rounded}.`
+            };
+          } else {
+            const w = randInt(3, 9);
+            const t = randInt(2, 7);
+            const u = randInt(2, 8);
+            const n1 = Number(`${w}.${t}${u}`);
+            const n2 = Number(`${w}.${t}0${u}`);
+            const n3 = Number(`${w}.0${t}${u}`);
+            const n4 = Number(`${w}.${t}`);
+            const sorted = [n1, n2, n3, n4].sort((a, b) => b - a);
+            const correct = sorted.join(', ');
+            const displayed = shuffle([n1, n2, n3, n4]).join('   |   ');
+            const wrong1 = [n2, n1, n4, n3].join(', ');
+            const wrong2 = [...sorted].reverse().join(', ');
+            const wrong3 = [n1, n4, n2, n3].join(', ');
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `Arrange these decimals in descending order (largest first):`,
+              subtext: displayed,
+              options: shuffle([correct, wrong1, wrong2, wrong3]),
+              answer: correct,
+              explanation: `Padding to 3 decimal places gives ${sorted.map(x => x.toFixed(3)).join(', ')}, so largest first is ${correct}.`
+            };
+          }
+        }
 
-      if (q.visualType === 'sym_trapezium') {
-        return `
-          <div class="bg-[#FAFAFA] border border-slate-200 rounded-2xl p-4 max-w-sm w-full">
-            <svg viewBox="0 0 280 175" class="w-full h-auto">
-              <polygon points="95,40 185,40 225,135 55,135" fill="#FEF9C3" stroke="#990000" stroke-width="3" />
-              <line x1="140" y1="18" x2="140" y2="156" stroke="#990000" stroke-width="2" stroke-dasharray="5 4" />
-              <text x="147" y="24" font-size="12" font-weight="800" fill="#990000">Line A</text>
-              <line x1="35" y1="88" x2="245" y2="88" stroke="#059669" stroke-width="2" stroke-dasharray="5 4" />
-              <text x="220" y="81" font-size="12" font-weight="800" fill="#059669">Line B</text>
-              <line x1="45" y1="145" x2="205" y2="25" stroke="#C99A18" stroke-width="2" stroke-dasharray="5 4" />
-              <text x="208" y="32" font-size="12" font-weight="800" fill="#785600">Line C</text>
-            </svg>
-          </div>
-        `;
-      }
+        // 6. Decimal Calculations (to 2 d.p.)
+        case 'dec_four_ops': {
+          if (variantIdx === 0) {
+            const a = (randInt(1420, 3890) / 100);
+            const b = (randInt(645, 1385) / 100);
+            const ans = (a + b).toFixed(2);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Calculate:   ${a.toFixed(2)} + ${b.toFixed(2)}`,
+              placeholder: 'Enter decimal answer',
+              answer: ans,
+              explanation: `Lining up the decimal points: ${a.toFixed(2)} + ${b.toFixed(2)} = ${ans}.`
+            };
+          } else {
+            if (Math.random() < 0.5) {
+              const a = (randInt(315, 845) / 100);
+              const m = randInt(4, 8);
+              const ans = (a * m).toFixed(2);
+              return {
+                subtopicId,
+                type: 'numeric',
+                prompt: `Calculate:   ${a.toFixed(2)} × ${m}`,
+                placeholder: 'Enter decimal answer',
+                answer: ans,
+                explanation: `${a.toFixed(2)} × ${m} = ${ans}.`
+              };
+            } else {
+              const d = randInt(4, 8);
+              const q = randInt(215, 585) / 100;
+              const dividend = (q * d).toFixed(2);
+              return {
+                subtopicId,
+                type: 'numeric',
+                prompt: `Calculate:   ${dividend} ÷ ${d}`,
+                placeholder: 'Enter decimal answer',
+                answer: q.toFixed(2),
+                explanation: `${dividend} ÷ ${d} = ${q.toFixed(2)}.`
+              };
+            }
+          }
+        }
 
-      if (q.visualType === 'sym_pentagon') {
-        return `
-          <div class="bg-[#FAFAFA] border border-slate-200 rounded-2xl p-4 max-w-xs w-full">
-            <svg viewBox="0 0 220 185" class="w-full h-auto">
-              <polygon points="110,22 182,74 155,158 65,158 38,74" fill="#FEF9C3" stroke="#990000" stroke-width="3" />
-              <text x="110" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Regular Pentagon</text>
-            </svg>
-          </div>
-        `;
+        // 7. Multiply & Divide by 10, 100, 1000 & multiples
+        case 'dec_powers10': {
+          if (variantIdx === 0) {
+            const base = randInt(125, 895) / 100;
+            const factor = pick([10, 100, 1000]);
+            const ans = Number((base * factor).toPrecision(6));
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Calculate:   ${base} × ${fmtInt(factor)}`,
+              placeholder: 'Enter your answer',
+              answer: String(ans),
+              altAnswers: [fmtInt(ans)],
+              explanation: `Multiplying ${base} by ${fmtInt(factor)} shifts the digits ${Math.log10(factor)} place(s) to the left, giving ${ans}.`
+            };
+          } else {
+            const mult = pick([20, 30, 40]);
+            const base = randInt(12, 45) / 10;
+            const ans = Number((base * mult).toPrecision(6));
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Calculate:   ${base.toFixed(1)} × ${mult}`,
+              placeholder: 'Enter your answer',
+              answer: String(ans),
+              explanation: `Multiply by 10 first (${base.toFixed(1)} × 10 = ${Math.round(base * 10)}), then multiply by ${mult / 10} to get ${ans}.`
+            };
+          }
+        }
+
+        // 8. Money & Profit/Loss
+        case 'dec_money_profit': {
+          if (variantIdx === 0) {
+            const qty1 = randInt(2, 4);
+            const p1 = pick([2.45, 3.25, 3.65, 4.15]);
+            const qty2 = randInt(2, 4);
+            const p2 = pick([1.30, 1.60, 1.85, 2.10]);
+            const total = qty1 * p1 + qty2 * p2;
+            const paid = total < 20 ? 20 : 30;
+            const change = (paid - total).toFixed(2);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prefix: '£',
+              prompt: `At a café, a pupil buys ${qty1} paninis at £${p1.toFixed(2)} each and ${qty2} drinks at £${p2.toFixed(2)} each. They pay with £${paid}. How much change do they receive?`,
+              placeholder: '0.00',
+              answer: change,
+              altAnswers: [`£${change}`],
+              explanation: `Paninis: ${qty1} × £${p1.toFixed(2)} = £${(qty1 * p1).toFixed(2)}. Drinks: ${qty2} × £${p2.toFixed(2)} = £${(qty2 * p2).toFixed(2)}. Total = £${total.toFixed(2)}. Change from £${paid} = £${change}.`
+            };
+          } else {
+            const qty = pick([12, 15, 20]);
+            const sellEach = pick([1.20, 1.40, 1.50, 1.80]);
+            const revenue = qty * sellEach;
+            const isProfit = Math.random() < 0.7;
+            const diff = pick([3.50, 4.20, 5.40, 6.00]);
+            const cost = isProfit ? revenue - diff : revenue + diff;
+            const status = isProfit ? 'Profit' : 'Loss';
+            const correct = `${status} of £${diff.toFixed(2)}`;
+            const opts = shuffle([
+              correct,
+              `${isProfit ? 'Loss' : 'Profit'} of £${diff.toFixed(2)}`,
+              `${status} of £${(diff + 2.40).toFixed(2)}`,
+              `${status} of £${(revenue - cost / 2).toFixed(2)}`
+            ]);
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `A school enterprise group buys ${qty} badges for £${cost.toFixed(2)} in total and sells all ${qty} badges for £${sellEach.toFixed(2)} each. What is their overall profit or loss?`,
+              options: opts,
+              answer: correct,
+              explanation: `Total sales = ${qty} × £${sellEach.toFixed(2)} = £${revenue.toFixed(2)}. Comparing with the £${cost.toFixed(2)} cost gives a ${correct.toLowerCase()}.`
+            };
+          }
+        }
+
+        // 9. Angle Types & Measuring
+        case 'ang_measure_type': {
+          if (variantIdx === 0) {
+            const angle = randInt(6, 31) * 5; // 30 to 155 in steps of 5
+            const rad = (angle * Math.PI) / 180;
+            const cx = 160, cy = 155, r = 115;
+            const rx = cx + r * Math.cos(rad);
+            const ry = cy - r * Math.sin(rad);
+
+            // Build clean SVG protractor
+            let ticks = '';
+            for (let d = 0; d <= 180; d += 5) {
+              const a = (d * Math.PI) / 180;
+              const isMajor = d % 10 === 0;
+              const r1 = r;
+              const r2 = isMajor ? r - 12 : r - 6;
+              const x1 = cx + r1 * Math.cos(a), y1 = cy - r1 * Math.sin(a);
+              const x2 = cx + r2 * Math.cos(a), y2 = cy - r2 * Math.sin(a);
+              ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#475569" stroke-width="${isMajor ? 1.4 : 0.8}"/>`;
+              if (d % 20 === 0) {
+                const rt = r - 23;
+                const tx = cx + rt * Math.cos(a), ty = cy - rt * Math.sin(a);
+                ticks += `<text x="${tx.toFixed(1)}" y="${(ty + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B" font-family="JetBrains Mono, monospace">${d}</text>`;
+              }
+            }
+
+            const svg = `
+              <svg viewBox="0 0 320 180" class="w-full max-w-md h-auto">
+                <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy} Z" fill="#FEF9C3" fill-opacity="0.55" stroke="#94A3B8" stroke-width="1.5"/>
+                ${ticks}
+                <line x1="${cx}" y1="${cy}" x2="${cx + r + 14}" y2="${cy}" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="${cx}" y1="${cy}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#990000" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="${cx}" cy="${cy}" r="4.5" fill="#990000"/>
+              </svg>`;
+
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: '°',
+              prompt: `Read the size of the angle shown on the protractor below (reading from 0° on the right baseline).`,
+              visualSvg: svg,
+              placeholder: 'Degrees',
+              answer: String(angle),
+              altAnswers: [`${angle}°`],
+              explanation: `Starting from 0° on the horizontal baseline, the crimson ray points directly to ${angle}°.`
+            };
+          } else {
+            const types = [
+              { deg: randInt(22, 84), name: 'Acute' },
+              { deg: randInt(96, 172), name: 'Obtuse' },
+              { deg: 180, name: 'Straight' },
+              { deg: randInt(195, 340), name: 'Reflex' }
+            ];
+            const chosen = pick(types);
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `What is the correct mathematical name for an angle measuring ${chosen.deg}°?`,
+              options: ['Acute', 'Obtuse', 'Straight', 'Reflex'],
+              answer: chosen.name,
+              explanation: `An angle of ${chosen.deg}° is classified as ${chosen.name.toLowerCase()}.`
+            };
+          }
+        }
+
+        // 10. Complementary & Supplementary
+        case 'ang_comp_supp': {
+          if (variantIdx === 0) {
+            const given = randInt(22, 68);
+            const missing = 90 - given;
+            const rad = (given * Math.PI) / 180;
+            const ox = 75, oy = 135, len = 100;
+            const rx = ox + len * Math.cos(rad);
+            const ry = oy - len * Math.sin(rad);
+            const svg = `
+              <svg viewBox="0 0 240 160" class="w-64 h-auto">
+                <line x1="${ox}" y1="${oy}" x2="${ox + len + 10}" y2="${oy}" stroke="#111827" stroke-width="2.5"/>
+                <line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy - len - 10}" stroke="#111827" stroke-width="2.5"/>
+                <polyline points="${ox},${oy - 16} ${ox + 16},${oy - 16} ${ox + 16},${oy}" fill="none" stroke="#111827" stroke-width="1.5"/>
+                <line x1="${ox}" y1="${oy}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#990000" stroke-width="2.2"/>
+                <text x="${ox + 45}" y="${oy - 12}" font-size="13" font-weight="700" fill="#1E293B">${given}°</text>
+                <text x="${ox + 18}" y="${oy - 52}" font-size="15" font-weight="800" font-style="italic" fill="#990000">x</text>
+              </svg>`;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: '°',
+              prompt: `The two angles form a right angle (90°). Calculate the size of missing angle x.`,
+              visualSvg: svg,
+              placeholder: 'Degrees',
+              answer: String(missing),
+              altAnswers: [`${missing}°`],
+              explanation: `Complementary angles add up to 90°: x = 90° − ${given}° = ${missing}°.`
+            };
+          } else {
+            const given = randInt(108, 154);
+            const missing = 180 - given;
+            const rad = ((180 - given) * Math.PI) / 180;
+            const ox = 130, oy = 130, len = 95;
+            const rx = ox + len * Math.cos(rad);
+            const ry = oy - len * Math.sin(rad);
+            const svg = `
+              <svg viewBox="0 0 260 155" class="w-72 h-auto">
+                <line x1="25" y1="${oy}" x2="235" y2="${oy}" stroke="#111827" stroke-width="2.5"/>
+                <line x1="${ox}" y1="${oy}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#990000" stroke-width="2.2"/>
+                <text x="${ox - 58}" y="${oy - 22}" font-size="13" font-weight="700" fill="#1E293B">${given}°</text>
+                <text x="${ox + 34}" y="${oy - 16}" font-size="15" font-weight="800" font-style="italic" fill="#990000">y</text>
+              </svg>`;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: '°',
+              prompt: `Angles on a straight line add up to 180°. Calculate the size of missing angle y.`,
+              visualSvg: svg,
+              placeholder: 'Degrees',
+              answer: String(missing),
+              altAnswers: [`${missing}°`],
+              explanation: `Supplementary angles on a straight line add to 180°: y = 180° − ${given}° = ${missing}°.`
+            };
+          }
+        }
+
+        // 11. Eight-Point Compass
+        case 'ang_compass': {
+          const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+          const fullNames = {
+            N: 'North (N)', NE: 'North-East (NE)', E: 'East (E)', SE: 'South-East (SE)',
+            S: 'South (S)', SW: 'South-West (SW)', W: 'West (W)', NW: 'North-West (NW)'
+          };
+          const compassSvg = `
+            <svg viewBox="0 0 210 210" class="w-48 h-auto">
+              <circle cx="105" cy="105" r="76" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <line x1="105" y1="30" x2="105" y2="180" stroke="#990000" stroke-width="2.2"/>
+              <line x1="30" y1="105" x2="180" y2="105" stroke="#990000" stroke-width="2.2"/>
+              <line x1="52" y1="52" x2="158" y2="158" stroke="#64748B" stroke-width="1.5"/>
+              <line x1="158" y1="52" x2="52" y2="158" stroke="#64748B" stroke-width="1.5"/>
+              <text x="105" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#990000">N</text>
+              <text x="170" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">NE</text>
+              <text x="193" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#990000">E</text>
+              <text x="170" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">SE</text>
+              <text x="105" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#990000">S</text>
+              <text x="40" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">SW</text>
+              <text x="16" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#990000">W</text>
+              <text x="40" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">NW</text>
+            </svg>`;
+
+          if (variantIdx === 0) {
+            const startIdx = randInt(0, 7);
+            const steps = pick([2, 3, 5, 6]);
+            const endIdx = (startIdx + steps) % 8;
+            const ansDeg = steps * 45;
+            return {
+              subtopicId,
+              type: 'numeric',
+              suffix: '°',
+              prompt: `You are facing ${fullNames[dirs[startIdx]]} and turn clockwise until you are facing ${fullNames[dirs[endIdx]]}. Through how many degrees have you turned?`,
+              visualSvg: compassSvg,
+              placeholder: 'Degrees',
+              answer: String(ansDeg),
+              altAnswers: [`${ansDeg}°`],
+              explanation: `Turning clockwise from ${dirs[startIdx]} to ${dirs[endIdx]} is ${steps} compass steps. ${steps} × 45° = ${ansDeg}°.`
+            };
+          } else {
+            const startIdx = randInt(0, 7);
+            const steps = pick([3, 5, 6]);
+            const endIdx = (startIdx - steps + 8) % 8;
+            const turnDeg = steps * 45;
+            const correct = fullNames[dirs[endIdx]];
+            const distractors = shuffle(dirs.filter((_, i) => i !== endIdx)).slice(0, 3).map(d => fullNames[d]);
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `You are facing ${fullNames[dirs[startIdx]]} and turn ${turnDeg}° anti-clockwise. Which direction are you now facing?`,
+              visualSvg: compassSvg,
+              options: shuffle([correct, ...distractors]),
+              answer: correct,
+              explanation: `${turnDeg}° ÷ 45° = ${steps} steps anti-clockwise from ${dirs[startIdx]}, which lands on ${correct}.`
+            };
+          }
+        }
+
+        // 12. Coordinates & Symmetry
+        case 'coord_symmetry': {
+          if (variantIdx === 0) {
+            // Interactive click-to-plot coordinate question
+            const tx = pick([-4, -3, -2, -1, 1, 2, 3, 4]);
+            const ty = pick([-4, -3, -2, -1, 1, 2, 3, 4]);
+            return {
+              subtopicId,
+              type: 'grid_plot',
+              prompt: `Click directly on the four-quadrant grid below to plot the point P(${tx}, ${ty}).`,
+              targetX: tx,
+              targetY: ty,
+              answer: `(${tx}, ${ty})`,
+              explanation: `Start at the origin (0, 0), move ${tx > 0 ? tx + ' units right' : Math.abs(tx) + ' units left'} along the x-axis, then ${ty > 0 ? ty + ' units up' : Math.abs(ty) + ' units down'} on the y-axis to reach (${tx}, ${ty}).`
+            };
+          } else {
+            const shapes = [
+              {
+                name: 'Regular Pentagon',
+                lines: '5',
+                svg: `<svg viewBox="0 0 180 160" class="w-44 h-auto"><polygon points="90,20 156,68 131,144 49,144 24,68" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>`
+              },
+              {
+                name: 'Isosceles Trapezium',
+                lines: '1',
+                svg: `<svg viewBox="0 0 180 150" class="w-44 h-auto"><polygon points="55,30 125,30 155,120 25,120" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>`
+              },
+              {
+                name: 'Parallelogram',
+                lines: '0',
+                svg: `<svg viewBox="0 0 190 150" class="w-44 h-auto"><polygon points="50,30 165,30 140,120 25,120" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>`
+              },
+              {
+                name: 'Regular Hexagon',
+                lines: '6',
+                svg: `<svg viewBox="0 0 180 160" class="w-44 h-auto"><polygon points="90,18 152,54 152,118 90,154 28,118 28,54" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>`
+              },
+              {
+                name: 'Kite',
+                lines: '1',
+                svg: `<svg viewBox="0 0 180 160" class="w-44 h-auto"><polygon points="90,16 145,62 90,148 35,62" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>`
+              }
+            ];
+            const chosen = pick(shapes);
+            return {
+              subtopicId,
+              type: 'mcq',
+              prompt: `How many lines of symmetry does this ${chosen.name} have?`,
+              visualSvg: chosen.svg,
+              options: ['0', '1', '2', '5', '6'],
+              answer: chosen.lines,
+              explanation: `A ${chosen.name.toLowerCase()} has ${chosen.lines} line(s) of symmetry.`
+            };
+          }
+        }
       }
-      return '';
     }
 
-    function selectGridCoord(qId, x, y) {
-      state.answers[qId] = `(${x}, ${y})`;
+    // State Management
+    let currentMode = 'full';
+    let questions = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+
+    function buildQuestionSet(mode, focusSubtopicIds = null) {
+      const list = [];
+      if (focusSubtopicIds && focusSubtopicIds.length > 0) {
+        focusSubtopicIds.forEach(id => {
+          list.push(generateQuestionForSubtopic(id, 0));
+          list.push(generateQuestionForSubtopic(id, 1));
+        });
+      } else if (mode === 'quick') {
+        SUBTOPICS.forEach((st, idx) => {
+          list.push(generateQuestionForSubtopic(st.id, idx % 2));
+        });
+      } else {
+        SUBTOPICS.forEach(st => {
+          list.push(generateQuestionForSubtopic(st.id, 0));
+          list.push(generateQuestionForSubtopic(st.id, 1));
+        });
+      }
+      return list;
+    }
+
+    function startDiagnostic(mode, focusSubtopicIds = null) {
+      currentMode = focusSubtopicIds ? 'focus' : mode;
+      questions = buildQuestionSet(mode, focusSubtopicIds);
+      currentIndex = 0;
+      userAnswers = {};
+
+      document.getElementById('view-start').classList.add('hidden');
+      document.getElementById('view-results').classList.add('hidden');
+      document.getElementById('view-quiz').classList.remove('hidden');
+
+      const jotterBtn = document.getElementById('toggle-jotter-btn');
+      jotterBtn.classList.remove('hidden');
+      jotterBtn.classList.add('inline-flex');
+
+      const badge = document.getElementById('quiz-mode-badge');
+      if (currentMode === 'focus') {
+        badge.textContent = 'Focus Practice';
+      } else if (currentMode === 'quick') {
+        badge.textContent = 'Quick Check';
+      } else {
+        badge.textContent = 'Full Diagnostic';
+      }
+
+      document.getElementById('q-total-num').textContent = questions.length;
       renderQuestion();
     }
 
-    // =========================================================================
-    // 6. NAVIGATION & ANSWER NORMALIZATION
-    // =========================================================================
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const st = SUBTOPICS.find(s => s.id === q.subtopicId);
+
+      document.getElementById('quiz-strand-label').textContent = st.strand;
+      document.getElementById('quiz-subtopic-label').textContent = st.name;
+      document.getElementById('q-current-num').textContent = currentIndex + 1;
+      document.getElementById('q-number-pill').textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+
+      const pct = Math.round(((currentIndex + 1) / questions.length) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('q-prompt').textContent = q.prompt;
+      const subEl = document.getElementById('q-subtext');
+      if (q.subtext) {
+        subEl.textContent = q.subtext;
+        subEl.classList.remove('hidden');
+        subEl.className = 'text-base sm:text-lg font-mono font-bold text-crimson bg-amber-50 px-4 py-2.5 rounded-xl border border-amber-200 inline-block';
+      } else {
+        subEl.classList.add('hidden');
+      }
+
+      const visEl = document.getElementById('q-visual-container');
+      if (q.visualSvg) {
+        visEl.innerHTML = q.visualSvg;
+        visEl.classList.remove('hidden');
+      } else {
+        visEl.innerHTML = '';
+        visEl.classList.add('hidden');
+      }
+
+      const ansArea = document.getElementById('q-answer-area');
+      ansArea.innerHTML = '';
+      const saved = userAnswers[currentIndex];
+
+      if (q.type === 'mcq') {
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+        q.options.forEach(opt => {
+          const isSelected = saved === opt;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `p-4 rounded-xl border-2 text-left font-bold text-sm sm:text-base transition flex items-center justify-between ${
+            isSelected
+              ? 'border-crimson bg-crimson-50 text-crimson-dark shadow-xs'
+              : 'border-slate-200 bg-white hover:border-gold hover:bg-amber-50/40 text-slate-800'
+          }`;
+          btn.innerHTML = `<span>${opt}</span><span class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+            isSelected ? 'border-crimson bg-crimson text-white text-xs' : 'border-slate-300'
+          }">${isSelected ? '✓' : ''}</span>`;
+          btn.onclick = () => {
+            userAnswers[currentIndex] = opt;
+            renderQuestion();
+          };
+          grid.appendChild(btn);
+        });
+        ansArea.appendChild(grid);
+      } else if (q.type === 'numeric') {
+        const wrap = document.createElement('div');
+        wrap.className = 'flex items-center gap-2 max-w-sm';
+        if (q.prefix) {
+          const pre = document.createElement('span');
+          pre.className = 'text-lg font-extrabold text-slate-700';
+          pre.textContent = q.prefix;
+          wrap.appendChild(pre);
+        }
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.inputMode = 'decimal';
+        inp.placeholder = q.placeholder || 'Type your answer';
+        inp.value = saved || '';
+        inp.className = 'w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-crimson focus:ring-2 focus:ring-crimson/20 outline-none font-mono text-lg font-bold text-slate-900';
+        inp.oninput = (e) => {
+          userAnswers[currentIndex] = e.target.value.trim();
+        };
+        inp.onkeydown = (e) => {
+          if (e.key === 'Enter') nextQuestion();
+        };
+        wrap.appendChild(inp);
+        if (q.suffix) {
+          const suf = document.createElement('span');
+          suf.className = 'text-lg font-extrabold text-slate-700';
+          suf.textContent = q.suffix;
+          wrap.appendChild(suf);
+        }
+        ansArea.appendChild(wrap);
+        setTimeout(() => inp.focus(), 40);
+      } else if (q.type === 'grid_plot') {
+        ansArea.appendChild(buildInteractiveCoordinateGrid(q, saved));
+      }
+
+      // Prev / Next button states
+      document.getElementById('btn-prev').disabled = currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next');
+      if (currentIndex === questions.length - 1) {
+        nextBtn.textContent = 'Finish & See Diagnostic Report ✓';
+        nextBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition';
+      } else {
+        nextBtn.textContent = 'Next Question →';
+        nextBtn.className = 'px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-xs sm:text-sm shadow-sm transition';
+      }
+    }
+
+    function buildInteractiveCoordinateGrid(q, savedCoord) {
+      const container = document.createElement('div');
+      container.className = 'flex flex-col items-center gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200';
+
+      const status = document.createElement('div');
+      status.className = 'text-xs font-extrabold px-3 py-1 rounded-full ' +
+        (savedCoord ? 'bg-amber-100 text-crimson-dark border border-amber-300' : 'bg-slate-200 text-slate-600');
+      status.textContent = savedCoord ? `Selected Point: ${savedCoord}` : 'Tap any grid intersection to place your point';
+      container.appendChild(status);
+
+      const size = 320;
+      const pad = 28;
+      const step = (size - pad * 2) / 10; // -5 to 5
+      const toPxX = (x) => pad + (x + 5) * step;
+      const toPxY = (y) => pad + (5 - y) * step;
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+      svg.setAttribute('class', 'w-72 sm:w-80 h-auto bg-white rounded-xl border border-slate-300 cursor-crosshair select-none');
+
+      // Grid lines
+      for (let i = -5; i <= 5; i++) {
+        const px = toPxX(i);
+        const py = toPxY(i);
+        const isAxis = i === 0;
+
+        const vLine = document.createElementNS(svgNS, 'line');
+        vLine.setAttribute('x1', px); vLine.setAttribute('y1', pad);
+        vLine.setAttribute('x2', px); vLine.setAttribute('y2', size - pad);
+        vLine.setAttribute('stroke', isAxis ? '#111827' : '#CBD5E1');
+        vLine.setAttribute('stroke-width', isAxis ? '2' : '1');
+        svg.appendChild(vLine);
+
+        const hLine = document.createElementNS(svgNS, 'line');
+        hLine.setAttribute('x1', pad); hLine.setAttribute('y1', py);
+        hLine.setAttribute('x2', size - pad); hLine.setAttribute('y2', py);
+        hLine.setAttribute('stroke', isAxis ? '#111827' : '#CBD5E1');
+        hLine.setAttribute('stroke-width', isAxis ? '2' : '1');
+        svg.appendChild(hLine);
+
+        if (i !== 0) {
+          const tx = document.createElementNS(svgNS, 'text');
+          tx.setAttribute('x', px); tx.setAttribute('y', toPxY(0) + 13);
+          tx.setAttribute('text-anchor', 'middle');
+          tx.setAttribute('font-size', '9');
+          tx.setAttribute('fill', '#475569');
+          tx.textContent = i;
+          svg.appendChild(tx);
+
+          const ty = document.createElementNS(svgNS, 'text');
+          ty.setAttribute('x', toPxX(0) - 8); ty.setAttribute('y', py + 3);
+          ty.setAttribute('text-anchor', 'end');
+          ty.setAttribute('font-size', '9');
+          ty.setAttribute('fill', '#475569');
+          ty.textContent = i;
+          svg.appendChild(ty);
+        }
+      }
+
+      // Plotted marker
+      let selX = null, selY = null;
+      if (savedCoord) {
+        const m = savedCoord.match(/\((-?\d+),\s*(-?\d+)\)/);
+        if (m) { selX = Number(m[1]); selY = Number(m[2]); }
+      }
+
+      if (selX !== null && selY !== null) {
+        const circle = document.createElementNS(svgNS, 'circle');
+        circle.setAttribute('cx', toPxX(selX));
+        circle.setAttribute('cy', toPxY(selY));
+        circle.setAttribute('r', '6.5');
+        circle.setAttribute('fill', '#990000');
+        circle.setAttribute('stroke', '#EAB932');
+        circle.setAttribute('stroke-width', '2.5');
+        svg.appendChild(circle);
+      }
+
+      svg.addEventListener('click', (e) => {
+        const rect = svg.getBoundingClientRect();
+        const clickX = ((e.clientX - rect.left) / rect.width) * size;
+        const clickY = ((e.clientY - rect.top) / rect.height) * size;
+        const gx = Math.max(-5, Math.min(5, Math.round((clickX - pad) / step - 5)));
+        const gy = Math.max(-5, Math.min(5, Math.round(5 - (clickY - pad) / step)));
+        userAnswers[currentIndex] = `(${gx}, ${gy})`;
+        renderQuestion();
+      });
+
+      container.appendChild(svg);
+      return container;
+    }
+
     function prevQuestion() {
-      if (state.currentIndex > 0) {
-        state.currentIndex--;
+      if (currentIndex > 0) {
+        currentIndex--;
         renderQuestion();
       }
     }
 
-    function skipQuestion() {
-      const q = state.questions[state.currentIndex];
-      if (!state.answers[q.id]) {
-        state.answers[q.id] = '';
-      }
-      advanceStep();
-    }
-
     function nextQuestion() {
-      const q = state.questions[state.currentIndex];
-      const raw = (state.answers[q.id] ?? '').toString().trim();
-
-      if (!raw) {
-        const msg = document.getElementById('q-feedback-msg');
-        msg.textContent = 'Please enter or select an answer first, or click "Not sure (Skip)" if you want to move on.';
-        msg.className = 'mt-4 px-4 py-3 rounded-xl text-sm font-semibold bg-amber-50 text-amber-900 border border-gold';
-        msg.classList.remove('hidden');
-        return;
-      }
-      advanceStep();
-    }
-
-    function advanceStep() {
-      if (state.currentIndex < state.questions.length - 1) {
-        state.currentIndex++;
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
         renderQuestion();
       } else {
         finishDiagnostic();
       }
     }
 
-    function normalizeNumberString(str) {
-      return str
-        .toString()
-        .trim()
-        .replace(/[£$,°\s]/g, '')
-        .replace(/−/g, '-');
+    function toggleJotter() {
+      const panel = document.getElementById('jotter-panel');
+      const qCol = document.getElementById('question-col');
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        qCol.classList.remove('lg:col-span-12');
+        qCol.classList.add('lg:col-span-8');
+      } else {
+        panel.classList.add('hidden');
+        qCol.classList.remove('lg:col-span-8');
+        qCol.classList.add('lg:col-span-12');
+      }
     }
 
-    function evaluateAnswer(q, userRaw) {
-      if (!userRaw || userRaw.toString().trim() === '') return false;
-
-      if (q.type === 'mcq' || q.type === 'sym_select') {
-        return userRaw.trim() === q.correct.trim();
+    function isAnswerCorrect(q, rawUserAns) {
+      if (!rawUserAns) return false;
+      const cleanUser = String(rawUserAns).trim().replace(/,/g, '').replace(/^£/, '').replace(/°$/, '');
+      const cleanAns = String(q.answer).trim().replace(/,/g, '').replace(/^£/, '').replace(/°$/, '');
+      if (q.type === 'mcq' || q.type === 'grid_plot') {
+        return String(rawUserAns).trim() === String(q.answer).trim();
       }
-
-      if (q.type === 'coord_plot') {
-        const cleanUser = userRaw.replace(/\s+/g, '').replace(/−/g, '-');
-        const cleanTarget = q.correct.replace(/\s+/g, '').replace(/−/g, '-');
-        return cleanUser === cleanTarget;
+      if (cleanUser === cleanAns) return true;
+      if (q.altAnswers && q.altAnswers.some(a => String(a).trim().replace(/,/g, '') === cleanUser)) return true;
+      if (!isNaN(Number(cleanUser)) && !isNaN(Number(cleanAns)) && cleanUser !== '') {
+        return Math.abs(Number(cleanUser) - Number(cleanAns)) < 1e-6;
       }
-
-      if (q.type === 'numeric') {
-        const cleanUser = normalizeNumberString(userRaw);
-        const cleanTarget = normalizeNumberString(q.correct);
-        const numUser = parseFloat(cleanUser);
-        const numTarget = parseFloat(cleanTarget);
-        if (isNaN(numUser) || isNaN(numTarget)) return false;
-
-        if (q.tolerance) {
-          return Math.abs(numUser - numTarget) <= q.tolerance;
-        }
-        return Math.abs(numUser - numTarget) < 0.0001;
-      }
-
       return false;
     }
 
-    // =========================================================================
-    // 7. DIAGNOSTIC ANALYSIS & REPORT GENERATION
-    // =========================================================================
+    let focusSubtopicsToPractice = [];
+
     function finishDiagnostic() {
-      document.getElementById('screen-quiz').classList.add('hidden');
-      document.getElementById('screen-results').classList.remove('hidden');
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('toggle-jotter-btn').classList.add('hidden');
+      document.getElementById('view-results').classList.remove('hidden');
 
-      const jotterBtn = document.getElementById('toggle-jotter-btn');
-      jotterBtn.classList.add('hidden');
-      jotterBtn.classList.remove('flex');
-
-      const now = new Date();
-      document.getElementById('report-date').textContent = now.toLocaleDateString('en-GB', {
-        day: 'numeric', month: 'long', year: 'numeric'
-      });
-
-      const headingEl = document.getElementById('report-heading');
-      if (state.pupilName) {
-        const cls = state.pupilClass ? ` (${state.pupilClass})` : '';
-        headingEl.textContent = `Diagnostic Profile: ${state.pupilName}${cls}`;
-      } else {
-        headingEl.textContent = 'Your S1 Maths Diagnostic Profile';
-      }
+      const name = document.getElementById('pupil-name').value.trim();
+      const cls = document.getElementById('pupil-class').value.trim();
+      const title = name ? `${name}${cls ? ' (' + cls + ')' : ''} — Diagnostic Profile` : 'Your S1 Maths Diagnostic Profile';
+      document.getElementById('res-heading').textContent = title;
+      document.getElementById('res-subheading').textContent = `Completed on ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} • December 2026 Block Test Preparation`;
 
       let totalCorrect = 0;
-      const evaluatedQuestions = state.questions.map(q => {
-        const userAns = state.answers[q.id] ?? '';
-        const isCorrect = evaluateAnswer(q, userAns);
-        if (isCorrect) totalCorrect++;
-        return { ...q, userAns, isCorrect };
+      const statsBySubtopic = {};
+      SUBTOPICS.forEach(st => {
+        statsBySubtopic[st.id] = { ...st, correct: 0, total: 0 };
       });
 
-      const totalQs = evaluatedQuestions.length;
-      const accuracyPct = Math.round((totalCorrect / totalQs) * 100);
-      document.getElementById('report-score-fraction').textContent = `${totalCorrect}/${totalQs}`;
-      document.getElementById('report-score-pct').textContent = `${accuracyPct}%`;
-
-      const pctEl = document.getElementById('report-score-pct');
-      pctEl.className = accuracyPct >= 75
-        ? 'text-3xl sm:text-4xl font-extrabold text-emerald-600 font-mono'
-        : accuracyPct >= 45
-          ? 'text-3xl sm:text-4xl font-extrabold text-amber-600 font-mono'
-          : 'text-3xl sm:text-4xl font-extrabold text-rose-600 font-mono';
-
-      const subtopicStats = SUBTOPICS.map(sub => {
-        const items = evaluatedQuestions.filter(q => q.subtopicId === sub.id);
-        if (items.length === 0) return null;
-        const correctCount = items.filter(i => i.isCorrect).length;
-        const ratio = correctCount / items.length;
-        let status = 'red';
-        if (ratio === 1) status = 'green';
-        else if (ratio > 0) status = 'amber';
-        return {
-          ...sub,
-          items,
-          correctCount,
-          totalCount: items.length,
-          ratio,
-          status
-        };
-      }).filter(Boolean);
-
-      const greenTopics = subtopicStats.filter(s => s.status === 'green');
-      const amberTopics = subtopicStats.filter(s => s.status === 'amber');
-      const redTopics = subtopicStats.filter(s => s.status === 'red');
-
-      document.getElementById('count-green').textContent = greenTopics.length;
-      document.getElementById('count-amber').textContent = amberTopics.length;
-      document.getElementById('count-red').textContent = redTopics.length;
-
-      // Render Focus Areas (Red first, then Amber)
-      const focusList = document.getElementById('focus-areas-list');
-      focusList.innerHTML = '';
-      const weakAndDeveloping = [...redTopics, ...amberTopics];
-
-      const practiceWeakBtn = document.getElementById('practice-weak-btn');
-      if (weakAndDeveloping.length === 0) {
-        practiceWeakBtn.classList.add('hidden');
-        focusList.innerHTML = `
-          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-semibold">
-            Outstanding work! You scored 100% across every subtopic assessed—no weak areas detected.
-          </div>
-        `;
-      } else {
-        practiceWeakBtn.classList.remove('hidden');
-        window.__weakSubtopicIds = weakAndDeveloping.map(s => s.id);
-        weakAndDeveloping.forEach(s => {
-          const isRed = s.status === 'red';
-          const badgeClass = isRed
-            ? 'bg-rose-100 text-rose-800 border-rose-200'
-            : 'bg-amber-100 text-amber-800 border-amber-200';
-          const label = isRed ? 'Focus Area (0/' + s.totalCount + ')' : 'Developing (' + s.correctCount + '/' + s.totalCount + ')';
-          const card = document.createElement('div');
-          card.className = 'p-4 rounded-2xl border border-slate-200 bg-[#FAFAFA] space-y-1.5';
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <h4 class="font-extrabold text-slate-900 text-sm">${s.title}</h4>
-              <span class="px-2.5 py-0.5 rounded-full border text-xs font-extrabold ${badgeClass}">${label}</span>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed"><strong class="text-crimson">Revision Tip:</strong> ${s.tip}</p>
-          `;
-          focusList.appendChild(card);
-        });
-      }
-
-      // Render Strong Areas (Green)
-      const strongList = document.getElementById('strong-areas-list');
-      strongList.innerHTML = '';
-      if (greenTopics.length === 0) {
-        strongList.innerHTML = `
-          <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-slate-200 text-slate-600 text-sm">
-            Review the worked solutions below to turn your Amber and Red topics into Green strengths!
-          </div>
-        `;
-      } else {
-        greenTopics.forEach(s => {
-          const card = document.createElement('div');
-          card.className = 'p-3.5 rounded-2xl border border-emerald-200 bg-emerald-50/50 flex items-center justify-between gap-3';
-          card.innerHTML = `
-            <div>
-              <h4 class="font-bold text-emerald-950 text-sm">${s.title}</h4>
-              <p class="text-xs text-emerald-700">${s.strand}</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shrink-0 font-mono">
-              ${s.correctCount}/${s.totalCount} Secure
-            </span>
-          `;
-          strongList.appendChild(card);
-        });
-      }
-
-      // Render Full 12-Subtopic RAG Grid
-      const ragGrid = document.getElementById('subtopic-rag-grid');
-      ragGrid.innerHTML = '';
-      subtopicStats.forEach(s => {
-        const styles = {
-          green: {
-            border: 'border-emerald-200 bg-emerald-50/40',
-            dot: 'bg-emerald-600',
-            pill: 'bg-emerald-100 text-emerald-800',
-            text: 'Strong'
-          },
-          amber: {
-            border: 'border-amber-200 bg-amber-50/40',
-            dot: 'bg-amber-500',
-            pill: 'bg-amber-100 text-amber-800',
-            text: 'Developing'
-          },
-          red: {
-            border: 'border-rose-200 bg-rose-50/40',
-            dot: 'bg-rose-600',
-            pill: 'bg-rose-100 text-rose-800',
-            text: 'Focus Area'
-          }
-        }[s.status];
-
-        const cell = document.createElement('div');
-        cell.className = `p-3.5 rounded-2xl border ${styles.border} flex items-center justify-between gap-2`;
-        cell.innerHTML = `
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-3 h-3 rounded-full ${styles.dot} shrink-0"></span>
-            <span class="text-xs sm:text-sm font-bold text-slate-800 truncate" title="${s.title}">${s.title}</span>
-          </div>
-          <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold ${styles.pill} shrink-0 font-mono">
-            ${s.correctCount}/${s.totalCount} • ${styles.text}
-          </span>
-        `;
-        ragGrid.appendChild(cell);
+      questions.forEach((q, idx) => {
+        const correct = isAnswerCorrect(q, userAnswers[idx]);
+        if (correct) totalCorrect++;
+        statsBySubtopic[q.subtopicId].total++;
+        if (correct) statsBySubtopic[q.subtopicId].correct++;
       });
 
-      window.__lastEvaluatedQuestions = evaluatedQuestions;
+      const pct = Math.round((totalCorrect / questions.length) * 100);
+      document.getElementById('res-score-big').textContent = `${totalCorrect}/${questions.length}`;
+      document.getElementById('res-pct-big').textContent = `${pct}%`;
+
+      const listRed = document.getElementById('list-red');
+      const listAmber = document.getElementById('list-amber');
+      const listGreen = document.getElementById('list-green');
+      listRed.innerHTML = '';
+      listAmber.innerHTML = '';
+      listGreen.innerHTML = '';
+
+      let redCount = 0, amberCount = 0, greenCount = 0;
+      focusSubtopicsToPractice = [];
+
+      Object.values(statsBySubtopic).forEach(st => {
+        if (st.total === 0) return;
+        const ratio = st.correct / st.total;
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl border text-xs space-y-1.5';
+
+        if (ratio < 0.5) {
+          redCount++;
+          focusSubtopicsToPractice.push(st.id);
+          card.classList.add('bg-rose-50/70', 'border-rose-200');
+          card.innerHTML = `
+            <div class="flex items-center justify-between font-extrabold text-rose-900">
+              <span>${st.name}</span>
+              <span class="font-mono">${st.correct}/${st.total}</span>
+            </div>
+            <p class="text-rose-800/90 leading-relaxed">${st.tip}</p>`;
+          listRed.appendChild(card);
+        } else if (ratio < 0.8) {
+          amberCount++;
+          focusSubtopicsToPractice.push(st.id);
+          card.classList.add('bg-amber-50/70', 'border-amber-200');
+          card.innerHTML = `
+            <div class="flex items-center justify-between font-extrabold text-amber-950">
+              <span>${st.name}</span>
+              <span class="font-mono">${st.correct}/${st.total}</span>
+            </div>
+            <p class="text-amber-900/90 leading-relaxed">${st.tip}</p>`;
+          listAmber.appendChild(card);
+        } else {
+          greenCount++;
+          card.classList.add('bg-emerald-50/70', 'border-emerald-200');
+          card.innerHTML = `
+            <div class="flex items-center justify-between font-extrabold text-emerald-950">
+              <span>${st.name}</span>
+              <span class="font-mono">${st.correct}/${st.total}</span>
+            </div>
+            <p class="text-emerald-800 text-[11px]">${st.strand} • Secure understanding demonstrated.</p>`;
+          listGreen.appendChild(card);
+        }
+      });
+
+      if (redCount === 0) listRed.innerHTML = '<div class="text-xs text-slate-400 italic py-2">No priority red areas—well done!</div>';
+      if (amberCount === 0) listAmber.innerHTML = '<div class="text-xs text-slate-400 italic py-2">No amber areas recorded.</div>';
+      if (greenCount === 0) listGreen.innerHTML = '<div class="text-xs text-slate-400 italic py-2">Keep practising to move topics into Green!</div>';
+
+      document.getElementById('count-red').textContent = redCount;
+      document.getElementById('count-amber').textContent = amberCount;
+      document.getElementById('count-green').textContent = greenCount;
+
+      const focusBtn = document.getElementById('btn-practice-focus');
+      if (focusSubtopicsToPractice.length === 0) {
+        focusBtn.classList.add('hidden');
+      } else {
+        focusBtn.classList.remove('hidden');
+      }
+
       renderReviewList('all');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function filterReview(mode) {
-      const allBtn = document.getElementById('filter-all-btn');
-      const incBtn = document.getElementById('filter-incorrect-btn');
-      if (mode === 'all') {
-        allBtn.className = 'px-3 py-1.5 rounded-lg bg-crimson text-white text-xs font-bold';
-        incBtn.className = 'px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold';
-      } else {
-        incBtn.className = 'px-3 py-1.5 rounded-lg bg-crimson text-white text-xs font-bold';
-        allBtn.className = 'px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold';
+    function startFocusPractice() {
+      if (focusSubtopicsToPractice.length > 0) {
+        startDiagnostic('focus', focusSubtopicsToPractice);
       }
-      renderReviewList(mode);
     }
 
-    function renderReviewList(filterMode) {
-      const listEl = document.getElementById('question-review-list');
-      listEl.innerHTML = '';
-      const items = window.__lastEvaluatedQuestions || [];
-      const filtered = filterMode === 'incorrect' ? items.filter(i => !i.isCorrect) : items;
+    function renderReviewList(filter) {
+      const container = document.getElementById('review-list');
+      container.innerHTML = '';
 
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<p class="text-sm text-slate-500 py-4 text-center">No incorrect questions to display!</p>`;
-        return;
-      }
+      questions.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const correct = isAnswerCorrect(q, userAns);
+        if (filter === 'wrong' && correct) return;
 
-      filtered.forEach(item => {
-        const sub = SUBTOPICS.find(s => s.id === item.subtopicId);
-        const origNum = items.findIndex(x => x.id === item.id) + 1;
-        const formattedUser = item.userAns && item.userAns.trim() !== ''
-          ? (item.prefix ? item.prefix + item.userAns : item.userAns + (item.unit || ''))
-          : 'Skipped / No answer';
-        const formattedCorrect = item.prefix
-          ? item.prefix + item.correct
-          : item.correct + (item.unit || '');
+        const st = SUBTOPICS.find(s => s.id === q.subtopicId);
+        const item = document.createElement('div');
+        item.className = `p-4 rounded-xl border ${correct ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-2 text-xs sm:text-sm`;
 
-        const card = document.createElement('div');
-        card.className = `p-4 sm:p-5 rounded-2xl border ${item.isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/25'} print-card`;
-        card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-lg bg-crimson text-white text-xs font-extrabold font-mono">Q${origNum}</span>
-              <span class="text-xs font-bold text-crimson-dark">${sub ? sub.title : ''}</span>
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold text-slate-800">
+              <span class="mr-1.5">${correct ? '✅' : '❌'}</span>
+              Q${idx + 1}. ${q.prompt} ${q.subtext ? `<span class="font-mono text-crimson">(${q.subtext})</span>` : ''}
             </div>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${item.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-              ${item.isCorrect ? '✓ Correct' : '✗ Needs Review'}
-            </span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${st.name}</span>
           </div>
-          <p class="text-sm sm:text-base font-bold text-slate-900 mb-3">${item.prompt.replace(/\n/g, '<br/>')}</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm mb-3">
-            <div class="p-2.5 rounded-xl bg-white border border-slate-200">
-              <span class="text-slate-500 font-semibold">Your Answer: </span>
-              <span class="font-extrabold font-mono ${item.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${formattedUser}</span>
-            </div>
-            <div class="p-2.5 rounded-xl bg-white border border-slate-200">
-              <span class="text-slate-500 font-semibold">Correct Answer: </span>
-              <span class="font-extrabold font-mono text-emerald-700">${formattedCorrect}</span>
-            </div>
+          <div class="flex flex-wrap gap-4 text-xs font-semibold pt-1">
+            <span class="${correct ? 'text-emerald-700' : 'text-rose-700'}">Your Answer: <strong>${userAns || 'Skipped'}</strong></span>
+            ${!correct ? `<span class="text-emerald-800">Correct Answer: <strong>${q.prefix || ''}${q.answer}${q.suffix || ''}</strong></span>` : ''}
           </div>
-          <div class="text-xs text-slate-700 bg-white/90 p-3 rounded-xl border border-slate-200 leading-relaxed">
-            <strong class="text-crimson">Worked Method:</strong> ${item.explanation}
-          </div>
+          <p class="text-xs text-slate-600 bg-white/80 p-2.5 rounded-lg border border-slate-200/80">
+            <strong>Method:</strong> ${q.explanation}
+          </p>
         `;
-        listEl.appendChild(card);
+        container.appendChild(item);
       });
     }
 
-    function startWeakAreaPractice() {
-      const weakIds = window.__weakSubtopicIds || [];
-      if (weakIds.length > 0) {
-        startDiagnostic('practice', weakIds);
-      }
-    }
-
-    // =========================================================================
-    // 8. MODAL & RESET HELPERS
-    // =========================================================================
-    function confirmReset() {
-      const modal = document.getElementById('custom-modal');
-      modal.classList.remove('hidden');
-      document.getElementById('modal-confirm-btn').onclick = () => {
-        closeModal();
-        resetToHome();
-      };
-    }
-
-    function closeModal() {
-      document.getElementById('custom-modal').classList.add('hidden');
-    }
-
-    function resetToHome() {
-      document.getElementById('screen-quiz').classList.add('hidden');
-      document.getElementById('screen-results').classList.add('hidden');
-      document.getElementById('screen-welcome').classList.remove('hidden');
-
-      const jotterBtn = document.getElementById('toggle-jotter-btn');
-      jotterBtn.classList.add('hidden');
-      jotterBtn.classList.remove('flex');
-      document.getElementById('restart-header-btn').classList.add('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function filterReview(mode) {
+      renderReviewList(mode);
     }
   </script>
 </body>

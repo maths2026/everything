@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>National 5 Applications of Mathematics Self-Study & Question Generator | PHS</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            crimson: {
+              DEFAULT: '#990000',
+              dark: '#720000',
+              light: '#B91C1C',
+              50: '#FEF2F2'
+            },
+            gold: {
+              DEFAULT: '#EAB932',
+              dark: '#C99A18',
+              light: '#FEF9C3',
+              text: '#785600'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script data-goatcounter="https://acamapps.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+    .app-footer {
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #5A5A5A;
+      background: #FFFFFF;
+      border-top: 2px solid #EAB932;
+      margin-top: auto;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding-bottom: 42px; }
+      .print-break { page-break-inside: avoid; }
+      .app-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        border-top: 1px solid #CBD5E1;
+      }
+    }
+
+    .q-diagram-box {
+      margin-top: 0.65rem;
+      margin-bottom: 0.35rem;
+      padding: 0.65rem 0.75rem;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 440px;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    .q-diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    @media print {
+      .q-diagram-box {
+        max-width: 360px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-[#FAFAFA] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP HEADER BAR (PHS Crimson, Gold & Crisp White) -->
+  <header class="bg-crimson text-white shadow-md sticky top-0 z-30 no-print border-b-4 border-gold">
+    <!-- Shared PHS Portal Top Strip -->
+    <div class="bg-crimson-dark border-b border-white/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-amber-200 tracking-wide">PHS Mathematics Portal</span>
+          <span class="text-white/30">•</span>
+          <a href="senior.html" class="text-white/90 hover:text-gold font-semibold transition flex items-center gap-1">
+            <span>← Back to Senior Phase (S4–S6)</span>
+          </a>
+        </div>
+        <nav class="flex flex-wrap items-center gap-1 font-semibold">
+          <a href="index.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Home</a>
+          <a href="bge.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">BGE (S1–S3)</a>
+          <a href="senior.html" class="px-2.5 py-1 rounded-md bg-gold text-crimson-dark font-extrabold shadow-xs">Senior (S4–S6)</a>
+          <a href="resources.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Resources</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main National 5 Applications Header -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-crimson-dark hover:bg-gold hover:text-crimson-dark transition" aria-label="Open Topics Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-11 h-11 rounded-xl bg-gold text-crimson-dark flex flex-col items-center justify-center font-extrabold leading-none shadow-inner border-2 border-white">
+          <span class="text-sm">N5</span>
+          <span class="text-[9px] tracking-tighter uppercase mt-0.5">Apps</span>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">National 5 Applications of Mathematics</h1>
+          <p class="text-xs text-amber-200 font-semibold">PHS • Qualifications Scotland (SCQF Level 5 • C844 75)</p>
+        </div>
+      </div>
+
+      <!-- Study Mode Switcher -->
+      <div class="flex flex-wrap items-center bg-crimson-dark p-1 rounded-xl border border-white/20 text-xs sm:text-sm font-semibold gap-0.5">
+        <button onclick="switchMode('practice')" id="tab-practice" class="px-3 py-1.5 rounded-lg bg-gold text-crimson-dark font-bold shadow transition">
+          Topic Practice
+        </button>
+        <button onclick="switchMode('drill')" id="tab-drill" class="px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition">
+          Infinite Drill
+        </button>
+        <button onclick="switchMode('test')" id="tab-test" class="px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition">
+          50-Mark Prelim / Exam
+        </button>
+        <button onclick="switchMode('checklist')" id="tab-checklist" class="px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition flex items-center gap-1.5">
+          <span>My Progress Checklist</span>
+          <span id="checklistBadgeCount" class="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20 text-amber-200 font-bold">0</span>
+        </button>
+      </div>
+
+      <!-- Live Progress Stats -->
+      <div class="hidden md:flex items-center gap-4 bg-crimson-dark/90 px-3.5 py-1.5 rounded-xl border border-white/20 text-xs">
+        <div>
+          <span class="text-amber-100">Solved:</span>
+          <span id="statSolved" class="font-bold text-white ml-1">0</span>
+        </div>
+        <div class="h-4 w-px bg-white/20"></div>
+        <div>
+          <span class="text-amber-100">Accuracy:</span>
+          <span id="statAccuracy" class="font-bold text-gold ml-1">—</span>
+        </div>
+        <div class="h-4 w-px bg-white/20"></div>
+        <div>
+          <span class="text-amber-100">Streak:</span>
+          <span id="statStreak" class="font-bold text-amber-200 ml-1">0 🔥</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex flex-col lg:flex-row">
+
+    <!-- SIDEBAR NAVIGATION (Paper Mode + Skill Area -> Subtopic) -->
+    <aside id="sidebar" class="no-print fixed inset-y-0 left-0 z-40 w-80 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 lg:static lg:block transition-transform duration-200 ease-in-out overflow-y-auto shadow-xl lg:shadow-none">
+      <div class="p-4 border-b-2 border-gold flex items-center justify-between lg:hidden bg-crimson text-white">
+        <span class="font-bold">N5 Apps Curriculum</span>
+        <button id="closeSidebarBtn" class="p-1.5 rounded-lg hover:bg-crimson-dark">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Qualifications Scotland Paper / Difficulty Filter -->
+      <div class="p-4 bg-amber-50/40 border-b border-slate-200">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Paper & Demand Filter</label>
+        <div class="grid grid-cols-2 gap-1.5 text-xs font-semibold">
+          <button onclick="setPaperFilter('ALL')" data-paper="ALL" class="paper-btn col-span-2 py-1.5 px-2.5 rounded-lg bg-crimson text-white text-center transition shadow-sm">
+            All Papers (P1 & P2 Mix)
+          </button>
+          <button onclick="setPaperFilter('Paper 1 (Non-Calc)')" data-paper="Paper 1 (Non-Calc)" class="paper-btn py-1.5 px-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-emerald-500 transition flex items-center justify-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> P1 Non-Calc
+          </button>
+          <button onclick="setPaperFilter('Paper 2 (Calc)')" data-paper="Paper 2 (Calc)" class="paper-btn py-1.5 px-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-sky-500 transition flex items-center justify-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span> P2 Calculator
+          </button>
+          <button onclick="setPaperFilter('A/B Reasoning')" data-paper="A/B Reasoning" class="paper-btn col-span-2 py-1.5 px-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-amber-500 transition flex items-center justify-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span> Grade A/B Multi-Step Reasoning
+          </button>
+        </div>
+      </div>
+
+      <!-- Hierarchical Skill Area & Subtopic Tree -->
+      <div class="p-3">
+        <!-- Topic Visibility Manager Button -->
+        <div class="mb-2.5 flex items-center justify-between gap-1.5">
+          <button onclick="toggleTopicManager()" class="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-crimson-dark font-bold text-xs flex items-center justify-between transition shadow-2xs">
+            <span class="flex items-center gap-1.5">
+              <span>👁️</span>
+              <span>Show / Hide Topics</span>
+            </span>
+            <span id="visibleTopicsCountPill" class="px-2 py-0.5 rounded-full bg-crimson text-white text-[10px] font-extrabold">12/17</span>
+          </button>
+        </div>
+
+        <!-- Collapsible Topic Visibility Drawer -->
+        <div id="topicVisibilityDrawer" class="hidden mb-3 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">Active Course Coverage</span>
+            <button onclick="toggleTopicManager()" class="text-xs text-slate-400 hover:text-crimson font-bold">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+            <button onclick="applyTopicPreset('COVERED')" class="py-1.5 px-2 rounded-lg bg-crimson text-white hover:bg-crimson-dark transition text-center shadow-2xs">
+              Prelim Covered
+            </button>
+            <button onclick="applyTopicPreset('ALL')" class="py-1.5 px-2 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition text-center">
+              Full Course (All)
+            </button>
+          </div>
+          <div id="topicVisibilityCheckboxes" class="max-h-56 overflow-y-auto space-y-1 pr-1 text-xs"></div>
+        </div>
+
+        <button onclick="selectTopic('ALL', 'ALL')" id="topic-btn-ALL" class="w-full text-left px-3 py-2.5 rounded-xl font-bold text-sm mb-2 flex items-center justify-between bg-crimson text-white shadow-sm transition">
+          <span id="allTopicsBtnLabel">📚 All Active N5 Apps Topics</span>
+          <span class="text-xs bg-gold text-crimson-dark font-extrabold px-2 py-0.5 rounded-full">∞</span>
+        </button>
+        <div id="topicTree" class="space-y-1.5"></div>
+      </div>
+
+      <!-- Quick Formula Reference Card -->
+      <div class="mx-3 mt-3 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs space-y-1.5">
+        <div class="font-extrabold text-crimson-dark uppercase tracking-wider text-[10px] flex items-center justify-between">
+          <span>📋 Exam Formulae Reminders</span>
+          <span class="text-[9px] bg-white px-1.5 py-0.5 rounded border border-amber-200 text-slate-600">C844 75</span>
+        </div>
+        <div class="font-mono text-[11px] text-slate-700 space-y-1 leading-snug">
+          <div>• <strong>Gradient:</strong> m = V ÷ H</div>
+          <div>• <strong>Pythagoras:</strong> c² = a² + b²</div>
+          <div>• <strong>Cylinder:</strong> V = πr²h</div>
+          <div>• <strong>Cone:</strong> V = ⅓πr²h</div>
+          <div>• <strong>Sphere:</strong> V = ⁴⁄₃πr³</div>
+          <div>• <strong>Std Dev:</strong> s = √[Σ(x − x̄)² ÷ (n − 1)]</div>
+        </div>
+      </div>
+
+      <!-- Reset Stats -->
+      <div class="p-4 border-t border-slate-200 mt-4">
+        <button onclick="confirmResetProgress()" id="resetStatsBtn" class="w-full py-2 px-3 rounded-xl border border-crimson/30 text-crimson hover:bg-crimson-50 text-xs font-semibold transition">
+          Reset Session Statistics
+        </button>
+      </div>
+    </aside>
+
+    <!-- MOBILE BACKDROP -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+
+      <!-- ==================== MODE 1: TOPIC PRACTICE GENERATOR ==================== -->
+      <div id="view-practice" class="space-y-6">
+        <!-- Selection & Batch Generator Header -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-crimson">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-crimson mb-1">
+                <span id="crumbTopic">All Topics</span>
+                <span class="text-gold">›</span>
+                <span id="crumbSubtopic">All Subtopics</span>
+                <span class="text-gold">›</span>
+                <span id="crumbPaper" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">All Papers (P1 & P2 Mix)</span>
+              </div>
+              <h2 id="viewTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">All Active N5 Apps Topics</h2>
+              <p id="viewSubtitle" class="text-sm text-slate-500 mt-0.5">Real-world National 5 Applications of Mathematics questions matched to Qualifications Scotland standards.</p>
+            </div>
+
+            <!-- Batch Generation Controls -->
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
+                <span class="px-2 text-slate-500">Batch:</span>
+                <button onclick="setBatchSize(5)" id="batch-5" class="batch-btn px-2.5 py-1.5 rounded-lg bg-crimson text-white transition">5</button>
+                <button onclick="setBatchSize(10)" id="batch-10" class="batch-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-crimson transition">10</button>
+                <button onclick="setBatchSize(20)" id="batch-20" class="batch-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-crimson transition">20</button>
+              </div>
+
+              <button onclick="generateFreshSet()" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-dark text-crimson-dark font-extrabold text-sm shadow-sm transition flex items-center gap-2 border border-amber-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                New Set
+              </button>
+
+              <button onclick="appendMoreQuestions(5)" class="px-3.5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-sm transition">
+                +5 More
+              </button>
+
+              <button onclick="window.print()" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                Print Worksheet
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Cards Container -->
+        <div id="questionsContainer" class="space-y-4"></div>
+
+        <!-- Bottom Append Bar -->
+        <div class="flex justify-center pt-2 no-print">
+          <button onclick="appendMoreQuestions(5)" class="px-6 py-3 rounded-2xl bg-white border-2 border-dashed border-crimson/40 hover:border-crimson text-crimson font-bold text-sm transition flex items-center gap-2 shadow-sm">
+            <span>➕ Generate 5 More N5 Apps Questions for this Filter</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== MODE 2: INFINITE RAPID DRILL ==================== -->
+      <div id="view-drill" class="hidden max-w-2xl mx-auto space-y-6">
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 border-t-4 border-t-gold">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">Infinite Rapid-Fire Drill</span>
+              <h2 class="text-lg font-extrabold text-slate-900" id="drillScopeLabel">All N5 Apps Topics • All Papers</h2>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-400 font-semibold">Current Streak</div>
+              <div class="text-xl font-extrabold text-crimson" id="drillStreakBig">0 🔥</div>
+            </div>
+          </div>
+
+          <div id="drillCardMount"></div>
+        </div>
+      </div>
+
+      <!-- ==================== MODE 3: 50-MARK PRELIM / EXAM SIMULATION ==================== -->
+      <div id="view-test" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-crimson flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold text-crimson-dark font-extrabold text-xs mb-1">Qualifications Scotland Style Assessment</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">50-Mark N5 Applications Practice Paper</h2>
+            <p class="text-sm text-slate-500">25 contextual questions (2 marks each): Q1–Q10 Non-Calculator (Paper 1 style) and Q11–Q25 Calculator (Paper 2 style).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button onclick="startNewBlockTest()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition">
+              New Exam Paper
+            </button>
+            <button onclick="gradeBlockTest()" id="submitTestBtn" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-sm transition">
+              Submit & Mark Paper
+            </button>
+          </div>
+        </div>
+
+        <!-- Test Score Banner (Hidden until graded) -->
+        <div id="testResultBanner" class="hidden bg-crimson text-white rounded-2xl p-6 shadow-lg border-2 border-gold">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-gold font-extrabold">Practice Exam Result (2026 Grade Boundary Guide: A ≥ 72%, B ≥ 62%, C ≥ 53%, D ≥ 43%)</div>
+              <div class="text-3xl font-extrabold mt-1"><span id="testScoreMarks">0</span> / 50 Marks (<span id="testScorePct">0%</span> — Grade <span id="testGradeBand">C</span>)</div>
+              <p id="testFeedbackText" class="text-sm text-amber-100 mt-1"></p>
+            </div>
+            <button onclick="startNewBlockTest()" class="px-4 py-2.5 rounded-xl bg-gold text-crimson-dark hover:bg-amber-300 font-extrabold text-sm transition self-start sm:self-center">
+              Try Another 50-Mark Paper
+            </button>
+          </div>
+        </div>
+
+        <div id="testQuestionsContainer" class="space-y-4"></div>
+      </div>
+
+      <!-- ==================== MODE 4: PUPIL SELF-ASSESSMENT CHECKLIST ==================== -->
+      <div id="view-checklist" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 border-t-4 border-t-crimson">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold text-crimson-dark font-extrabold text-xs mb-1">PHS Senior Phase Self-Reflection</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">My N5 Applications Progress Checklist</h2>
+              <p class="text-sm text-slate-500 mt-0.5">Track every skill from the Qualifications Scotland N5 Applications specification. Ratings save automatically on this device.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <label class="flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-100 px-3 py-2 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="checkbox" id="checklistFilterHiddenToggle" checked onchange="renderChecklistView()" class="rounded text-crimson focus:ring-crimson">
+                <span>Only show active topics</span>
+              </label>
+              <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition">
+                Print Checklist
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary Confidence Counters -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-5 border-t border-slate-100">
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs font-bold text-emerald-800">🟢 Exam Ready</div>
+              <div class="text-2xl font-extrabold text-emerald-700 mt-0.5" id="count-confident">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="text-xs font-bold text-amber-800">🟡 Getting There</div>
+              <div class="text-2xl font-extrabold text-amber-700 mt-0.5" id="count-developing">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+              <div class="text-xs font-bold text-rose-800">🔴 Revision Priority</div>
+              <div class="text-2xl font-extrabold text-rose-700 mt-0.5" id="count-practice">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-slate-600">⚪ Not Rated Yet</div>
+              <div class="text-2xl font-extrabold text-slate-700 mt-0.5" id="count-unrated">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="checklistTopicsContainer" class="space-y-4"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- PERSISTENT FOOTER -->
+  <footer class="app-footer">
+    PHS | acamapps 2026 | v1.0
+  </footer>
+
+  <!-- JAVASCRIPT CURRICULUM & PROCEDURAL QUESTION ENGINE -->
+  <script>
+    // =========================================================================
+    // 1. NATIONAL 5 APPLICATIONS OF MATHEMATICS TAXONOMY (C844 75)
+    //    Structured around Qualifications Scotland's 6 Skill Areas & N5 Apps.docx
+    //    "COVERED TO HERE" boundary (Prelim coverage set as default true).
+    // =========================================================================
+    const CURRICULUM = [
+      // --- SKILL AREA 1: NUMERACY ---
+      {
+        id: 'num_decimals_rounding',
+        code: 'N1',
+        skillArea: 'Numeracy',
+        coveredSoFar: true,
+        name: 'Decimals, Notation & Significant Figures',
+        icon: '🔢',
+        subtopics: [
+          { id: 'n5_dec_ops', name: 'Decimal Calculations (+, −, ×, ÷ & Multiples of 10, 100, 1000)' },
+          { id: 'n5_round_sigfig', name: 'Rounding to Significant Figures & 3 Decimal Places' },
+          { id: 'n5_units_notation', name: 'Appropriate Units & Numerical Notation' }
+        ]
+      },
+      {
+        id: 'num_fractions_pct',
+        code: 'N2',
+        skillArea: 'Numeracy',
+        coveredSoFar: true,
+        name: 'Fractions & Compound Percentages',
+        icon: '📈',
+        subtopics: [
+          { id: 'n5_fractions', name: 'Mixed Numbers, Fractional Parts & Fraction Calculations' },
+          { id: 'n5_fdp_equiv', name: 'Fractions, Decimals, Percentages & Expressing as %' },
+          { id: 'n5_compound_pct', name: 'Compound Percentage Increase & Decrease (Appreciation/Depreciation)' }
+        ]
+      },
+      {
+        id: 'num_ratio_proportion',
+        code: 'N3',
+        skillArea: 'Numeracy',
+        coveredSoFar: true,
+        name: 'Ratio, Direct & Inverse Proportion',
+        icon: '⚖️',
+        subtopics: [
+          { id: 'n5_ratio_share', name: 'Ratios, Sharing & Scale Drawing Dimensions' },
+          { id: 'n5_direct_prop', name: 'Direct Proportion Problems' },
+          { id: 'n5_inverse_prop', name: 'Inverse Proportion Problems' }
+        ]
+      },
+      {
+        id: 'num_sdt_timezones',
+        code: 'N4',
+        skillArea: 'Numeracy',
+        coveredSoFar: true,
+        name: 'Speed, Distance, Time & Time Zones',
+        icon: '✈️',
+        subtopics: [
+          { id: 'n5_sdt_calc', name: 'Calculating Speed, Distance & Time (Decimal Hours / Mins)' },
+          { id: 'n5_timezones_basic', name: 'International Time Zones & Flight Durations' }
+        ]
+      },
+
+      // --- SKILL AREA 2: GRAPHICAL DATA & PROBABILITY ---
+      {
+        id: 'graph_scales_prob',
+        code: 'G1',
+        skillArea: 'Graphical Data & Probability',
+        coveredSoFar: true,
+        name: 'Reading Scales, Charts & Probability',
+        icon: '🌡️',
+        subtopics: [
+          { id: 'n5_reading_scales', name: 'Reading Instrument Scales (Minor Unnumbered Divisions)' },
+          { id: 'n5_charts_tables', name: 'Interpreting Multi-Category Tables, Stem & Leaf and Graphs' },
+          { id: 'n5_prob_expected', name: 'Probability & Expected Frequency' }
+        ]
+      },
+
+      // --- SKILL AREA 3: GEOMETRY ---
+      {
+        id: 'geom_pythagoras',
+        code: 'M1',
+        skillArea: 'Geometry',
+        coveredSoFar: true,
+        name: 'Pythagoras’ Theorem (Two-Stage)',
+        icon: '📐',
+        subtopics: [
+          { id: 'n5_pyth_direct', name: 'Hypotenuse & Shorter Side in Context' },
+          { id: 'n5_pyth_twostage', name: 'Two-Stage Pythagoras Calculations' }
+        ]
+      },
+      {
+        id: 'geom_area_perimeter',
+        code: 'M2',
+        skillArea: 'Geometry',
+        coveredSoFar: true,
+        name: 'Perimeter, Circumference & Composite Area',
+        icon: '⭕',
+        subtopics: [
+          { id: 'n5_perim_circ', name: 'Perimeter & Circumference (Including Arcs / Semicircles)' },
+          { id: 'n5_comp_area', name: 'Area of Triangles & Composite Shapes (with Circles)' }
+        ]
+      },
+      {
+        id: 'geom_volumes',
+        code: 'M3',
+        skillArea: 'Geometry',
+        coveredSoFar: true,
+        name: 'Volumes of Composite Solids',
+        icon: '🧊',
+        subtopics: [
+          { id: 'n5_vol_prisms_cyl', name: 'Volume of Cylinders, Prisms & Fractional Solids' },
+          { id: 'n5_vol_composite', name: 'Composite Solids (Cone, Sphere & Cylinder Combinations)' }
+        ]
+      },
+
+      // --- SKILL AREA 4: FINANCE ---
+      {
+        id: 'fin_income_deductions',
+        code: 'F1',
+        skillArea: 'Finance',
+        coveredSoFar: true,
+        name: 'Income, Tax, NI & Pensions',
+        icon: '💷',
+        subtopics: [
+          { id: 'n5_gross_overtime_comm', name: 'Basic Pay, Overtime, Bonus & Commission' },
+          { id: 'n5_deductions_net', name: 'Income Tax, National Insurance, Pension & Net Pay' }
+        ]
+      },
+      {
+        id: 'fin_currency',
+        code: 'F2',
+        skillArea: 'Finance',
+        coveredSoFar: true,
+        name: 'Foreign Currency Conversion',
+        icon: '💱',
+        subtopics: [
+          { id: 'n5_currency_single', name: 'Converting Between Pounds (£) and Foreign Currencies' },
+          { id: 'n5_currency_multi', name: 'Multi-Stage Currency Conversions & Commission' }
+        ]
+      },
+
+      // --- SKILL AREA 5: STATISTICS ---
+      {
+        id: 'stat_averages_spread',
+        code: 'S1',
+        skillArea: 'Statistics',
+        coveredSoFar: true,
+        name: 'Mean, IQR & Standard Deviation',
+        icon: '📊',
+        subtopics: [
+          { id: 'n5_median_iqr', name: 'Median, Quartiles & Interquartile Range (IQR)' },
+          { id: 'n5_std_dev', name: 'Mean & Standard Deviation (Sample Formula)' },
+          { id: 'n5_compare_data', name: 'Comparing Data Sets (Average & Spread Statements)' }
+        ]
+      },
+      {
+        id: 'stat_diagrams',
+        code: 'S2',
+        skillArea: 'Statistics',
+        coveredSoFar: true,
+        name: 'Boxplots, Scattergraphs & Pie Charts',
+        icon: '📉',
+        subtopics: [
+          { id: 'n5_boxplots', name: 'Five-Figure Summary & Boxplots' },
+          { id: 'n5_scatter_lobf', name: 'Scattergraphs & Line of Best Fit Equations/Estimates' },
+          { id: 'n5_pie_charts', name: 'Constructing & Interpreting Pie Charts' }
+        ]
+      },
+
+      // === POST-PRELIM TOPICS (Below "COVERED TO HERE" in N5 Apps.docx) ===
+      {
+        id: 'fin_budgeting_borrowing',
+        code: 'F3',
+        skillArea: 'Finance',
+        coveredSoFar: false,
+        name: 'Savings, Borrowing & Budgeting',
+        icon: '🏦',
+        subtopics: [
+          { id: 'n5_budget_balance', name: 'Balancing Incomings & Outgoings (Personal / Event Budget)' },
+          { id: 'n5_loans_credit', name: 'Loans, Credit Cards, APR & Comparing Financial Products' }
+        ]
+      },
+      {
+        id: 'geom_gradients',
+        code: 'M4',
+        skillArea: 'Geometry',
+        coveredSoFar: false,
+        name: 'Gradients in Real-Life Contexts',
+        icon: '⛰️',
+        subtopics: [
+          { id: 'n5_gradient_vh', name: 'Calculating Gradient (m = Vertical ÷ Horizontal, Matching Units)' },
+          { id: 'n5_gradient_compare', name: 'Comparing Gradients & Safety Regulations' }
+        ]
+      },
+      {
+        id: 'meas_scale_bearings',
+        code: 'T1',
+        skillArea: 'Measurement',
+        coveredSoFar: false,
+        name: 'Scale Drawings & Navigation Bearings',
+        icon: '🧭',
+        subtopics: [
+          { id: 'n5_scale_map', name: 'Scale Drawings, Maps & Real Distances' },
+          { id: 'n5_bearings_nav', name: 'Three-Figure Bearings, Back Bearings & Navigation Courses' }
+        ]
+      },
+      {
+        id: 'meas_tolerance',
+        code: 'T2',
+        skillArea: 'Measurement',
+        coveredSoFar: false,
+        name: 'Tolerance & Acceptable Limits',
+        icon: '🎯',
+        subtopics: [
+          { id: 'n5_tolerance_limits', name: 'Maximum & Minimum Acceptable Limits (Nominal ± Tolerance)' },
+          { id: 'n5_tolerance_reverse', name: 'Writing Tolerance Notation from Min/Max Limits' }
+        ]
+      },
+      {
+        id: 'meas_packing_precedence',
+        code: 'T3',
+        skillArea: 'Measurement',
+        coveredSoFar: false,
+        name: 'Container Packing & Precedence Tables',
+        icon: '📦',
+        subtopics: [
+          { id: 'n5_container_packing', name: 'Efficient Container Packing (Orientation & Minimum Boxes)' },
+          { id: 'n5_precedence_tables', name: 'Precedence Tables & Critical Path (Minimum Completion Time)' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE (with N5 Apps LocalStorage persistence)
+    // =========================================================================
+    const STORAGE_VISIBLE_KEY = 'phs_n5_apps_visible_topics_v1';
+    const STORAGE_CHECKLIST_KEY = 'phs_n5_apps_pupil_checklist_v1';
+
+    function loadSavedVisibleTopics() {
+      try {
+        const raw = localStorage.getItem(STORAGE_VISIBLE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return CURRICULUM.filter(t => t.coveredSoFar).map(t => t.id);
+    }
+
+    function loadSavedChecklist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CHECKLIST_KEY);
+        if (raw) return JSON.parse(raw) || {};
+      } catch (e) {}
+      return {};
+    }
+
+    const state = {
+      mode: 'practice',
+      visibleTopics: loadSavedVisibleTopics(),
+      checklist: loadSavedChecklist(),
+      selectedTopic: 'ALL',
+      selectedSubtopic: 'ALL',
+      selectedPaper: 'ALL',
+      batchSize: 5,
+      questions: [],
+      drillQuestion: null,
+      testQuestions: [],
+      stats: {
+        solved: 0,
+        correct: 0,
+        streak: 0
+      },
+      resetConfirmPending: false
+    };
+
+    function saveVisibleTopics() {
+      try { localStorage.setItem(STORAGE_VISIBLE_KEY, JSON.stringify(state.visibleTopics)); } catch (e) {}
+    }
+
+    function saveChecklist() {
+      try { localStorage.setItem(STORAGE_CHECKLIST_KEY, JSON.stringify(state.checklist)); } catch (e) {}
+    }
+
+    function getActiveTopics() {
+      const list = CURRICULUM.filter(t => state.visibleTopics.includes(t.id));
+      return list.length > 0 ? list : CURRICULUM;
+    }
+
+    // =========================================================================
+    // 3. MATH, FORMATTING & PROCEDURAL SVG DIAGRAM HELPERS
+    // =========================================================================
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; };
+    const roundTo = (num, dp) => Math.round((num + Number.EPSILON) * Math.pow(10, dp)) / Math.pow(10, dp);
+
+    function roundSigFig(num, sf) {
+      if (num === 0) return 0;
+      const d = Math.ceil(Math.log10(Math.abs(num)));
+      const power = sf - d;
+      const magnitude = Math.pow(10, power);
+      return Math.round(num * magnitude) / magnitude;
+    }
+
+    function buildThermometerScaleSVG(minVal, maxVal, stepMajor, minorCount, pointerVal, unit = '°C') {
+      const w = 310;
+      const h = 95;
+      const x1 = 28;
+      const x2 = 282;
+      const yLine = 52;
+      const totalSpan = maxVal - minVal;
+      const numMajor = Math.round(totalSpan / stepMajor);
+      const totalTicks = numMajor * minorCount;
+
+      let ticksHtml = '';
+      for (let i = 0; i <= totalTicks; i++) {
+        const x = x1 + (i / totalTicks) * (x2 - x1);
+        const isMajor = i % minorCount === 0;
+        const tickH = isMajor ? 16 : 9;
+        const strokeW = isMajor ? 2 : 1.2;
+        ticksHtml += `<line x1="${x}" y1="${yLine}" x2="${x}" y2="${yLine - tickH}" stroke="#1E293B" stroke-width="${strokeW}" />`;
+        if (isMajor) {
+          const val = roundTo(minVal + (i / totalTicks) * totalSpan, 2);
+          ticksHtml += `<text x="${x}" y="${yLine + 16}" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="middle">${val}</text>`;
+        }
+      }
+
+      const px = x1 + ((pointerVal - minVal) / totalSpan) * (x2 - x1);
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="block max-w-full h-auto">
+            <line x1="${x1}" y1="${yLine}" x2="${x2}" y2="${yLine}" stroke="#1E293B" stroke-width="2.2" />
+            ${ticksHtml}
+            <!-- Pointer Arrow -->
+            <line x1="${px}" y1="12" x2="${px}" y2="${yLine - 18}" stroke="#990000" stroke-width="2.5" />
+            <polygon points="${px - 5},${yLine - 22} ${px},${yLine - 13} ${px + 5},${yLine - 22}" fill="#990000" />
+            <text x="${w - 12}" y="${yLine + 16}" font-size="10.5" font-weight="800" fill="#990000" text-anchor="end">${unit}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildRightTriangleSVG(baseText, heightText, hypText) {
+      const w = 250;
+      const h = 155;
+      const x0 = 56;
+      const y0 = 122;
+      const x1 = 192;
+      const y1 = 32;
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="block max-w-full h-auto">
+            <polygon points="${x0},${y0} ${x1},${y0} ${x0},${y1}" fill="rgba(234,185,50,0.16)" stroke="#1E293B" stroke-width="2.2" />
+            <!-- Right angle symbol -->
+            <polyline points="${x0},${y0 - 13} ${x0 + 13},${y0 - 13} ${x0 + 13},${y0}" fill="none" stroke="#990000" stroke-width="1.8" />
+            <!-- Labels -->
+            <text x="${(x0 + x1) / 2}" y="${y0 + 18}" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="middle">${baseText}</text>
+            <text x="${x0 - 8}" y="${(y0 + y1) / 2 + 4}" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="end">${heightText}</text>
+            <text x="${(x0 + x1) / 2 + 12}" y="${(y0 + y1) / 2 - 6}" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="start">${hypText}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildGradientRampSVG(horizText, vertText) {
+      const w = 270;
+      const h = 135;
+      const x0 = 36;
+      const y0 = 104;
+      const x1 = 212;
+      const y1 = 34;
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="block max-w-full h-auto">
+            <polygon points="${x0},${y0} ${x1},${y0} ${x1},${y1}" fill="rgba(153,0,0,0.08)" stroke="#1E293B" stroke-width="2.2" />
+            <polyline points="${x1 - 12},${y0} ${x1 - 12},${y0 - 12} ${x1},${y0 - 12}" fill="none" stroke="#990000" stroke-width="1.8" />
+            <text x="${(x0 + x1) / 2}" y="${y0 + 18}" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="middle">${horizText}</text>
+            <text x="${x1 + 8}" y="${(y0 + y1) / 2 + 4}" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="start">${vertText}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildBearingSVG(bearingDeg, fromLabel = 'A', toLabel = 'B', givenAngle = null, isAntiClockwise = false) {
+      const size = 240;
+      const cx = 120;
+      const cy = 124;
+      const rNorth = 70;
+      const rRay = 70;
+      const rad = (bearingDeg - 90) * Math.PI / 180;
+      const bx = cx + rRay * Math.cos(rad);
+      const by = cy + rRay * Math.sin(rad);
+
+      const ar = 26;
+      let arcPath = '';
+      let labelAngleDeg = 0;
+
+      if (isAntiClockwise && givenAngle !== null) {
+        const startRad = -Math.PI / 2;
+        const endRad = (-90 - givenAngle) * Math.PI / 180;
+        const sx = cx + ar * Math.cos(startRad);
+        const sy = cy + ar * Math.sin(startRad);
+        const ex = cx + ar * Math.cos(endRad);
+        const ey = cy + ar * Math.sin(endRad);
+        const largeArc = givenAngle > 180 ? 1 : 0;
+        arcPath = `<path d="M ${sx} ${sy} A ${ar} ${ar} 0 ${largeArc} 0 ${ex} ${ey}" fill="rgba(234,185,50,0.22)" stroke="#C99A18" stroke-width="2" />`;
+        labelAngleDeg = -90 - givenAngle / 2;
+      } else {
+        const displayDeg = givenAngle !== null ? givenAngle : bearingDeg;
+        const startRad = -Math.PI / 2;
+        const endRad = (displayDeg - 90) * Math.PI / 180;
+        const sx = cx + ar * Math.cos(startRad);
+        const sy = cy + ar * Math.sin(startRad);
+        const ex = cx + ar * Math.cos(endRad);
+        const ey = cy + ar * Math.sin(endRad);
+        const largeArc = displayDeg > 180 ? 1 : 0;
+        arcPath = `<path d="M ${sx} ${sy} A ${ar} ${ar} 0 ${largeArc} 1 ${ex} ${ey}" fill="rgba(234,185,50,0.25)" stroke="#C99A18" stroke-width="2" />`;
+        labelAngleDeg = -90 + displayDeg / 2;
+      }
+
+      const labelRad = labelAngleDeg * Math.PI / 180;
+      const lx = cx + (ar + 18) * Math.cos(labelRad);
+      const ly = cy + (ar + 18) * Math.sin(labelRad);
+      const shownAngle = givenAngle !== null ? `${givenAngle}°` : '?';
+
+      const fromOffX = bearingDeg > 180 ? 12 : -15;
+      const toOffX = bx >= cx ? 11 : -15;
+      const toOffY = by >= cy ? 14 : -8;
+
+      return `
+        <div class="q-diagram-box">
+          <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="block max-w-full h-auto">
+            <line x1="${cx - 64}" y1="${cy}" x2="${cx + 64}" y2="${cy}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="${cx}" y1="${cy + 64}" x2="${cx}" y2="${cy - rNorth}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" />
+            ${arcPath}
+            <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - rNorth}" stroke="#990000" stroke-width="2.2" />
+            <polygon points="${cx - 4},${cy - rNorth + 6} ${cx},${cy - rNorth - 3} ${cx + 4},${cy - rNorth + 6}" fill="#990000" />
+            <text x="${cx}" y="${cy - rNorth - 8}" font-size="12" font-weight="800" font-family="Inter, sans-serif" fill="#990000" text-anchor="middle">N</text>
+            <line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="#1E293B" stroke-width="2.2" />
+            <circle cx="${cx}" cy="${cy}" r="4.5" fill="#990000" />
+            <text x="${cx + fromOffX}" y="${cy + 14}" font-size="12" font-weight="800" fill="#1E293B">${fromLabel}</text>
+            <circle cx="${bx}" cy="${by}" r="4.5" fill="#EAB932" stroke="#990000" stroke-width="2" />
+            <text x="${bx + toOffX}" y="${by + toOffY}" font-size="12" font-weight="800" fill="#990000">${toLabel}</text>
+            <text x="${lx}" y="${ly + 4}" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#785600" text-anchor="middle">${shownAngle}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildBoxplotSVG(low, q1, med, q3, high, label = 'Data Set A') {
+      const w = 320;
+      const h = 105;
+      const minScale = Math.floor(low / 10) * 10;
+      const maxScale = Math.ceil(high / 10) * 10;
+      const span = Math.max(10, maxScale - minScale);
+      const x1 = 26;
+      const x2 = 294;
+      const toX = (v) => x1 + ((v - minScale) / span) * (x2 - x1);
+
+      const xLow = toX(low), xQ1 = toX(q1), xMed = toX(med), xQ3 = toX(q3), xHigh = toX(high);
+      const yMid = 44;
+
+      let ticks = '';
+      const step = span <= 30 ? 5 : 10;
+      for (let v = minScale; v <= maxScale; v += step) {
+        const tx = toX(v);
+        ticks += `<line x1="${tx}" y1="74" x2="${tx}" y2="80" stroke="#64748B" stroke-width="1.2" />
+                  <text x="${tx}" y="93" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#475569" text-anchor="middle">${v}</text>`;
+      }
+
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="block max-w-full h-auto">
+            <text x="${w / 2}" y="14" font-size="10.5" font-weight="800" fill="#990000" text-anchor="middle">${label}</text>
+            <!-- Whiskers -->
+            <line x1="${xLow}" y1="${yMid}" x2="${xQ1}" y2="${yMid}" stroke="#1E293B" stroke-width="2" />
+            <line x1="${xQ3}" y1="${yMid}" x2="${xHigh}" y2="${yMid}" stroke="#1E293B" stroke-width="2" />
+            <line x1="${xLow}" y1="${yMid - 10}" x2="${xLow}" y2="${yMid + 10}" stroke="#1E293B" stroke-width="2" />
+            <line x1="${xHigh}" y1="${yMid - 10}" x2="${xHigh}" y2="${yMid + 10}" stroke="#1E293B" stroke-width="2" />
+            <!-- IQR Box -->
+            <rect x="${xQ1}" y="${yMid - 14}" width="${Math.max(4, xQ3 - xQ1)}" height="28" fill="rgba(234,185,50,0.35)" stroke="#990000" stroke-width="2" />
+            <!-- Median Line -->
+            <line x1="${xMed}" y1="${yMid - 14}" x2="${xMed}" y2="${yMid + 14}" stroke="#990000" stroke-width="2.6" />
+            <!-- Axis -->
+            <line x1="${x1}" y1="74" x2="${x2}" y2="74" stroke="#94A3B8" stroke-width="1.2" />
+            ${ticks}
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildTwoStagePythagorasSVG(a, b, c) {
+      const w = 360;
+      const h = 195;
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Two-stage right-angled triangles diagram">
+            <!-- Base rectangular gate triangle -->
+            <polygon points="44,162 204,162 204,88" fill="rgba(234,185,50,0.18)" stroke="#1E293B" stroke-width="2.1" stroke-linejoin="round" />
+            <!-- Second right-angled triangle attached to diagonal d -->
+            <polygon points="44,162 204,88 158,24" fill="rgba(153,0,0,0.09)" stroke="#990000" stroke-width="2.1" stroke-linejoin="round" />
+            <!-- Right angle symbols -->
+            <polyline points="192,162 192,150 204,150" fill="none" stroke="#1E293B" stroke-width="1.6" />
+            <polyline points="193,93 186,83 197,78" fill="none" stroke="#990000" stroke-width="1.6" />
+            <!-- Labels -->
+            <text x="124" y="180" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="middle">${b} m</text>
+            <text x="214" y="130" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="start">${a} m</text>
+            <text x="134" y="136" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#785600" text-anchor="middle">d</text>
+            <text x="192" y="54" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="start">${c} m</text>
+            <text x="90" y="84" font-size="12" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="end">L = ?</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildSemicircleSVG(d) {
+      const w = 320;
+      const h = 155;
+      const cx = 160;
+      const cy = 116;
+      const r = 82;
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Semicircular flowerbed with diameter ${d} m">
+            <path d="M ${cx - r},${cy} A ${r},${r} 0 0 1 ${cx + r},${cy} Z" fill="rgba(234,185,50,0.22)" stroke="#990000" stroke-width="2.4" stroke-linejoin="round" />
+            <text x="${cx}" y="${cy + 20}" font-size="12" font-weight="800" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="middle">d = ${d} m</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildCompositeRectSemiSVG(rectL, rectW) {
+      const w = 360;
+      const h = 175;
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Composite shape made of a ${rectL} m by ${rectW} m rectangle and a semicircle">
+            <path d="M 86,36 L 234,36 A 48,48 0 0 1 234,132 L 86,132 Z" fill="rgba(234,185,50,0.2)" stroke="#990000" stroke-width="2.3" />
+            <line x1="234" y1="36" x2="234" y2="132" stroke="#990000" stroke-width="1.6" stroke-dasharray="5,4" />
+            <text x="160" y="154" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="middle">${rectL} m</text>
+            <text x="76" y="88" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="end">${rectW} m</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildHalfCylinderSVG(r, hLen) {
+      const w = 360;
+      const h = 165;
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Half-cylinder trough with radius ${r} cm and length ${hLen} cm">
+            <!-- Back semicircular end -->
+            <path d="M 192,42 A 48,44 0 0 0 288,42" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4,3" />
+            <!-- Body -->
+            <polygon points="62,72 192,42 288,42 158,72" fill="rgba(234,185,50,0.18)" stroke="#1E293B" stroke-width="2" stroke-linejoin="round" />
+            <path d="M 62,72 A 48,44 0 0 0 158,72 Z" fill="rgba(153,0,0,0.10)" stroke="#990000" stroke-width="2.3" />
+            <path d="M 158,72 A 48,44 0 0 1 110,116 L 240,86 A 48,44 0 0 0 288,42 Z" fill="rgba(153,0,0,0.06)" stroke="#1E293B" stroke-width="2" />
+            <!-- Radius line on front face -->
+            <line x1="110" y1="72" x2="158" y2="72" stroke="#990000" stroke-width="2" />
+            <text x="134" y="64" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="middle">r = ${r} cm</text>
+            <text x="235" y="114" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="start">${hLen} cm</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildCompositeSiloSVG(r, hCyl, hCone) {
+      const w = 340;
+      const h = 215;
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Grain silo cylinder of radius ${r} m and height ${hCyl} m topped by a cone of height ${hCone} m">
+            <!-- Cone top -->
+            <polygon points="122,74 170,22 218,74" fill="rgba(234,185,50,0.24)" stroke="#990000" stroke-width="2.2" stroke-linejoin="round" />
+            <line x1="170" y1="22" x2="170" y2="74" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3" />
+            <text x="163" y="54" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="end">${hCone} m</text>
+            <!-- Cylinder body -->
+            <rect x="122" y="74" width="96" height="96" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" />
+            <ellipse cx="170" cy="74" rx="48" ry="11" fill="rgba(234,185,50,0.22)" stroke="#990000" stroke-width="1.6" />
+            <ellipse cx="170" cy="170" rx="48" ry="11" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" />
+            <!-- Radius & Cylinder Height -->
+            <line x1="170" y1="170" x2="218" y2="170" stroke="#990000" stroke-width="2" />
+            <text x="194" y="198" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="middle">r = ${r} m</text>
+            <text x="230" y="126" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="start">h = ${hCyl} m</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildScatterLOBFSVG(m, c) {
+      const w = 360;
+      const h = 215;
+      const padL = 46, padR = 22, padT = 18, padB = 38;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const xMax = 12, yMax = 70;
+      const toX = x => padL + (x / xMax) * plotW;
+      const toY = y => padT + plotH - (y / yMax) * plotH;
+
+      let grid = '';
+      for (let x = 0; x <= xMax; x += 2) {
+        const px = toX(x);
+        grid += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT + plotH}" stroke="#E2E8F0" stroke-width="1" />
+                 <text x="${px}" y="${padT + plotH + 15}" font-size="10" font-family="JetBrains Mono, monospace" fill="#475569" text-anchor="middle">${x}</text>`;
+      }
+      for (let y = 0; y <= yMax; y += 10) {
+        const py = toY(y);
+        grid += `<line x1="${padL}" y1="${py}" x2="${padL + plotW}" y2="${py}" stroke="#E2E8F0" stroke-width="1" />
+                 <text x="${padL - 7}" y="${py + 3.5}" font-size="10" font-family="JetBrains Mono, monospace" fill="#475569" text-anchor="end">${y}</text>`;
+      }
+
+      const sampleXs = [1, 2, 3, 4, 5, 7, 9, 11];
+      const offsets = [2, -3, 1, -2, 3, -1, 2, -2];
+      const dots = sampleXs.map((x, idx) => {
+        const y = Math.min(yMax - 2, Math.max(2, m * x + c + offsets[idx]));
+        return `<circle cx="${toX(x).toFixed(1)}" cy="${toY(y).toFixed(1)}" r="3.5" fill="#1E293B" />`;
+      }).join('');
+
+      const xEnd = Math.min(xMax, Math.floor((yMax - c) / m));
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Scattergraph with line of best fit">
+            ${grid}
+            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#1E293B" stroke-width="1.8" />
+            <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#1E293B" stroke-width="1.8" />
+            <line x1="${toX(0)}" y1="${toY(c)}" x2="${toX(xEnd)}" y2="${toY(m * xEnd + c)}" stroke="#990000" stroke-width="2.2" />
+            ${dots}
+            <text x="${padL + plotW / 2}" y="${h - 6}" font-size="10.5" font-weight="700" font-family="Inter, sans-serif" fill="#1E293B" text-anchor="middle">Revision Hours (x)</text>
+            <text x="13" y="${padT + plotH / 2}" font-size="10.5" font-weight="700" font-family="Inter, sans-serif" fill="#1E293B" text-anchor="middle" transform="rotate(-90 13 ${padT + plotH / 2})">Test Score (y)</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildPieChartSVG(count, total) {
+      const w = 320;
+      const h = 165;
+      const cx = 105, cy = 84, r = 60;
+      const frac = count / total;
+      const angleRad = frac * 2 * Math.PI;
+      const xEnd = cx + r * Math.sin(angleRad);
+      const yEnd = cy - r * Math.cos(angleRad);
+      const largeArc = frac > 0.5 ? 1 : 0;
+
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Pie chart showing ${count} out of ${total} commuters">
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="#F1F5F9" stroke="#1E293B" stroke-width="2" />
+            <path d="M ${cx},${cy} L ${cx},${cy - r} A ${r},${r} 0 ${largeArc} 1 ${xEnd.toFixed(1)},${yEnd.toFixed(1)} Z" fill="rgba(234,185,50,0.55)" stroke="#990000" stroke-width="2.2" />
+            <!-- Legend -->
+            <rect x="188" y="54" width="14" height="14" rx="3" fill="rgba(234,185,50,0.55)" stroke="#990000" stroke-width="1.6" />
+            <text x="208" y="65" font-size="11" font-weight="700" font-family="Inter, sans-serif" fill="#990000">Train (${count})</text>
+            <rect x="188" y="80" width="14" height="14" rx="3" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6" />
+            <text x="208" y="91" font-size="11" font-weight="600" font-family="Inter, sans-serif" fill="#334155">Other (${total - count})</text>
+            <text x="188" y="116" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#475569">Total = ${total}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildContainerPackingSVG() {
+      const w = 380;
+      const h = 165;
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Shipping crate 60 cm by 40 cm by 30 cm and small carton 20 cm by 15 cm by 10 cm">
+            <!-- Shipping Crate (left) -->
+            <polygon points="34,58 144,58 176,34 66,34" fill="rgba(234,185,50,0.18)" stroke="#1E293B" stroke-width="1.8" />
+            <rect x="34" y="58" width="110" height="72" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8" />
+            <polygon points="144,58 176,34 176,106 144,130" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.8" />
+            <text x="89" y="146" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="middle">60 cm</text>
+            <text x="172" y="128" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="start">40 cm</text>
+            <text x="28" y="98" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="end">30 cm</text>
+            <text x="105" y="22" font-size="10.5" font-weight="800" fill="#1E293B" text-anchor="middle">Shipping Crate</text>
+
+            <!-- Small Carton (right) -->
+            <polygon points="256,84 312,84 330,70 274,70" fill="rgba(153,0,0,0.14)" stroke="#990000" stroke-width="1.8" />
+            <rect x="256" y="84" width="56" height="38" fill="rgba(153,0,0,0.06)" stroke="#990000" stroke-width="1.8" />
+            <polygon points="312,84 330,70 330,108 312,122" fill="rgba(153,0,0,0.10)" stroke="#990000" stroke-width="1.8" />
+            <text x="284" y="138" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="middle">20 cm</text>
+            <text x="334" y="122" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="start">15 cm</text>
+            <text x="250" y="107" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="end">10 cm</text>
+            <text x="294" y="56" font-size="10.5" font-weight="800" fill="#990000" text-anchor="middle">Small Carton</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function buildPrecedenceNetworkSVG(a, b, c, d) {
+      const w = 370;
+      const h = 145;
+      return `
+        <div class="q-diagram-box">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Activity network diagram for tasks A, B, C and D">
+            <defs>
+              <marker id="arrPHS" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#64748B" />
+              </marker>
+            </defs>
+            <!-- Edges -->
+            <line x1="92" y1="72" x2="152" y2="38" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrPHS)" />
+            <line x1="92" y1="72" x2="152" y2="106" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrPHS)" />
+            <line x1="218" y1="38" x2="278" y2="72" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrPHS)" />
+            <line x1="218" y1="106" x2="278" y2="72" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrPHS)" />
+            <!-- Node A -->
+            <rect x="32" y="54" width="60" height="36" rx="8" fill="#FEF9C3" stroke="#990000" stroke-width="2" />
+            <text x="62" y="76" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="middle">A (${a}m)</text>
+            <!-- Node B -->
+            <rect x="155" y="20" width="62" height="36" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" />
+            <text x="186" y="42" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="middle">B (${b}m)</text>
+            <!-- Node C -->
+            <rect x="155" y="88" width="62" height="36" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" />
+            <text x="186" y="110" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="middle">C (${c}m)</text>
+            <!-- Node D -->
+            <rect x="280" y="54" width="60" height="36" rx="8" fill="#FEF2F2" stroke="#990000" stroke-width="2" />
+            <text x="310" y="76" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="middle">D (${d}m)</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. NATIONAL 5 APPLICATIONS PROCEDURAL QUESTION GENERATORS
+    // =========================================================================
+    function chooseEffectivePaper(requestedPaper) {
+      if (requestedPaper !== 'ALL') return requestedPaper;
+      return pick(['Paper 1 (Non-Calc)', 'Paper 2 (Calc)', 'Paper 2 (Calc)', 'A/B Reasoning']);
+    }
+
+    function generateQuestion(topicId = 'ALL', subtopicId = 'ALL', requestedPaper = 'ALL') {
+      const paper = chooseEffectivePaper(requestedPaper);
+      const activeList = getActiveTopics();
+      let topicObj = topicId === 'ALL'
+        ? pick(activeList)
+        : (CURRICULUM.find(t => t.id === topicId) || pick(activeList));
+      let subObj = subtopicId === 'ALL'
+        ? pick(topicObj.subtopics)
+        : topicObj.subtopics.find(s => s.id === subtopicId) || pick(topicObj.subtopics);
+
+      const qData = buildQuestionBySubtopic(topicObj.id, subObj.id, paper);
+
+      return {
+        uid: 'q_' + Math.random().toString(36).slice(2, 10),
+        topicId: topicObj.id,
+        topicName: topicObj.name,
+        subtopicId: subObj.id,
+        subtopicName: subObj.name,
+        paper,
+        ...qData
+      };
+    }
+
+    function buildQuestionBySubtopic(topicId, subId, paper) {
+      // -------------------- N1: DECIMALS, NOTATION & SIG FIGS --------------------
+      if (subId === 'n5_dec_ops') {
+        if (paper === 'Paper 1 (Non-Calc)') {
+          const a = roundTo(randInt(14, 48) + randInt(12, 88) / 100, 2);
+          const mult = pick([3, 4, 6, 7, 8]);
+          const ans = roundTo(a * mult, 2).toFixed(2);
+          return {
+            prompt: `[Non-Calculator] A catering supplier orders <strong>${mult} boxes</strong> of ingredients costing <strong>£${a.toFixed(2)}</strong> each. Calculate the total cost.`,
+            answer: `£${ans}`,
+            acceptable: [`£${ans}`, ans, String(Number(ans))],
+            placeholder: 'e.g. £142.80',
+            hint: 'Multiply without the decimal point first, then put 2 decimal places back in.',
+            worked: `£${a.toFixed(2)} × ${mult} = <strong>£${ans}</strong>.`
+          };
+        }
+        const a = roundTo(randInt(2, 9) + randInt(15, 95) / 100, 2);
+        const factor = pick([20, 30, 40, 200, 300, 4000]);
+        const ans = roundTo(a * factor, 2);
+        return {
+          prompt: `Calculate: <strong>${a.toFixed(2)} × ${factor.toLocaleString()}</strong>`,
+          answer: String(ans),
+          acceptable: [String(ans), ans.toFixed(2)],
+          placeholder: 'e.g. 1250',
+          hint: 'Split the multiple of 10, 100 or 1000 into two steps (e.g. × 3 then × 100).',
+          worked: `${a.toFixed(2)} × ${factor.toLocaleString()} = <strong>${ans}</strong>.`
+        };
+      }
+
+      if (subId === 'n5_round_sigfig') {
+        const isSigFig = Math.random() < 0.7;
+        if (isSigFig) {
+          const sf = pick([2, 3]);
+          const val = randInt(14250, 89450);
+          const ans = roundSigFig(val, sf);
+          return {
+            prompt: `A stadium attendance is recorded as <strong>${val.toLocaleString()}</strong>. Round this figure to <strong>${sf} significant figures</strong>.`,
+            answer: String(ans),
+            acceptable: [String(ans), ans.toLocaleString()],
+            placeholder: `Format: ${sf} sig. figs`,
+            hint: `Keep the first ${sf} non-zero digits and replace remaining digits before the decimal point with zeros.`,
+            worked: `Rounding ${val.toLocaleString()} to ${sf} significant figures gives <strong>${ans.toLocaleString()}</strong> (${ans}).`
+          };
+        } else {
+          const raw = roundTo(randInt(3, 18) + randInt(1234, 8976) / 10000, 4);
+          const ans = roundTo(raw, 3).toFixed(3);
+          return {
+            prompt: `Round <strong>${raw.toFixed(4)}</strong> to <strong>3 decimal places</strong>.`,
+            answer: ans,
+            acceptable: [ans, String(Number(ans))],
+            placeholder: 'Format: 3 d.p.',
+            hint: 'Look at the 4th digit after the decimal point: 5 or more rounds the 3rd digit up.',
+            worked: `${raw.toFixed(4)} rounded to 3 decimal places is <strong>${ans}</strong>.`
+          };
+        }
+      }
+
+      if (subId === 'n5_units_notation') {
+        const ml = pick([1750, 2400, 3250, 4800]);
+        const litres = ml / 1000;
+        return {
+          prompt: `A recipe requires <strong>${ml} millilitres (ml)</strong> of stock. Express this volume in <strong>litres (l)</strong>.`,
+          answer: `${litres} l`,
+          acceptable: [`${litres} l`, `${litres}l`, `${litres} litres`, String(litres)],
+          placeholder: 'e.g. 2.5 l',
+          hint: 'There are 1,000 ml in 1 litre, so divide by 1,000.',
+          worked: `${ml} ÷ 1,000 = <strong>${litres} l</strong>.`
+        };
+      }
+
+      // -------------------- N2: FRACTIONS & COMPOUND PERCENTAGES --------------------
+      if (subId === 'n5_fractions') {
+        if (paper === 'Paper 1 (Non-Calc)') {
+          const whole = randInt(2, 5);
+          const den = pick([3, 4, 5, 8]);
+          const num = randInt(1, den - 1);
+          const parts = whole * den + num;
+          return {
+            prompt: `[Non-Calculator] A baker has <strong>${whole} ${num}/${den}</strong> kg of flour and packs it into <strong>1/${den} kg</strong> bags. How many bags can be filled?`,
+            answer: String(parts),
+            acceptable: [String(parts), `${parts} bags`],
+            placeholder: 'Enter whole number',
+            hint: `Convert ${whole} ${num}/${den} into an improper fraction (${whole} × ${den} + ${num}).`,
+            worked: `${whole} ${num}/${den} = (${whole} × ${den} + ${num})/${den} = ${parts}/${den}, which gives <strong>${parts}</strong> bags.`
+          };
+        }
+        const pairs = [
+          { a: '2 1/3', b: '1 1/4', ans: '3 7/12', imp: '43/12', work: '3 + (4/12 + 3/12) = 3 7/12' },
+          { a: '3 1/2', b: '1 2/5', ans: '4 9/10', imp: '49/10', work: '4 + (5/10 + 4/10) = 4 9/10' },
+          { a: '4 3/4', b: '1 1/3', ans: '3 5/12', imp: '41/12', isSub: true, work: '(4 − 1) + (9/12 − 4/12) = 3 5/12' }
+        ];
+        const item = pick(pairs);
+        const op = item.isSub ? '−' : '+';
+        return {
+          prompt: `Calculate: <strong>${item.a} ${op} ${item.b}</strong> (Write as a mixed number like <code>3 7/12</code> or improper fraction)`,
+          answer: item.ans,
+          acceptable: [item.ans, item.imp],
+          placeholder: 'e.g. 3 5/12',
+          hint: 'Deal with whole numbers and fractions separately using a common denominator.',
+          worked: `${item.a} ${op} ${item.b} = <strong>${item.work}</strong>.`
+        };
+      }
+
+      if (subId === 'n5_fdp_equiv') {
+        const part = pick([18, 21, 27, 34, 42]);
+        const whole = pick([40, 50, 60, 75, 80]);
+        const pct = roundTo((part / whole) * 100, 1);
+        return {
+          prompt: `During a quality check, <strong>${part} out of ${whole}</strong> components passed inspection on the first run. Express this as a <strong>percentage</strong>.`,
+          answer: `${pct}%`,
+          acceptable: [`${pct}%`, String(pct)],
+          placeholder: 'e.g. 68%',
+          hint: `Divide ${part} by ${whole}, then multiply by 100.`,
+          worked: `(${part} ÷ ${whole}) × 100 = <strong>${pct}%</strong>.`
+        };
+      }
+
+      if (subId === 'n5_compound_pct') {
+        const isDeprec = Math.random() < 0.45;
+        const principal = pick([2400, 3500, 4800, 6000, 12000]);
+        const rate = pick([2.5, 3, 3.5, 4, 8, 12]);
+        const years = pick([2, 3, 4]);
+        const mult = isDeprec ? (1 - rate / 100) : (1 + rate / 100);
+        const finalVal = roundTo(principal * Math.pow(mult, years), 2).toFixed(2);
+        return {
+          prompt: isDeprec
+            ? `A delivery van bought for <strong>£${principal.toLocaleString()}</strong> depreciates in value by <strong>${rate}% per year</strong>. Calculate its value after <strong>${years} years</strong> to the nearest penny.`
+            : `<strong>£${principal.toLocaleString()}</strong> is invested in a savings bond paying <strong>${rate}% compound interest</strong> per annum. Calculate the value of the investment after <strong>${years} years</strong> to the nearest penny.`,
+          answer: `£${finalVal}`,
+          acceptable: [`£${finalVal}`, finalVal, String(Number(finalVal))],
+          placeholder: 'e.g. £3856.40',
+          hint: `Use the multiplier ${mult.toFixed(4)} raised to the power of ${years}: ${principal} × ${mult}^${years}.`,
+          worked: `Multiplier = ${mult}. Value = £${principal.toLocaleString()} × ${mult}<sup>${years}</sup> = <strong>£${finalVal}</strong>.`
+        };
+      }
+
+      // -------------------- N3: RATIO, DIRECT & INVERSE PROPORTION --------------------
+      if (subId === 'n5_ratio_share') {
+        const r1 = pick([2, 3, 4]);
+        const r2 = pick([5, 7, 9]);
+        const unit = randInt(12, 28);
+        const givenPart = r1 * unit;
+        const otherPart = r2 * unit;
+        const total = givenPart + otherPart;
+        return {
+          prompt: `Concrete is mixed using cement and sand in the ratio <strong>${r1} : ${r2}</strong>. If <strong>${givenPart} kg</strong> of cement is used, calculate the <strong>total mass</strong> of concrete produced.`,
+          answer: `${total} kg`,
+          acceptable: [`${total} kg`, `${total}kg`, String(total)],
+          placeholder: 'e.g. 180 kg',
+          hint: `${r1} parts = ${givenPart} kg, so find 1 part first, then multiply by (${r1} + ${r2}) total parts.`,
+          worked: `1 part = ${givenPart} ÷ ${r1} = ${unit} kg. Total parts = ${r1 + r2}. Total mass = ${r1 + r2} × ${unit} = <strong>${total} kg</strong>.`
+        };
+      }
+
+      if (subId === 'n5_direct_prop') {
+        const q1 = pick([5, 6, 8, 12]);
+        const unitRate = pick([2.40, 3.25, 4.50, 6.20]);
+        const cost1 = roundTo(q1 * unitRate, 2);
+        const q2 = q1 + pick([4, 7, 9]);
+        const cost2 = roundTo(q2 * unitRate, 2).toFixed(2);
+        return {
+          prompt: `A printer produces <strong>${q1} banners</strong> for <strong>£${cost1.toFixed(2)}</strong>. At the same rate, calculate the cost of <strong>${q2} banners</strong>.`,
+          answer: `£${cost2}`,
+          acceptable: [`£${cost2}`, cost2, String(Number(cost2))],
+          placeholder: 'e.g. £48.50',
+          hint: 'Use the unitary method: divide the cost by ' + q1 + ' to find 1 banner, then multiply by ' + q2 + '.',
+          worked: `1 banner = £${cost1.toFixed(2)} ÷ ${q1} = £${unitRate.toFixed(2)}. ${q2} banners = ${q2} × £${unitRate.toFixed(2)} = <strong>£${cost2}</strong>.`
+        };
+      }
+
+      if (subId === 'n5_inverse_prop') {
+        const scenarios = [
+          { w1: 4, t1: 15, w2: 6, ans: 10, unit: 'hours' },
+          { w1: 6, t1: 12, w2: 9, ans: 8, unit: 'days' },
+          { w1: 5, t1: 18, w2: 6, ans: 15, unit: 'hours' },
+          { w1: 8, t1: 9, w2: 12, ans: 6, unit: 'days' }
+        ];
+        const s = pick(scenarios);
+        return {
+          prompt: `It takes <strong>${s.w1} landscapers</strong> exactly <strong>${s.t1} ${s.unit}</strong> to clear a site. Assuming all workers work at the same rate, how long will it take <strong>${s.w2} landscapers</strong>?`,
+          answer: `${s.ans} ${s.unit}`,
+          acceptable: [`${s.ans} ${s.unit}`, `${s.ans}${s.unit}`, String(s.ans)],
+          placeholder: `e.g. 10 ${s.unit}`,
+          hint: `Inverse proportion: more workers means LESS time. Total work = ${s.w1} × ${s.t1} worker-${s.unit}.`,
+          worked: `Total work = ${s.w1} × ${s.t1} = ${s.w1 * s.t1} worker-${s.unit}. For ${s.w2} workers: ${s.w1 * s.t1} ÷ ${s.w2} = <strong>${s.ans} ${s.unit}</strong>.`
+        };
+      }
+
+      // -------------------- N4: SPEED, DISTANCE, TIME & TIME ZONES --------------------
+      if (subId === 'n5_sdt_calc') {
+        const bank = [
+          { d: 162, mins: 135, hrs: 2.25, spd: 72, hStr: '2 hours 15 minutes' },
+          { d: 195, mins: 150, hrs: 2.5, spd: 78, hStr: '2 hours 30 minutes' },
+          { d: 112, mins: 105, hrs: 1.75, spd: 64, hStr: '1 hour 45 minutes' },
+          { d: 204, mins: 180, hrs: 3, spd: 68, hStr: '3 hours' }
+        ];
+        const item = pick(bank);
+        return {
+          prompt: `A train travels <strong>${item.d} miles</strong> in <strong>${item.hStr}</strong>. Calculate its average speed in <strong>mph</strong>.`,
+          answer: `${item.spd} mph`,
+          acceptable: [`${item.spd} mph`, `${item.spd}mph`, String(item.spd)],
+          placeholder: 'e.g. 65 mph',
+          hint: `Convert ${item.hStr} into decimal hours first (divide minutes by 60), then use Speed = Distance ÷ Time.`,
+          worked: `${item.hStr} = ${item.hrs} hours. Speed = ${item.d} ÷ ${item.hrs} = <strong>${item.spd} mph</strong>.`
+        };
+      }
+
+      if (subId === 'n5_timezones_basic') {
+        const trips = [
+          { from: 'Edinburgh (GMT)', to: 'New York (GMT − 5)', dep: '10:30', durH: 7, durM: 45, arr: '13:15', work: '10:30 + 7h 45m = 18:15 UK time. Subtract 5 hours for New York → 13:15' },
+          { from: 'Glasgow (GMT)', to: 'Dubai (GMT + 4)', dep: '13:20', durH: 7, durM: 15, arr: '00:35', work: '13:20 + 7h 15m = 20:35 UK time. Add 4 hours for Dubai → 00:35 (next day)' },
+          { from: 'London (GMT)', to: 'Athens (GMT + 2)', dep: '08:40', durH: 3, durM: 50, arr: '14:30', work: '08:40 + 3h 50m = 12:30 UK time. Add 2 hours for Athens → 14:30' }
+        ];
+        const t = pick(trips);
+        return {
+          prompt: `A flight departs <strong>${t.from}</strong> at <strong>${t.dep}</strong> and flies to <strong>${t.to}</strong>. The flight takes <strong>${t.durH} hours ${t.durM} minutes</strong>. What is the local arrival time (24-hour clock)?`,
+          answer: t.arr,
+          acceptable: [t.arr, t.arr.replace(':', '')],
+          placeholder: 'e.g. 14:30',
+          hint: 'Add the flight duration to the departure time first, then apply the time zone difference.',
+          worked: `${t.work} → <strong>${t.arr}</strong>.`
+        };
+      }
+
+      // -------------------- G1: READING SCALES, CHARTS & PROBABILITY --------------------
+      if (subId === 'n5_reading_scales') {
+        const scales = [
+          { min: -10, max: 10, major: 5, minor: 5, val: -7, unit: '°C', stepVal: 1 },
+          { min: 0, max: 20, major: 5, minor: 5, val: 13, unit: 'kg', stepVal: 1 },
+          { min: 20, max: 30, major: 2, minor: 4, val: 23.5, unit: '°C', stepVal: 0.5 },
+          { min: 0, max: 4, major: 1, minor: 5, val: 2.6, unit: 'l', stepVal: 0.2 }
+        ];
+        const s = pick(scales);
+        const svg = buildThermometerScaleSVG(s.min, s.max, s.major, s.minor, s.val, s.unit);
+        return {
+          prompt: `Read the value indicated by the red arrow on the instrument scale below (include units).<br>${svg}`,
+          answer: `${s.val} ${s.unit}`,
+          acceptable: [`${s.val} ${s.unit}`, `${s.val}${s.unit}`, String(s.val)],
+          placeholder: `e.g. 12 ${s.unit}`,
+          hint: `Each major gap of ${s.major} is split into ${s.minor} equal divisions, so each small mark is ${s.stepVal} ${s.unit}.`,
+          worked: `Each minor division represents ${s.stepVal} ${s.unit}, so the pointer reads <strong>${s.val} ${s.unit}</strong>.`
+        };
+      }
+
+      if (subId === 'n5_charts_tables') {
+        const stems = [
+          { title: 'Delivery Times (minutes)', row1: '1 | 4 7 9', row2: '2 | 2 5 5 8', row3: '3 | 1 6', key: '2 | 5 = 25 minutes', med: 25, range: 22 },
+          { title: 'Customer Ages (years)', row1: '2 | 3 6 8', row2: '3 | 1 4 7 9', row3: '4 | 2 5', key: '3 | 4 = 34 years', med: 34, range: 22 }
+        ];
+        const st = pick(stems);
+        return {
+          prompt: `From the ordered stem-and-leaf diagram below, calculate the <strong>range</strong>.<br>
+            <div class="my-2 p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs inline-block">
+              <div class="font-bold text-crimson mb-1">${st.title}</div>
+              <div>${st.row1}</div>
+              <div>${st.row2}</div>
+              <div>${st.row3}</div>
+              <div class="mt-1.5 text-slate-500">Key: ${st.key}</div>
+            </div>`,
+          answer: String(st.range),
+          acceptable: [String(st.range)],
+          placeholder: 'Enter range',
+          hint: 'Use the Key to read the Highest value and Lowest value, then calculate Highest − Lowest.',
+          worked: `Using the key, Highest − Lowest gives a range of <strong>${st.range}</strong>.`
+        };
+      }
+
+      if (subId === 'n5_prob_expected') {
+        const prob = pick([0.04, 0.08, 0.12, 0.15, 0.25]);
+        const trials = pick([150, 200, 250, 400, 500]);
+        const exp = roundTo(prob * trials, 0);
+        return {
+          prompt: `The probability that a manufactured lightbulb is faulty is <strong>${prob}</strong>. In a batch of <strong>${trials} lightbulbs</strong>, how many would you <strong>expect</strong> to be faulty?`,
+          answer: String(exp),
+          acceptable: [String(exp), `${exp} lightbulbs`, `${exp} bulbs`],
+          placeholder: 'Enter expected number',
+          hint: 'Expected frequency = Probability × Number of trials.',
+          worked: `Expected faulty bulbs = ${prob} × ${trials} = <strong>${exp}</strong>.`
+        };
+      }
+
+      // -------------------- M1: PYTHAGORAS' THEOREM --------------------
+      if (subId === 'n5_pyth_direct' || subId === 'n5_pyth_twostage') {
+        if (subId === 'n5_pyth_twostage') {
+          // Two-stage right triangle calculation: find shared diagonal first, then second hypotenuse
+          const a = 6, b = 8; // diag = 10
+          const c = 24; // final hyp = sqrt(10^2 + 24^2) = 26
+          const svg2 = buildTwoStagePythagorasSVG(a, b, c);
+          return {
+            prompt: `A rectangular security gate measures <strong>6 m by 8 m</strong>, giving a diagonal brace of length <em>d</em>. A second support beam forms a right angle with this diagonal brace and has length <strong>24 m</strong> as shown. Calculate the length <strong>L</strong> of the longest outer cable.<br>${svg2}`,
+            answer: '26 m',
+            acceptable: ['26 m', '26m', '26'],
+            placeholder: 'e.g. 25 m',
+            hint: 'Stage 1: Find the diagonal d = √(6² + 8²). Stage 2: Use d and 24 m in Pythagoras’ theorem.',
+            worked: `Stage 1: d² = 6² + 8² = 36 + 64 = 100 → d = 10 m.<br>Stage 2: L² = 10² + 24² = 100 + 576 = 676 → L = √676 = <strong>26 m</strong>.`
+          };
+        }
+        const a = randInt(5, 11);
+        const b = randInt(6, 14);
+        const hyp = roundTo(Math.sqrt(a * a + b * b), 1);
+        const svg = buildRightTriangleSVG(`${b} m`, `${a} m`, 'x');
+        return {
+          prompt: `A guy wire supports a vertical mast of height <strong>${a} m</strong> and is anchored <strong>${b} m</strong> from the base as shown. Calculate the length of the wire <strong>x</strong> to 1 decimal place.<br>${svg}`,
+          answer: `${hyp} m`,
+          acceptable: [`${hyp} m`, `${hyp}m`, String(hyp)],
+          placeholder: 'e.g. 12.4 m',
+          hint: `Use Pythagoras' Theorem: x² = ${a}² + ${b}².`,
+          worked: `x² = ${a}² + ${b}² = ${a * a + b * b} → x = √${a * a + b * b} = <strong>${hyp} m</strong>.`
+        };
+      }
+
+      // -------------------- M2: AREA, PERIMETER & CIRCUMFERENCE --------------------
+      if (subId === 'n5_perim_circ') {
+        const d = pick([8, 10, 12, 14, 16]);
+        const semiArc = roundTo(0.5 * 3.14 * d, 2);
+        const perim = roundTo(semiArc + d, 2);
+        const svg = buildSemicircleSVG(d);
+        return {
+          prompt: `A semicircular garden flowerbed has a straight diameter edge of <strong>${d} m</strong> as shown. Calculate the total <strong>perimeter</strong> of the flowerbed. (Take π = 3.14)<br>${svg}`,
+          answer: `${perim} m`,
+          acceptable: [`${perim} m`, `${perim}m`, String(perim)],
+          placeholder: 'e.g. 25.7 m',
+          hint: 'Perimeter = curved semicircle (½ × π × d) PLUS the straight diameter edge!',
+          worked: `Curved edge = ½ × 3.14 × ${d} = ${semiArc} m. Total perimeter = ${semiArc} + ${d} = <strong>${perim} m</strong>.`
+        };
+      }
+
+      if (subId === 'n5_comp_area') {
+        const rectL = pick([10, 12, 14]);
+        const rectW = pick([6, 8, 10]); // also diameter of semicircle
+        const r = rectW / 2;
+        const rectArea = rectL * rectW;
+        const semiArea = roundTo(0.5 * 3.14 * r * r, 2);
+        const totalArea = roundTo(rectArea + semiArea, 2);
+        const svg = buildCompositeRectSemiSVG(rectL, rectW);
+        return {
+          prompt: `A stage floor consists of a rectangle measuring <strong>${rectL} m by ${rectW} m</strong> joined to a <strong>semicircle</strong> of diameter <strong>${rectW} m</strong> at one end as shown. Calculate the total area of the stage. (Take π = 3.14)<br>${svg}`,
+          answer: `${totalArea} m²`,
+          acceptable: [`${totalArea} m²`, `${totalArea}m²`, `${totalArea} m2`, String(totalArea)],
+          placeholder: 'e.g. 94.13 m²',
+          hint: `Radius r = ${rectW} ÷ 2 = ${r} m. Add Rectangle Area (${rectL} × ${rectW}) + Semicircle Area (½ × 3.14 × ${r}²).`,
+          worked: `Rectangle = ${rectL} × ${rectW} = ${rectArea} m². Semicircle = ½ × 3.14 × ${r}² = ${semiArea} m². Total = <strong>${totalArea} m²</strong>.`
+        };
+      }
+
+      // -------------------- M3: VOLUMES OF COMPOSITE SOLIDS --------------------
+      if (subId === 'n5_vol_prisms_cyl') {
+        const r = pick([4, 5, 6, 8]);
+        const h = pick([10, 12, 15, 20]);
+        const fullVol = 3.14 * r * r * h;
+        const halfVol = roundTo(0.5 * fullVol, 1);
+        const svg = buildHalfCylinderSVG(r, h);
+        return {
+          prompt: `A feeding trough is in the shape of a <strong>half-cylinder</strong> with radius <strong>${r} cm</strong> and length <strong>${h} cm</strong> as shown. Calculate its volume to 1 decimal place. (Take π = 3.14)<br>${svg}`,
+          answer: `${halfVol} cm³`,
+          acceptable: [`${halfVol} cm³`, `${halfVol}cm³`, `${halfVol} cm3`, String(halfVol)],
+          placeholder: 'e.g. 471.0 cm³',
+          hint: 'Calculate the full cylinder volume (V = πr²h), then divide by 2 for a half-cylinder.',
+          worked: `Full cylinder = 3.14 × ${r}² × ${h} = ${roundTo(fullVol, 2)} cm³. Half-cylinder = <strong>${halfVol} cm³</strong>.`
+        };
+      }
+
+      if (subId === 'n5_vol_composite') {
+        const r = pick([3, 4, 5]);
+        const hCyl = pick([8, 10, 12]);
+        const hCone = pick([6, 9]);
+        const vCyl = roundTo(3.14 * r * r * hCyl, 2);
+        const vCone = roundTo((1 / 3) * 3.14 * r * r * hCone, 2);
+        const total = roundTo(vCyl + vCone, 1);
+        const svg = buildCompositeSiloSVG(r, hCyl, hCone);
+        return {
+          prompt: `A grain silo consists of a cylinder of radius <strong>${r} m</strong> and height <strong>${hCyl} m</strong> topped by a cone of radius <strong>${r} m</strong> and height <strong>${hCone} m</strong> as shown. Calculate the total volume to 1 decimal place. (Take π = 3.14)<br>${svg}`,
+          answer: `${total} m³`,
+          acceptable: [`${total} m³`, `${total}m³`, `${total} m3`, String(total)],
+          placeholder: 'e.g. 339.1 m³',
+          hint: 'Add V(cylinder) = πr²h and V(cone) = ⅓πr²h.',
+          worked: `Cylinder = 3.14 × ${r}² × ${hCyl} = ${vCyl} m³. Cone = ⅓ × 3.14 × ${r}² × ${hCone} = ${vCone} m³. Total = <strong>${total} m³</strong>.`
+        };
+      }
+
+      // -------------------- F1: INCOME, TAX, NI & PENSIONS --------------------
+      if (subId === 'n5_gross_overtime_comm') {
+        const salary = pick([1850, 2100, 2400]);
+        const sales = pick([4500, 6000, 8000]);
+        const commPct = pick([4, 5, 6]);
+        const comm = (commPct / 100) * sales;
+        const gross = salary + comm;
+        return {
+          prompt: `A sales executive earns a basic monthly salary of <strong>£${salary.toLocaleString()}</strong> plus <strong>${commPct}% commission</strong> on all sales. In a month with <strong>£${sales.toLocaleString()}</strong> of sales, calculate their <strong>gross pay</strong>.`,
+          answer: `£${gross.toFixed(2)}`,
+          acceptable: [`£${gross.toFixed(2)}`, `£${gross}`, gross.toFixed(2), String(gross)],
+          placeholder: 'e.g. £2340.00',
+          hint: `Calculate ${commPct}% of £${sales.toLocaleString()}, then add it to the basic salary of £${salary.toLocaleString()}.`,
+          worked: `Commission = ${commPct}% of £${sales.toLocaleString()} = £${comm.toFixed(2)}. Gross pay = £${salary.toLocaleString()} + £${comm.toFixed(2)} = <strong>£${gross.toFixed(2)}</strong>.`
+        };
+      }
+
+      if (subId === 'n5_deductions_net') {
+        const gross = pick([2650, 2840, 3120]);
+        const tax = pick([245.50, 282.00, 318.40]);
+        const ni = pick([132.20, 148.60, 165.00]);
+        const pension = roundTo(gross * 0.05, 2);
+        const totalDed = roundTo(tax + ni + pension, 2);
+        const net = roundTo(gross - totalDed, 2).toFixed(2);
+        return {
+          prompt: `An engineer has a monthly gross pay of <strong>£${gross.toFixed(2)}</strong>. Deductions are: Income Tax <strong>£${tax.toFixed(2)}</strong>, National Insurance <strong>£${ni.toFixed(2)}</strong>, and a <strong>5% pension contribution</strong> (on gross pay). Calculate their <strong>net pay</strong>.`,
+          answer: `£${net}`,
+          acceptable: [`£${net}`, net, String(Number(net))],
+          placeholder: 'e.g. £2139.80',
+          hint: 'Calculate 5% of gross pay for the pension first, add all three deductions together, then subtract from gross pay.',
+          worked: `Pension = 5% of £${gross.toFixed(2)} = £${pension.toFixed(2)}. Total deductions = £${tax.toFixed(2)} + £${ni.toFixed(2)} + £${pension.toFixed(2)} = £${totalDed.toFixed(2)}. Net pay = <strong>£${net}</strong>.`
+        };
+      }
+
+      // -------------------- F2: CURRENCY CONVERSION --------------------
+      if (subId === 'n5_currency_single' || subId === 'n5_currency_multi') {
+        const rateOut = 1.18; // £1 = €1.18
+        const rateBack = 1.20; // £1 = €1.20 on return
+        const gbpStart = pick([500, 600, 800]);
+        const euros = roundTo(gbpStart * rateOut, 2);
+        if (subId === 'n5_currency_multi') {
+          const spent = pick([410, 480, 560]);
+          const leftEuros = roundTo(euros - spent, 2);
+          const gbpBack = roundTo(leftEuros / rateBack, 2).toFixed(2);
+          return {
+            prompt: `A traveller changes <strong>£${gbpStart}</strong> into Euros at <strong>£1 = €${rateOut.toFixed(2)}</strong>. They spend <strong>€${spent}</strong> on holiday and change the remaining Euros back into Pounds at <strong>£1 = €${rateBack.toFixed(2)}</strong>. How much do they receive in Pounds (£)?`,
+            answer: `£${gbpBack}`,
+            acceptable: [`£${gbpBack}`, gbpBack, String(Number(gbpBack))],
+            placeholder: 'e.g. £149.17',
+            hint: `Multiply £${gbpStart} by ${rateOut.toFixed(2)}, subtract €${spent}, then divide by ${rateBack.toFixed(2)}.`,
+            worked: `Start = £${gbpStart} × ${rateOut.toFixed(2)} = €${euros.toFixed(2)}. Left = €${euros.toFixed(2)} − €${spent} = €${leftEuros.toFixed(2)}. Back to £ = €${leftEuros.toFixed(2)} ÷ ${rateBack.toFixed(2)} = <strong>£${gbpBack}</strong>.`
+          };
+        }
+        return {
+          prompt: `The exchange rate is <strong>£1 = €${rateOut.toFixed(2)}</strong>. Convert <strong>£${gbpStart}</strong> into Euros (€).`,
+          answer: `€${euros.toFixed(2)}`,
+          acceptable: [`€${euros.toFixed(2)}`, `€${euros}`, euros.toFixed(2), String(euros)],
+          placeholder: 'e.g. €590.00',
+          hint: `Multiply £${gbpStart} by ${rateOut.toFixed(2)}.`,
+          worked: `£${gbpStart} × ${rateOut.toFixed(2)} = <strong>€${euros.toFixed(2)}</strong>.`
+        };
+      }
+
+      // -------------------- S1: MEAN, IQR & STANDARD DEVIATION --------------------
+      if (subId === 'n5_median_iqr') {
+        const sets = [
+          { arr: [12, 14, 15, 18, 20, 22, 26], q1: 14, med: 18, q3: 22, iqr: 8 },
+          { arr: [21, 24, 25, 29, 31, 35, 40], q1: 24, med: 29, q3: 35, iqr: 11 },
+          { arr: [8, 10, 11, 13, 15, 19, 21, 24], q1: 10.5, med: 14, q3: 20, iqr: 9.5 }
+        ];
+        const s = pick(sets);
+        return {
+          prompt: `Calculate the <strong>Interquartile Range (IQR)</strong> of the ordered data set:<br><strong>${s.arr.join(', ')}</strong>`,
+          answer: String(s.iqr),
+          acceptable: [String(s.iqr)],
+          placeholder: 'Enter IQR',
+          hint: 'Find the median Q2 first, then Q1 (median of lower half) and Q3 (median of upper half). IQR = Q3 − Q1.',
+          worked: `Q1 = ${s.q1}, Q2 = ${s.med}, Q3 = ${s.q3}. IQR = ${s.q3} − ${s.q1} = <strong>${s.iqr}</strong>.`
+        };
+      }
+
+      if (subId === 'n5_std_dev' || subId === 'n5_compare_data') {
+        // Clean integer-mean datasets for exact N5 sample standard deviation s = sqrt(sum(x-xbar)^2 / (n-1))
+        const sets = [
+          { nums: [10, 12, 14, 16, 18], mean: 14, sumSq: 40, sd: 3.16 },
+          { nums: [20, 22, 25, 26, 27], mean: 24, sumSq: 34, sd: 2.92 },
+          { nums: [15, 18, 19, 20, 23], mean: 19, sumSq: 34, sd: 2.92 },
+          { nums: [30, 31, 34, 37, 38], mean: 34, sumSq: 50, sd: 3.54 }
+        ];
+        const s = pick(sets);
+        return {
+          prompt: `A sample of five waiting times (in minutes) is recorded: <strong>${s.nums.join(', ')}</strong>.<br>Calculate the <strong>standard deviation</strong> to 2 decimal places.`,
+          answer: s.sd.toFixed(2),
+          acceptable: [s.sd.toFixed(2), String(s.sd)],
+          placeholder: 'Format: 2 d.p.',
+          hint: `First find the mean x̄ = ${s.mean}. Then calculate Σ(x − x̄)² and divide by (n − 1) = 4 before taking the square root.`,
+          worked: `Mean x̄ = ${s.mean}. Σ(x − x̄)² = ${s.sumSq}. s = √(${s.sumSq} ÷ 4) = √${s.sumSq / 4} = <strong>${s.sd.toFixed(2)}</strong>.`
+        };
+      }
+
+      // -------------------- S2: BOXPLOTS, SCATTERGRAPHS & PIE CHARTS --------------------
+      if (subId === 'n5_boxplots') {
+        const bp = pick([
+          { low: 12, q1: 18, med: 25, q3: 34, high: 44, label: 'Journey Times (mins)' },
+          { low: 20, q1: 28, med: 36, q3: 46, high: 58, label: 'Delivery Weights (kg)' },
+          { low: 42, q1: 54, med: 65, q3: 78, high: 94, label: 'Exam Scores (%)' }
+        ]);
+        const { low, q1, med, q3, high, label } = bp;
+        const iqr = q3 - q1;
+        const svg = buildBoxplotSVG(low, q1, med, q3, high, label);
+        return {
+          prompt: `From the boxplot below, calculate the <strong>Interquartile Range (IQR)</strong>.<br>${svg}`,
+          answer: String(iqr),
+          acceptable: [String(iqr)],
+          placeholder: 'Enter IQR',
+          hint: 'The left edge of the box is Q1 and the right edge of the box is Q3. IQR = Q3 − Q1.',
+          worked: `Q3 = ${q3} and Q1 = ${q1}. IQR = ${q3} − ${q1} = <strong>${iqr}</strong>.`
+        };
+      }
+
+      if (subId === 'n5_scatter_lobf') {
+        const m = pick([2, 3, 4]);
+        const c = pick([10, 15, 20]);
+        const xVal = pick([6, 8, 10]);
+        const yVal = m * xVal + c;
+        const svg = buildScatterLOBFSVG(m, c);
+        return {
+          prompt: `A line of best fit on the scattergraph below comparing revision hours (<em>x</em>) and test score (<em>y</em>) has equation <strong>y = ${m}x + ${c}</strong>. Use the equation to estimate the score when <strong>x = ${xVal} hours</strong>.<br>${svg}`,
+          answer: String(yVal),
+          acceptable: [String(yVal), `${yVal}%`],
+          placeholder: 'Enter estimated score',
+          hint: `Substitute x = ${xVal} into y = ${m}x + ${c}.`,
+          worked: `y = ${m}(${xVal}) + ${c} = <strong>${yVal}</strong>.`
+        };
+      }
+
+      if (subId === 'n5_pie_charts') {
+        const total = pick([180, 240, 360, 720]);
+        const count = pick([45, 60, 90, 120]);
+        const angle = roundTo((count / total) * 360, 1);
+        const svg = buildPieChartSVG(count, total);
+        return {
+          prompt: `In a survey of <strong>${total} commuters</strong>, <strong>${count}</strong> travel by train as illustrated in the pie chart below. Calculate the sector angle required to represent train commuters.<br>${svg}`,
+          answer: `${angle}°`,
+          acceptable: [`${angle}°`, String(angle)],
+          placeholder: 'e.g. 90°',
+          hint: `Sector angle = (Frequency ÷ Total) × 360°.`,
+          worked: `(${count} ÷ ${total}) × 360° = <strong>${angle}°</strong>.`
+        };
+      }
+
+      // -------------------- F3: SAVINGS, BORROWING & BUDGETING --------------------
+      if (subId === 'n5_budget_balance' || subId === 'n5_loans_credit') {
+        const loan = pick([3000, 4500, 6000]);
+        const months = pick([24, 36]);
+        const monthly = pick([142.50, 155.00, 198.00]);
+        const totalRepay = roundTo(months * monthly, 2);
+        const interest = roundTo(totalRepay - loan, 2).toFixed(2);
+        return {
+          prompt: `A customer borrows <strong>£${loan.toLocaleString()}</strong> over <strong>${months} months</strong> with fixed monthly repayments of <strong>£${monthly.toFixed(2)}</strong>. Calculate the <strong>total interest</strong> paid over the loan term.`,
+          answer: `£${interest}`,
+          acceptable: [`£${interest}`, interest, String(Number(interest))],
+          placeholder: 'e.g. £420.00',
+          hint: `Find Total Repaid (${months} × £${monthly.toFixed(2)}), then subtract the original loan of £${loan.toLocaleString()}.`,
+          worked: `Total repaid = ${months} × £${monthly.toFixed(2)} = £${totalRepay.toFixed(2)}. Interest = £${totalRepay.toFixed(2)} − £${loan.toLocaleString()} = <strong>£${interest}</strong>.`
+        };
+      }
+
+      // -------------------- M4: GRADIENTS IN REAL-LIFE CONTEXTS --------------------
+      if (subId === 'n5_gradient_vh' || subId === 'n5_gradient_compare') {
+        const vCm = pick([45, 60, 75, 90]);
+        const hM = pick([3, 5, 6]);
+        const hCm = hM * 100;
+        const grad = roundTo(vCm / hCm, 2);
+        const svg = buildGradientRampSVG(`${hM} m`, `${vCm} cm`);
+        return {
+          prompt: `An accessibility ramp rises vertically by <strong>${vCm} cm</strong> over a horizontal distance of <strong>${hM} m</strong> as shown. Calculate the <strong>gradient</strong> of the ramp as a decimal.<br>${svg}`,
+          answer: String(grad),
+          acceptable: [String(grad), grad.toFixed(2)],
+          placeholder: 'e.g. 0.15',
+          hint: `Convert ${hM} m into centimetres (${hCm} cm) first so both measurements are in the SAME units, then use m = V ÷ H.`,
+          worked: `${hM} m = ${hCm} cm. Gradient m = ${vCm} ÷ ${hCm} = <strong>${grad}</strong>.`
+        };
+      }
+
+      // -------------------- T1: SCALE DRAWINGS & BEARINGS --------------------
+      if (subId === 'n5_scale_map') {
+        const ratio = pick([25000, 50000]);
+        const cm = pick([6, 8, 10, 12]);
+        const km = roundTo((cm * ratio) / 100000, 2);
+        return {
+          prompt: `A hiking trail measures <strong>${cm} cm</strong> on a map with scale <strong>1 : ${ratio.toLocaleString()}</strong>. Calculate the real length of the trail in <strong>kilometres (km)</strong>.`,
+          answer: `${km} km`,
+          acceptable: [`${km} km`, `${km}km`, String(km)],
+          placeholder: 'e.g. 4 km',
+          hint: `Multiply ${cm} cm by ${ratio.toLocaleString()} to get centimetres, then divide by 100,000 to convert to km.`,
+          worked: `${cm} × ${ratio.toLocaleString()} = ${(cm * ratio).toLocaleString()} cm = <strong>${km} km</strong>.`
+        };
+      }
+
+      if (subId === 'n5_bearings_nav') {
+        const fwd = pick([42, 58, 74, 118, 136]);
+        const back = fwd + 180;
+        const fwd3 = String(fwd).padStart(3, '0');
+        const back3 = String(back).padStart(3, '0');
+        const svg = buildBearingSVG(fwd, 'Port', 'Ship', fwd, false);
+        return {
+          prompt: `A ship sails from Port on a three-figure bearing of <strong>${fwd3}°</strong> as shown. What three-figure bearing must the ship follow to return directly back to Port?<br>${svg}`,
+          answer: `${back3}°`,
+          acceptable: [`${back3}°`, back3, String(back)],
+          placeholder: 'e.g. 220°',
+          hint: 'To find the back bearing when the forward bearing is less than 180°, add 180°.',
+          worked: `Back bearing = ${fwd3}° + 180° = <strong>${back3}°</strong>.`
+        };
+      }
+
+      // -------------------- T2: TOLERANCE --------------------
+      if (subId === 'n5_tolerance_limits' || subId === 'n5_tolerance_reverse') {
+        const nominal = pick([25, 40, 50, 120]);
+        const tol = pick([0.4, 0.5, 1.2, 1.5]);
+        const maxVal = roundTo(nominal + tol, 1);
+        const minVal = roundTo(nominal - tol, 1);
+        if (subId === 'n5_tolerance_reverse') {
+          return {
+            prompt: `A machined steel bolt must measure between <strong>${minVal} mm</strong> and <strong>${maxVal} mm</strong>. Write this specification in tolerance form (e.g. <code>30 ± 0.5</code>).`,
+            answer: `${nominal} ± ${tol}`,
+            acceptable: [`${nominal} ± ${tol}`, `${nominal}±${tol}`, `${nominal} +- ${tol}`, `${nominal}+-${tol}`],
+            placeholder: 'e.g. 30 ± 0.5',
+            hint: 'Nominal value is the midpoint of min and max; tolerance is half the difference between max and min.',
+            worked: `Midpoint = (${minVal} + ${maxVal}) ÷ 2 = ${nominal} mm. Tolerance = (${maxVal} − ${minVal}) ÷ 2 = ${tol} mm → <strong>${nominal} ± ${tol}</strong>.`
+          };
+        }
+        return {
+          prompt: `A component is manufactured to a length of <strong>${nominal} mm ± ${tol} mm</strong>. Calculate the <strong>maximum acceptable length</strong>.`,
+          answer: `${maxVal} mm`,
+          acceptable: [`${maxVal} mm`, `${maxVal}mm`, String(maxVal)],
+          placeholder: 'e.g. 50.5 mm',
+          hint: `Add the tolerance (${tol} mm) to the nominal length (${nominal} mm).`,
+          worked: `Maximum limit = ${nominal} + ${tol} = <strong>${maxVal} mm</strong>.`
+        };
+      }
+
+      // -------------------- T3: CONTAINER PACKING & PRECEDENCE TABLES --------------------
+      if (subId === 'n5_container_packing') {
+        // Classic N5 Apps orientation packing: Crate 60x40x30 cm, Boxes 20x15x10 cm
+        // Orientation A: (60/20)*(40/15)*(30/10) = 3 * 2 * 3 = 18
+        // Orientation B: (60/15)*(40/20)*(30/10) = 4 * 2 * 3 = 24
+        const svg = buildContainerPackingSVG();
+        return {
+          prompt: `Small cartons measuring <strong>20 cm × 15 cm × 10 cm</strong> are packed into a shipping crate measuring <strong>60 cm × 40 cm × 30 cm</strong> as shown. All cartons must be packed the same way up. What is the <strong>maximum number</strong> of cartons that can fit inside one crate?<br>${svg}`,
+          answer: '24',
+          acceptable: ['24', '24 cartons'],
+          placeholder: 'Enter max cartons',
+          hint: 'Test lining up the 15 cm side along the 60 cm edge (60 ÷ 15 = 4) and the 20 cm side along the 40 cm edge (40 ÷ 20 = 2)!',
+          worked: `Aligning 15 cm along 60 cm (4), 20 cm along 40 cm (2), and 10 cm along 30 cm (3): 4 × 2 × 3 = <strong>24</strong> cartons.`
+        };
+      }
+
+      // Precedence Table / Critical Path (N5 Apps standard)
+      const scenarios = [
+        { a: 3, b: 5, c: 2, d: 4, ans: 12, path: 'A (3) → B (5) → D (4) = 12 mins' },
+        { a: 4, b: 3, c: 6, d: 2, ans: 12, path: 'A (4) → C (6) → D (2) = 12 mins' },
+        { a: 2, b: 4, c: 7, d: 3, ans: 12, path: 'A (2) → C (7) → D (3) = 12 mins' }
+      ];
+      const sc = pick(scenarios);
+      const netSvg = buildPrecedenceNetworkSVG(sc.a, sc.b, sc.c, sc.d);
+      return {
+        prompt: `An event setup follows the precedence table and activity network below:<br>
+          <div class="flex flex-wrap items-start gap-3 my-2">
+            <table class="text-xs border-collapse border border-slate-300 font-mono bg-white">
+              <tr class="bg-slate-100"><th class="border border-slate-300 px-2.5 py-1">Task</th><th class="border border-slate-300 px-2.5 py-1">Preceding</th><th class="border border-slate-300 px-2.5 py-1">Time (mins)</th></tr>
+              <tr><td class="border border-slate-300 px-2.5 py-1 font-bold">A</td><td class="border border-slate-300 px-2.5 py-1">None</td><td class="border border-slate-300 px-2.5 py-1">${sc.a}</td></tr>
+              <tr><td class="border border-slate-300 px-2.5 py-1 font-bold">B</td><td class="border border-slate-300 px-2.5 py-1">A</td><td class="border border-slate-300 px-2.5 py-1">${sc.b}</td></tr>
+              <tr><td class="border border-slate-300 px-2.5 py-1 font-bold">C</td><td class="border border-slate-300 px-2.5 py-1">A</td><td class="border border-slate-300 px-2.5 py-1">${sc.c}</td></tr>
+              <tr><td class="border border-slate-300 px-2.5 py-1 font-bold">D</td><td class="border border-slate-300 px-2.5 py-1">B, C</td><td class="border border-slate-300 px-2.5 py-1">${sc.d}</td></tr>
+            </table>
+            ${netSvg}
+          </div>
+          Calculate the <strong>minimum time</strong> (in minutes) needed to complete all four tasks.`,
+        answer: `${sc.ans} minutes`,
+        acceptable: [`${sc.ans} minutes`, `${sc.ans} mins`, `${sc.ans}mins`, String(sc.ans)],
+        placeholder: 'e.g. 15 mins',
+        hint: 'Tasks B and C can run simultaneously after A finishes! Task D must wait for the SLOWER of B and C.',
+        worked: `Critical path is the longest dependent route: <strong>${sc.path}</strong>.`
+      };
+    }
+
+    // =========================================================================
+    // 5. ANSWER CHECKING & SESSION STATS
+    // =========================================================================
+    function normaliseInput(str) {
+      return String(str || '').trim().toLowerCase().replace(/\s+/g, '');
+    }
+
+    function checkUserAnswer(qObj, rawInput) {
+      const clean = normaliseInput(rawInput);
+      if (!clean) return false;
+      return qObj.acceptable.some(acc => normaliseInput(acc) === clean);
+    }
+
+    function recordAttempt(isCorrect) {
+      state.stats.solved += 1;
+      if (isCorrect) {
+        state.stats.correct += 1;
+        state.stats.streak += 1;
+      } else {
+        state.stats.streak = 0;
+      }
+      updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      document.getElementById('statSolved').textContent = state.stats.solved;
+      const pct = state.stats.solved === 0 ? '—' : Math.round((state.stats.correct / state.stats.solved) * 100) + '%';
+      document.getElementById('statAccuracy').textContent = pct;
+      document.getElementById('statStreak').textContent = `${state.stats.streak} 🔥`;
+      const drillStreak = document.getElementById('drillStreakBig');
+      if (drillStreak) drillStreak.textContent = `${state.stats.streak} 🔥`;
+    }
+
+    function confirmResetProgress() {
+      const btn = document.getElementById('resetStatsBtn');
+      if (!state.resetConfirmPending) {
+        state.resetConfirmPending = true;
+        btn.textContent = 'Click again to confirm reset';
+        btn.classList.add('bg-crimson', 'text-white');
+        setTimeout(() => {
+          state.resetConfirmPending = false;
+          btn.textContent = 'Reset Session Statistics';
+          btn.classList.remove('bg-crimson', 'text-white');
+        }, 3500);
+        return;
+      }
+      state.resetConfirmPending = false;
+      state.stats = { solved: 0, correct: 0, streak: 0 };
+      btn.textContent = 'Reset Session Statistics';
+      btn.classList.remove('bg-crimson', 'text-white');
+      updateStatsUI();
+    }
+
+    // =========================================================================
+    // 6. SIDEBAR, TOPIC VISIBILITY MANAGER & FILTER NAVIGATION
+    // =========================================================================
+    function toggleTopicManager() {
+      const drawer = document.getElementById('topicVisibilityDrawer');
+      drawer.classList.toggle('hidden');
+      renderTopicVisibilityCheckboxes();
+    }
+
+    function renderTopicVisibilityCheckboxes() {
+      const box = document.getElementById('topicVisibilityCheckboxes');
+      if (!box) return;
+      box.innerHTML = CURRICULUM.map(t => {
+        const checked = state.visibleTopics.includes(t.id);
+        return `
+          <label class="flex items-center justify-between gap-2 p-1.5 rounded-lg hover:bg-white cursor-pointer border border-transparent hover:border-slate-200">
+            <span class="flex items-center gap-1.5 truncate text-slate-700 font-medium">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSingleTopicVisibility('${t.id}')" class="rounded text-crimson focus:ring-crimson">
+              <span class="truncate">${t.icon} ${t.name}</span>
+            </span>
+            ${t.coveredSoFar ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0">Prelim</span>' : ''}
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleSingleTopicVisibility(topicId) {
+      const idx = state.visibleTopics.indexOf(topicId);
+      if (idx > -1) {
+        if (state.visibleTopics.length === 1) return;
+        state.visibleTopics.splice(idx, 1);
+      } else {
+        state.visibleTopics.push(topicId);
+      }
+      saveVisibleTopics();
+      if (state.selectedTopic !== 'ALL' && !state.visibleTopics.includes(state.selectedTopic)) {
+        state.selectedTopic = 'ALL';
+        state.selectedSubtopic = 'ALL';
+      }
+      renderSidebar();
+      renderTopicVisibilityCheckboxes();
+      updateHeaderBreadcrumbs();
+      if (state.mode === 'practice') generateFreshSet();
+      if (state.mode === 'checklist') renderChecklistView();
+    }
+
+    function applyTopicPreset(preset) {
+      if (preset === 'COVERED') {
+        state.visibleTopics = CURRICULUM.filter(t => t.coveredSoFar).map(t => t.id);
+      } else {
+        state.visibleTopics = CURRICULUM.map(t => t.id);
+      }
+      saveVisibleTopics();
+      if (state.selectedTopic !== 'ALL' && !state.visibleTopics.includes(state.selectedTopic)) {
+        state.selectedTopic = 'ALL';
+        state.selectedSubtopic = 'ALL';
+      }
+      renderSidebar();
+      renderTopicVisibilityCheckboxes();
+      updateHeaderBreadcrumbs();
+      if (state.mode === 'practice') generateFreshSet();
+      if (state.mode === 'checklist') renderChecklistView();
+    }
+
+    function renderSidebar() {
+      const activeList = getActiveTopics();
+      const pill = document.getElementById('visibleTopicsCountPill');
+      if (pill) pill.textContent = `${activeList.length}/${CURRICULUM.length}`;
+
+      const allLabel = document.getElementById('allTopicsBtnLabel');
+      if (allLabel) allLabel.textContent = `📚 All ${activeList.length} Active Topics`;
+
+      const tree = document.getElementById('topicTree');
+      tree.innerHTML = activeList.map(topic => {
+        const isTopicActive = state.selectedTopic === topic.id;
+        const subHtml = topic.subtopics.map(sub => {
+          const isSubActive = isTopicActive && state.selectedSubtopic === sub.id;
+          return `
+            <button onclick="selectTopic('${topic.id}', '${sub.id}')"
+              class="w-full text-left pl-8 pr-2.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center justify-between ${isSubActive ? 'bg-gold text-crimson-dark font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-crimson'}">
+              <span class="truncate">${sub.name}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-xl border ${isTopicActive ? 'border-crimson/40 bg-crimson-50/40' : 'border-transparent'}">
+            <button onclick="selectTopic('${topic.id}', 'ALL')"
+              class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-between transition ${isTopicActive && state.selectedSubtopic === 'ALL' ? 'bg-crimson text-white shadow-xs' : 'text-slate-800 hover:bg-slate-100'}">
+              <span class="flex items-center gap-2 truncate">
+                <span>${topic.icon}</span>
+                <span class="truncate">${topic.name}</span>
+              </span>
+              <span class="text-[10px] font-mono opacity-75 ml-1">${topic.code}</span>
+            </button>
+            <div class="${isTopicActive ? 'block' : 'hidden'} py-1 pr-1 space-y-0.5">
+              ${subHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const allBtn = document.getElementById('topic-btn-ALL');
+      if (state.selectedTopic === 'ALL') {
+        allBtn.className = 'w-full text-left px-3 py-2.5 rounded-xl font-bold text-sm mb-2 flex items-center justify-between bg-crimson text-white shadow-sm transition';
+      } else {
+        allBtn.className = 'w-full text-left px-3 py-2.5 rounded-xl font-bold text-sm mb-2 flex items-center justify-between bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      }
+    }
+
+    function selectTopic(topicId, subtopicId) {
+      state.selectedTopic = topicId;
+      state.selectedSubtopic = subtopicId;
+      renderSidebar();
+      updateHeaderBreadcrumbs();
+      closeMobileSidebar();
+
+      if (state.mode === 'checklist') {
+        switchMode('practice');
+        return;
+      }
+
+      if (state.mode === 'practice') {
+        generateFreshSet();
+      } else if (state.mode === 'drill') {
+        loadNextDrillQuestion();
+      }
+    }
+
+    function setPaperFilter(paper) {
+      state.selectedPaper = paper;
+      document.querySelectorAll('.paper-btn').forEach(btn => {
+        const active = btn.dataset.paper === paper;
+        if (active) {
+          btn.classList.add('bg-crimson', 'text-white');
+          btn.classList.remove('bg-white', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-crimson', 'text-white');
+          btn.classList.add('bg-white', 'text-slate-700');
+        }
+      });
+      updateHeaderBreadcrumbs();
+      if (state.mode === 'practice') {
+        generateFreshSet();
+      } else if (state.mode === 'drill') {
+        loadNextDrillQuestion();
+      }
+    }
+
+    function updateHeaderBreadcrumbs() {
+      const tObj = CURRICULUM.find(t => t.id === state.selectedTopic);
+      const sObj = tObj ? tObj.subtopics.find(s => s.id === state.selectedSubtopic) : null;
+      const activeCount = getActiveTopics().length;
+
+      const tLabel = tObj ? tObj.name : `All ${activeCount} Active N5 Apps Topics`;
+      const sLabel = sObj ? sObj.name : 'All Subtopics';
+      const pLabel = state.selectedPaper === 'ALL' ? 'All Papers (P1 & P2 Mix)' : state.selectedPaper;
+
+      document.getElementById('crumbTopic').textContent = tLabel;
+      document.getElementById('crumbSubtopic').textContent = sLabel;
+      document.getElementById('crumbPaper').textContent = pLabel;
+      document.getElementById('viewTitle').textContent = sObj ? sObj.name : tLabel;
+      document.getElementById('drillScopeLabel').textContent = `${tLabel} • ${pLabel}`;
+    }
+
+    // =========================================================================
+    // 7. MODE 1: TOPIC PRACTICE RENDERING
+    // =========================================================================
+    function setBatchSize(n) {
+      state.batchSize = n;
+      document.querySelectorAll('.batch-btn').forEach(b => {
+        b.className = 'batch-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-crimson transition';
+      });
+      document.getElementById(`batch-${n}`).className = 'batch-btn px-2.5 py-1.5 rounded-lg bg-crimson text-white transition';
+      generateFreshSet();
+    }
+
+    function generateFreshSet() {
+      state.questions = [];
+      for (let i = 0; i < state.batchSize; i++) {
+        state.questions.push(generateQuestion(state.selectedTopic, state.selectedSubtopic, state.selectedPaper));
+      }
+      renderPracticeQuestions();
+    }
+
+    function appendMoreQuestions(count) {
+      for (let i = 0; i < count; i++) {
+        state.questions.push(generateQuestion(state.selectedTopic, state.selectedSubtopic, state.selectedPaper));
+      }
+      renderPracticeQuestions();
+    }
+
+    function paperBadgeClasses(paper) {
+      if (paper === 'Paper 1 (Non-Calc)') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (paper === 'A/B Reasoning') return 'bg-amber-50 text-amber-800 border-amber-300';
+      return 'bg-sky-50 text-sky-700 border-sky-200';
+    }
+
+    function renderPracticeQuestions() {
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = state.questions.map((q, idx) => `
+        <div id="card-${q.uid}" class="print-break bg-white rounded-2xl p-5 shadow-sm border border-slate-200 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-crimson text-white font-extrabold text-xs flex items-center justify-center">Q${idx + 1}</span>
+              <span class="text-xs font-bold text-slate-700">${q.topicName}</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs font-medium text-slate-500">${q.subtopicName}</span>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${paperBadgeClasses(q.paper)}">${q.paper}</span>
+          </div>
+
+          <div class="text-slate-800 text-base leading-relaxed mb-4">
+            ${q.prompt}
+          </div>
+
+          <!-- Interactive Answer Bar -->
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <input type="text" id="input-${q.uid}" placeholder="${q.placeholder}"
+              onkeydown="if(event.key==='Enter') handlePracticeCheck('${q.uid}')"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15 font-mono text-sm w-48 sm:w-56" />
+            <button onclick="handlePracticeCheck('${q.uid}')" class="px-4 py-2 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm transition">
+              Check
+            </button>
+            <button onclick="togglePanel('hint-${q.uid}')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold text-xs transition">
+              Hint
+            </button>
+            <button onclick="togglePanel('sol-${q.uid}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
+              Show Solution
+            </button>
+          </div>
+
+          <!-- Feedback Message -->
+          <div id="feedback-${q.uid}" class="hidden mt-3 text-sm font-bold"></div>
+
+          <!-- Hint Box -->
+          <div id="hint-${q.uid}" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            <strong>💡 Hint:</strong> ${q.hint}
+          </div>
+
+          <!-- Worked Solution Box -->
+          <div id="sol-${q.uid}" class="hidden mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-crimson mb-1">Worked Solution</div>
+            ${q.worked}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function togglePanel(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function handlePracticeCheck(uid) {
+      const q = state.questions.find(item => item.uid === uid);
+      if (!q) return;
+      const inputEl = document.getElementById(`input-${uid}`);
+      const fbEl = document.getElementById(`feedback-${uid}`);
+      const cardEl = document.getElementById(`card-${uid}`);
+
+      const isCorrect = checkUserAnswer(q, inputEl.value);
+      fbEl.classList.remove('hidden');
+
+      if (isCorrect) {
+        fbEl.className = 'mt-3 text-sm font-bold text-emerald-700 flex items-center gap-1.5';
+        fbEl.innerHTML = `✅ Correct! Well done.`;
+        cardEl.classList.remove('border-slate-200', 'border-rose-300');
+        cardEl.classList.add('border-emerald-400', 'bg-emerald-50/15');
+        if (!q._scored) { q._scored = true; recordAttempt(true); }
+      } else {
+        fbEl.className = 'mt-3 text-sm font-bold text-crimson flex items-center gap-1.5';
+        fbEl.innerHTML = `❌ Not quite — check the Hint or Worked Solution and try again.`;
+        cardEl.classList.remove('border-slate-200', 'border-emerald-400');
+        cardEl.classList.add('border-rose-300');
+        if (!q._scored) { q._scored = true; recordAttempt(false); }
+      }
+    }
+
+    // =========================================================================
+    // 8. MODE 2: INFINITE RAPID DRILL
+    // =========================================================================
+    function loadNextDrillQuestion() {
+      state.drillQuestion = generateQuestion(state.selectedTopic, state.selectedSubtopic, state.selectedPaper);
+      const q = state.drillQuestion;
+      const mount = document.getElementById('drillCardMount');
+
+      mount.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">${q.topicName} › ${q.subtopicName}</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${paperBadgeClasses(q.paper)}">${q.paper}</span>
+          </div>
+
+          <div class="text-lg font-medium text-slate-900 py-2">
+            ${q.prompt}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" id="drillInput" placeholder="${q.placeholder}" autofocus
+              onkeydown="if(event.key==='Enter') submitDrillAnswer()"
+              class="px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:outline-none focus:border-crimson font-mono text-base w-56" />
+            <button onclick="submitDrillAnswer()" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm transition">
+              Check Answer
+            </button>
+            <button onclick="loadNextDrillQuestion()" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-dark text-crimson-dark font-bold text-sm transition">
+              Skip →
+            </button>
+          </div>
+
+          <div id="drillFeedback" class="hidden p-4 rounded-xl text-sm"></div>
+        </div>
+      `;
+    }
+
+    function submitDrillAnswer() {
+      const q = state.drillQuestion;
+      const input = document.getElementById('drillInput');
+      const fb = document.getElementById('drillFeedback');
+      const isCorrect = checkUserAnswer(q, input.value);
+
+      if (!q._scored) {
+        q._scored = true;
+        recordAttempt(isCorrect);
+      }
+
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm space-y-2';
+        fb.innerHTML = `
+          <div class="font-extrabold">✅ Spot on! Answer: ${q.answer}</div>
+          <button onclick="loadNextDrillQuestion()" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700 transition">Next Question →</button>
+        `;
+      } else {
+        fb.className = 'p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm space-y-2';
+        fb.innerHTML = `
+          <div class="font-extrabold">❌ Incorrect. Correct answer: ${q.answer}</div>
+          <div class="text-xs text-slate-700">${q.worked}</div>
+          <button onclick="loadNextDrillQuestion()" class="px-4 py-1.5 rounded-lg bg-crimson text-white font-bold text-xs hover:bg-crimson-dark transition">Next Question →</button>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 9. MODE 3: 50-MARK PRELIM / EXAM SIMULATION
+    // =========================================================================
+    function startNewBlockTest() {
+      state.testQuestions = [];
+      document.getElementById('testResultBanner').classList.add('hidden');
+      const activeList = getActiveTopics();
+      for (let i = 0; i < 25; i++) {
+        const topic = activeList[i % activeList.length];
+        const paper = i < 10 ? 'Paper 1 (Non-Calc)' : (i < 20 ? 'Paper 2 (Calc)' : 'A/B Reasoning');
+        state.testQuestions.push(generateQuestion(topic.id, 'ALL', paper));
+      }
+      renderBlockTest();
+    }
+
+    function renderBlockTest() {
+      const container = document.getElementById('testQuestionsContainer');
+      container.innerHTML = state.testQuestions.map((q, idx) => `
+        <div id="tcard-${q.uid}" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-crimson text-white font-extrabold text-xs">Question ${idx + 1}</span>
+              <span class="text-xs font-semibold text-slate-500">${q.topicName}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${paperBadgeClasses(q.paper)}">${q.paper}</span>
+            </div>
+            <span class="text-xs font-extrabold text-crimson-dark bg-gold/40 px-2.5 py-0.5 rounded-full">[2 marks]</span>
+          </div>
+          <div class="text-base text-slate-800 mb-3">${q.prompt}</div>
+          <div class="flex items-center gap-3">
+            <input type="text" id="tinput-${q.uid}" placeholder="${q.placeholder}"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-crimson font-mono text-sm w-56" />
+            <span id="tmark-${q.uid}" class="text-xs font-extrabold"></span>
+          </div>
+          <div id="tsol-${q.uid}" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong>Answer: ${q.answer}</strong> — ${q.worked}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function gradeBlockTest() {
+      let totalMarks = 0;
+      state.testQuestions.forEach(q => {
+        const val = document.getElementById(`tinput-${q.uid}`).value;
+        const ok = checkUserAnswer(q, val);
+        const markEl = document.getElementById(`tmark-${q.uid}`);
+        const cardEl = document.getElementById(`tcard-${q.uid}`);
+        document.getElementById(`tsol-${q.uid}`).classList.remove('hidden');
+
+        if (ok) {
+          totalMarks += 2;
+          markEl.textContent = '✅ 2 / 2 marks';
+          markEl.className = 'text-xs font-extrabold text-emerald-700';
+          cardEl.classList.add('border-emerald-400');
+        } else {
+          markEl.textContent = '❌ 0 / 2 marks';
+          markEl.className = 'text-xs font-extrabold text-crimson';
+          cardEl.classList.add('border-rose-300');
+        }
+      });
+
+      const pct = Math.round((totalMarks / 50) * 100);
+      const grade = pct >= 72 ? 'A' : (pct >= 62 ? 'B' : (pct >= 53 ? 'C' : (pct >= 43 ? 'D' : 'No Award')));
+      document.getElementById('testScoreMarks').textContent = totalMarks;
+      document.getElementById('testScorePct').textContent = pct + '%';
+      document.getElementById('testGradeBand').textContent = grade;
+      document.getElementById('testFeedbackText').textContent =
+        pct >= 72 ? 'Grade A standard! Excellent operational accuracy and real-world problem solving.' :
+        pct >= 53 ? 'Solid pass! Review the worked solutions below to turn C/B marks into an A.' :
+        'Good revision diagnostic! Use My Progress Checklist to target weak areas before re-sitting.';
+
+      const banner = document.getElementById('testResultBanner');
+      banner.classList.remove('hidden');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // =========================================================================
+    // 10. MODE 4: PUPIL SELF-ASSESSMENT CHECKLIST
+    // =========================================================================
+    function setSubtopicConfidence(subtopicId, level) {
+      if (state.checklist[subtopicId] === level) {
+        delete state.checklist[subtopicId];
+      } else {
+        state.checklist[subtopicId] = level;
+      }
+      saveChecklist();
+      renderChecklistView();
+    }
+
+    function practiceFromChecklist(topicId, subtopicId) {
+      if (!state.visibleTopics.includes(topicId)) {
+        state.visibleTopics.push(topicId);
+        saveVisibleTopics();
+      }
+      state.selectedTopic = topicId;
+      state.selectedSubtopic = subtopicId;
+      renderSidebar();
+      updateHeaderBreadcrumbs();
+      switchMode('practice');
+      generateFreshSet();
+    }
+
+    function updateChecklistSummaryCounters() {
+      const onlyActive = document.getElementById('checklistFilterHiddenToggle')?.checked ?? true;
+      const list = onlyActive ? getActiveTopics() : CURRICULUM;
+      let confident = 0, developing = 0, practice = 0, unrated = 0;
+
+      list.forEach(t => {
+        t.subtopics.forEach(s => {
+          const r = state.checklist[s.id];
+          if (r === 'confident') confident++;
+          else if (r === 'developing') developing++;
+          else if (r === 'practice') practice++;
+          else unrated++;
+        });
+      });
+
+      const totalRated = Object.keys(state.checklist).length;
+      const badge = document.getElementById('checklistBadgeCount');
+      if (badge) badge.textContent = totalRated;
+
+      if (document.getElementById('count-confident')) {
+        document.getElementById('count-confident').textContent = confident;
+        document.getElementById('count-developing').textContent = developing;
+        document.getElementById('count-practice').textContent = practice;
+        document.getElementById('count-unrated').textContent = unrated;
+      }
+    }
+
+    function renderChecklistView() {
+      updateChecklistSummaryCounters();
+      const onlyActive = document.getElementById('checklistFilterHiddenToggle')?.checked ?? true;
+      const list = onlyActive ? getActiveTopics() : CURRICULUM;
+      const container = document.getElementById('checklistTopicsContainer');
+
+      container.innerHTML = list.map(topic => {
+        const rows = topic.subtopics.map(sub => {
+          const rating = state.checklist[sub.id] || '';
+          return `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-3 px-4 border-t border-slate-100 hover:bg-slate-50/70 transition">
+              <div class="font-medium text-sm text-slate-800">${sub.name}</div>
+              <div class="flex flex-wrap items-center gap-1.5 no-print">
+                <button onclick="setSubtopicConfidence('${sub.id}', 'confident')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${rating === 'confident' ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs' : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400'}">
+                  🟢 Exam Ready
+                </button>
+                <button onclick="setSubtopicConfidence('${sub.id}', 'developing')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${rating === 'developing' ? 'bg-amber-500 text-white border-amber-500 shadow-2xs' : 'bg-white text-slate-600 border-slate-200 hover:border-amber-400'}">
+                  🟡 Getting There
+                </button>
+                <button onclick="setSubtopicConfidence('${sub.id}', 'practice')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${rating === 'practice' ? 'bg-crimson text-white border-crimson shadow-2xs' : 'bg-white text-slate-600 border-slate-200 hover:border-crimson'}">
+                  🔴 Revision Priority
+                </button>
+                <button onclick="practiceFromChecklist('${topic.id}', '${sub.id}')"
+                  class="ml-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-gold/40 hover:bg-gold text-crimson-dark transition" title="Generate practice questions for this skill">
+                  Practise →
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-break">
+            <div class="px-4 py-3 bg-slate-50 flex items-center justify-between">
+              <div class="flex items-center gap-2 font-extrabold text-sm text-slate-900">
+                <span>${topic.icon}</span>
+                <span>${topic.name}</span>
+                <span class="text-[10px] font-semibold text-slate-400">(${topic.skillArea})</span>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${topic.coveredSoFar ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                ${topic.coveredSoFar ? 'Prelim Covered' : 'Post-Prelim'}
+              </span>
+            </div>
+            <div>${rows}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. VIEW SWITCHING & MOBILE SIDEBAR
+    // =========================================================================
+    function switchMode(mode) {
+      state.mode = mode;
+      ['practice', 'drill', 'test', 'checklist'].forEach(m => {
+        const view = document.getElementById(`view-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        if (m === mode) {
+          view.classList.remove('hidden');
+          tab.className = 'px-3 py-1.5 rounded-lg bg-gold text-crimson-dark font-bold shadow transition flex items-center gap-1.5';
+        } else {
+          view.classList.add('hidden');
+          tab.className = 'px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition flex items-center gap-1.5';
+        }
+      });
+
+      if (mode === 'drill' && !state.drillQuestion) loadNextDrillQuestion();
+      if (mode === 'test' && state.testQuestions.length === 0) startNewBlockTest();
+      if (mode === 'checklist') renderChecklistView();
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.remove('hidden');
+    });
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+    document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+    // =========================================================================
+    // 12. INITIALISE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSidebar();
+      updateHeaderBreadcrumbs();
+      updateChecklistSummaryCounters();
+      generateFreshSet();
+    });
+  </script>
+</body>
+</html>

@@ -78,7 +78,6 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span class="font-bold text-amber-200 tracking-wide">PHS Mathematics Portal</span>
           <nav class="flex flex-wrap items-center gap-1 font-semibold">
-          <nav class="flex flex-wrap items-center gap-1 font-semibold">
             <a href="index.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Home</a>
             <a href="bge.html" class="px-2.5 py-1 rounded-md bg-gold text-crimson-dark font-extrabold shadow-xs">BGE (S1–S3)</a>
             <a href="senior.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Senior (S4–S6)</a>
@@ -1381,12 +1380,12 @@
         const checked = state.visibleTopics.includes(t.id);
         const isCovered = COVERED_TOPIC_IDS.includes(t.id);
         return `
-          <label class="flex items-center justify-between gap-2 p-1.5 rounded-lg hover:bg-white cursor-pointer border border-transparent hover:border-slate-200">
-            <span class="flex items-center gap-1.5 truncate text-slate-700 font-medium">
-              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSingleTopicVisibility('${t.id}')" class="rounded text-crimson focus:ring-crimson">
-              <span class="truncate">${t.icon} ${t.name}</span>
+          <label class="flex items-start justify-between gap-2 p-1.5 rounded-lg hover:bg-white cursor-pointer border border-transparent hover:border-slate-200">
+            <span class="flex items-start gap-1.5 min-w-0 text-slate-700 font-medium">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSingleTopicVisibility('${t.id}')" class="rounded text-crimson focus:ring-crimson mt-0.5 shrink-0">
+              <span class="leading-snug break-words">${t.icon} ${t.name}</span>
             </span>
-            <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded shrink-0 ${isCovered ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-200 text-slate-600'}">
+            <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded shrink-0 mt-0.5 ${isCovered ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-200 text-slate-600'}">
               ${isCovered ? 'Covered' : 'Upcoming'}
             </span>
           </label>
@@ -1447,8 +1446,8 @@
           const isSubActive = isTopicActive && state.selectedSubtopic === sub.id;
           return `
             <button onclick="selectTopic('${topic.id}', '${sub.id}')"
-              class="w-full text-left pl-8 pr-2.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center justify-between ${isSubActive ? 'bg-gold text-crimson-dark font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-crimson'}">
-              <span class="truncate">${sub.name}</span>
+              class="w-full text-left pl-8 pr-2.5 py-1.5 rounded-lg text-xs font-medium leading-snug transition flex items-start justify-between ${isSubActive ? 'bg-gold text-crimson-dark font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-crimson'}">
+              <span class="break-words">${sub.name}</span>
             </button>
           `;
         }).join('');
@@ -1456,12 +1455,12 @@
         return `
           <div class="rounded-xl border ${isTopicActive ? 'border-crimson/40 bg-crimson-50/40' : 'border-transparent'}">
             <button onclick="selectTopic('${topic.id}', 'ALL')"
-              class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-between transition ${isTopicActive && state.selectedSubtopic === 'ALL' ? 'bg-crimson text-white shadow-xs' : 'text-slate-800 hover:bg-slate-100'}">
-              <span class="flex items-center gap-2 truncate">
-                <span>${topic.icon}</span>
-                <span class="truncate">${topic.name}</span>
+              class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-start justify-between gap-2 transition ${isTopicActive && state.selectedSubtopic === 'ALL' ? 'bg-crimson text-white shadow-xs' : 'text-slate-800 hover:bg-slate-100'}">
+              <span class="flex items-start gap-2 min-w-0">
+                <span class="shrink-0">${topic.icon}</span>
+                <span class="leading-snug break-words">${topic.name}</span>
               </span>
-              <span class="text-[10px] font-mono opacity-75 ml-1">${topic.code}</span>
+              <span class="text-[10px] font-mono opacity-75 ml-1 shrink-0 mt-0.5">${topic.code}</span>
             </button>
             <div class="${isTopicActive ? 'block' : 'hidden'} py-1 pr-1 space-y-0.5">
               ${subHtml}

@@ -505,8 +505,7 @@
         subtopics: [
           { id: 'ang_line_point_vert', name: 'Supplementary, Complementary & Vertically Opposite Angles' },
           { id: 'ang_triangles_quads', name: 'Angles in Triangles (Isosceles) & Quadrilaterals' },
-          { id: 'ang_parallel_lines', name: 'Angles in Parallel Lines (Alternate & Corresponding)' },
-          { id: 'ang_bearings_scale', name: 'Bearings & Scale Drawings' }
+          { id: 'ang_parallel_lines', name: 'Angles in Parallel Lines (Alternate & Corresponding)' }
         ]
       },
       {
@@ -645,7 +644,7 @@
 
     function buildCoordinateSVG(points) {
       const size = 260;
-      const pad = 28;
+      const pad = 26;
       const step = (size - 2 * pad) / 10;
       const toSvgX = (x) => pad + (x + 5) * step;
       const toSvgY = (y) => pad + (5 - y) * step;
@@ -680,167 +679,13 @@
       });
 
       return `
-        <div class="my-2.5 max-w-full overflow-hidden inline-block bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
-          <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="block max-w-full h-auto">
+        <div class="my-2 inline-block bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
+          <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="max-w-full h-auto">
             ${gridLines}
             ${axisLabels}
             <text x="${size - pad + 9}" y="${toSvgY(0) + 4}" font-size="11" font-weight="700" fill="#990000">x</text>
             <text x="${toSvgX(0) + 6}" y="${pad - 7}" font-size="11" font-weight="700" fill="#990000">y</text>
             ${pointMarkers}
-          </svg>
-        </div>
-      `;
-    }
-
-    function buildBearingSVG(bearingDeg, fromLabel = 'A', toLabel = 'B', givenAngle = null, isAntiClockwise = false) {
-      const size = 250;
-      const cx = 125;
-      const cy = 128;
-      const rNorth = 74;
-      const rRay = 74;
-      const rad = (bearingDeg - 90) * Math.PI / 180;
-      const bx = cx + rRay * Math.cos(rad);
-      const by = cy + rRay * Math.sin(rad);
-
-      const ar = 27;
-      let arcPath = '';
-      let labelAngleDeg = 0;
-
-      if (isAntiClockwise && givenAngle !== null) {
-        const startRad = -Math.PI / 2;
-        const endRad = (-90 - givenAngle) * Math.PI / 180;
-        const sx = cx + ar * Math.cos(startRad);
-        const sy = cy + ar * Math.sin(startRad);
-        const ex = cx + ar * Math.cos(endRad);
-        const ey = cy + ar * Math.sin(endRad);
-        const largeArc = givenAngle > 180 ? 1 : 0;
-        arcPath = `<path d="M ${sx} ${sy} A ${ar} ${ar} 0 ${largeArc} 0 ${ex} ${ey}" fill="rgba(234,185,50,0.22)" stroke="#C99A18" stroke-width="2" />`;
-        labelAngleDeg = -90 - givenAngle / 2;
-      } else {
-        const displayDeg = givenAngle !== null ? givenAngle : bearingDeg;
-        const startRad = -Math.PI / 2;
-        const endRad = (displayDeg - 90) * Math.PI / 180;
-        const sx = cx + ar * Math.cos(startRad);
-        const sy = cy + ar * Math.sin(startRad);
-        const ex = cx + ar * Math.cos(endRad);
-        const ey = cy + ar * Math.sin(endRad);
-        const largeArc = displayDeg > 180 ? 1 : 0;
-        arcPath = `<path d="M ${sx} ${sy} A ${ar} ${ar} 0 ${largeArc} 1 ${ex} ${ey}" fill="rgba(234,185,50,0.25)" stroke="#C99A18" stroke-width="2" />`;
-        labelAngleDeg = -90 + displayDeg / 2;
-      }
-
-      const labelRad = labelAngleDeg * Math.PI / 180;
-      const lx = cx + (ar + 19) * Math.cos(labelRad);
-      const ly = cy + (ar + 19) * Math.sin(labelRad);
-      const shownAngle = givenAngle !== null ? `${givenAngle}°` : '?';
-
-      const fromOffX = bearingDeg > 180 ? 12 : -15;
-      const toOffX = bx >= cx ? 11 : -15;
-      const toOffY = by >= cy ? 14 : -8;
-
-      return `
-        <div class="my-2.5 max-w-full overflow-hidden inline-block bg-white p-2.5 rounded-xl border border-slate-200 shadow-xs">
-          <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="block max-w-full h-auto">
-            <!-- Subtle compass crosshairs -->
-            <line x1="${cx - 68}" y1="${cy}" x2="${cx + 68}" y2="${cy}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" />
-            <line x1="${cx}" y1="${cy + 68}" x2="${cx}" y2="${cy - rNorth}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" />
-            <!-- Angle Sector -->
-            ${arcPath}
-            <!-- North Line -->
-            <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - rNorth}" stroke="#990000" stroke-width="2.2" />
-            <polygon points="${cx - 4},${cy - rNorth + 6} ${cx},${cy - rNorth - 3} ${cx + 4},${cy - rNorth + 6}" fill="#990000" />
-            <text x="${cx}" y="${cy - rNorth - 9}" font-size="12" font-weight="800" font-family="Inter, sans-serif" fill="#990000" text-anchor="middle">N</text>
-            <!-- Bearing Ray -->
-            <line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="#1E293B" stroke-width="2.2" />
-            <!-- Points -->
-            <circle cx="${cx}" cy="${cy}" r="4.5" fill="#990000" />
-            <text x="${cx + fromOffX}" y="${cy + 14}" font-size="12" font-weight="800" font-family="Inter, sans-serif" fill="#1E293B">${fromLabel}</text>
-            <circle cx="${bx}" cy="${by}" r="4.5" fill="#EAB932" stroke="#990000" stroke-width="2" />
-            <text x="${bx + toOffX}" y="${by + toOffY}" font-size="12" font-weight="800" font-family="Inter, sans-serif" fill="#990000">${toLabel}</text>
-            <!-- Angle Text -->
-            <text x="${lx}" y="${ly + 4}" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#785600" text-anchor="middle">${shownAngle}</text>
-          </svg>
-        </div>
-      `;
-    }
-
-    function buildBackBearingSVG(fwdDeg) {
-      const len = 100;
-      const rNorth = 54;
-      const rad = (fwdDeg - 90) * Math.PI / 180;
-      const dx = len * Math.cos(rad);
-      const dy = len * Math.sin(rad);
-
-      // Compute exact bounding box of all geometry + North arrows + labels so nothing ever clips
-      const minX = Math.min(0, dx) - 34;
-      const maxX = Math.max(0, dx) + 38;
-      const minY = Math.min(0, dy) - rNorth - 24;
-      const maxY = Math.max(0, dy) + 28;
-
-      const w = Math.round(maxX - minX);
-      const h = Math.round(maxY - minY);
-      const ax = -minX;
-      const ay = -minY;
-      const bx = ax + dx;
-      const by = ay + dy;
-
-      const ar = 22;
-      const sRad = -Math.PI / 2;
-      const eRad = (fwdDeg - 90) * Math.PI / 180;
-      const sx = ax + ar * Math.cos(sRad);
-      const sy = ay + ar * Math.sin(sRad);
-      const ex = ax + ar * Math.cos(eRad);
-      const ey = ay + ar * Math.sin(eRad);
-      const largeA = fwdDeg > 180 ? 1 : 0;
-      const lRad = (-90 + fwdDeg / 2) * Math.PI / 180;
-      const lx = ax + (ar + 16) * Math.cos(lRad);
-      const ly = ay + (ar + 16) * Math.sin(lRad);
-
-      return `
-        <div class="my-2.5 max-w-full overflow-hidden inline-block bg-white p-2.5 rounded-xl border border-slate-200 shadow-xs">
-          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="block max-w-full h-auto">
-            <!-- Forward Bearing Arc at A -->
-            <path d="M ${sx} ${sy} A ${ar} ${ar} 0 ${largeA} 1 ${ex} ${ey}" fill="rgba(234,185,50,0.28)" stroke="#C99A18" stroke-width="2" />
-            <!-- Line AB -->
-            <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#1E293B" stroke-width="2.2" />
-            <!-- North Line at A -->
-            <line x1="${ax}" y1="${ay}" x2="${ax}" y2="${ay - rNorth}" stroke="#990000" stroke-width="2" />
-            <polygon points="${ax - 3.5},${ay - rNorth + 5} ${ax},${ay - rNorth - 3} ${ax + 3.5},${ay - rNorth + 5}" fill="#990000" />
-            <text x="${ax}" y="${ay - rNorth - 7}" font-size="11" font-weight="800" fill="#990000" text-anchor="middle">N</text>
-            <!-- North Line at B -->
-            <line x1="${bx}" y1="${by}" x2="${bx}" y2="${by - rNorth}" stroke="#990000" stroke-width="2" />
-            <polygon points="${bx - 3.5},${by - rNorth + 5} ${bx},${by - rNorth - 3} ${bx + 3.5},${by - rNorth + 5}" fill="#990000" />
-            <text x="${bx}" y="${by - rNorth - 7}" font-size="11" font-weight="800" fill="#990000" text-anchor="middle">N</text>
-            <!-- Points A and B -->
-            <circle cx="${ax}" cy="${ay}" r="4.5" fill="#990000" />
-            <text x="${ax - 14}" y="${ay + 14}" font-size="12" font-weight="800" fill="#1E293B">A</text>
-            <circle cx="${bx}" cy="${by}" r="4.5" fill="#EAB932" stroke="#990000" stroke-width="2" />
-            <text x="${bx + 9}" y="${by + 12}" font-size="12" font-weight="800" fill="#990000">B</text>
-            <!-- Forward Angle Label -->
-            <text x="${lx}" y="${ly + 4}" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#785600" text-anchor="middle">${String(fwdDeg).padStart(3, '0')}°</text>
-          </svg>
-        </div>
-      `;
-    }
-
-    function buildScaleMapSVG(cmVal, scaleText, placeA = 'Portree', placeB = 'Broadford') {
-      const w = 300;
-      const h = 115;
-      const x1 = 48;
-      const x2 = 252;
-      const y = 56;
-      return `
-        <div class="my-2.5 max-w-full overflow-hidden inline-block bg-white p-2.5 rounded-xl border border-slate-200 shadow-xs">
-          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="block max-w-full h-auto">
-            <rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.2" />
-            <text x="${w / 2}" y="23" font-size="10.5" font-weight="700" font-family="Inter, sans-serif" fill="#785600" text-anchor="middle">Scale: ${scaleText} (Not drawn to actual size)</text>
-            <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#990000" stroke-width="2.5" stroke-dasharray="5,3" />
-            <circle cx="${x1}" cy="${y}" r="5" fill="#990000" />
-            <circle cx="${x2}" cy="${y}" r="5" fill="#EAB932" stroke="#990000" stroke-width="2" />
-            <text x="${x1}" y="${y + 18}" font-size="11" font-weight="800" fill="#1E293B" text-anchor="middle">${placeA}</text>
-            <text x="${x2}" y="${y + 18}" font-size="11" font-weight="800" fill="#1E293B" text-anchor="middle">${placeB}</text>
-            <rect x="${(x1 + x2) / 2 - 30}" y="${y - 11}" width="60" height="20" rx="5" fill="#FFFFFF" stroke="#CBD5E1" />
-            <text x="${(x1 + x2) / 2}" y="${y + 3}" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="middle">${cmVal} cm</text>
           </svg>
         </div>
       `;
@@ -887,7 +732,7 @@
           prompt: `Round <strong>${raw.toFixed(4)}</strong> to <strong>${dp} decimal place${dp > 1 ? 's' : ''}</strong>.`,
           answer: ans,
           acceptable: [ans, String(Number(ans))],
-          placeholder: `Format: ${dp} d.p.`, 
+          placeholder: `e.g. ${ans}`,
           hint: `Look at digit number ${dp + 1} after the decimal point: 5 or more rounds up.`,
           worked: `Checking the ${dp + 1}${dp === 1 ? 'nd' : dp === 2 ? 'rd' : 'th'} decimal digit, ${raw.toFixed(4)} rounds to <strong>${ans}</strong>.`
         };
@@ -1131,7 +976,7 @@
             prompt: `Simplify using laws of indices (write using ^ for power): <strong>${base}<sup>${m}</sup> × ${base}<sup>${n}</sup></strong>`,
             answer: `${base}^${ansPow}`,
             acceptable: [`${base}^${ansPow}`],
-            placeholder: `e.g. ${base}^n`, 
+            placeholder: `e.g. ${base}^${ansPow}`,
             hint: 'When multiplying terms with the same base, ADD the powers.',
             worked: `${base}<sup>${m}</sup> × ${base}<sup>${n}</sup> = ${base}<sup>${m}+${n}</sup> = <strong>${base}<sup>${ansPow}</sup></strong> (${base}^${ansPow}).`
           };
@@ -1141,7 +986,7 @@
             prompt: `Simplify using laws of indices (write using ^ for power): <strong>${base}<sup>${m}</sup> ÷ ${base}<sup>${n}</sup></strong>`,
             answer: `${base}^${ansPow}`,
             acceptable: [`${base}^${ansPow}`, ansPow === 1 ? base : `${base}^${ansPow}`],
-            placeholder: `e.g. ${base}^n`, 
+            placeholder: `e.g. ${base}^${ansPow}`,
             hint: 'When dividing terms with the same base, SUBTRACT the powers.',
             worked: `${base}<sup>${m}</sup> ÷ ${base}<sup>${n}</sup> = ${base}<sup>${m}−${n}</sup> = <strong>${base}<sup>${ansPow}</sup></strong> (${base}^${ansPow}).`
           };
@@ -1669,122 +1514,10 @@
           prompt: `Two parallel lines are cut by a transversal, forming a pair of <strong>alternate (Z-shape) angles</strong>. If one angle is <strong>${a}°</strong>, what is the size of the alternate angle?`,
           answer: `${a}°`,
           acceptable: [`${a}°`, String(a)],
-          placeholder: 'e.g. 90°', 
+          placeholder: `e.g. ${a}`,
           hint: 'Alternate angles between parallel lines are equal.',
           worked: `Alternate angles are equal, so the angle is <strong>${a}°</strong>.`
         };
-      }
-
-      if (subId === 'ang_bearings_scale') {
-        const pad3 = (deg) => String(deg).padStart(3, '0');
-        if (bge === 'Second Level') {
-          if (Math.random() < 0.55) {
-            const compass = [
-              { dir: 'North-East (NE)', deg: 45 },
-              { dir: 'East (E)', deg: 90 },
-              { dir: 'South-East (SE)', deg: 135 },
-              { dir: 'South (S)', deg: 180 },
-              { dir: 'South-West (SW)', deg: 225 },
-              { dir: 'West (W)', deg: 270 },
-              { dir: 'North-West (NW)', deg: 315 }
-            ];
-            const item = pick(compass);
-            const ans3 = pad3(item.deg);
-            const svg = buildBearingSVG(item.deg, 'A', 'B', item.deg, false);
-            return {
-              prompt: `Write the three-figure bearing of <strong>B from A</strong> (direction <strong>${item.dir}</strong>) shown in the diagram.<br>${svg}`,
-              answer: `${ans3}°`,
-              acceptable: [`${ans3}°`, ans3, `${item.deg}°`, String(item.deg)],
-              placeholder: 'e.g. 045°',
-              hint: 'Measure clockwise from North and always write 3 digits (e.g. 045° or 090°).',
-              worked: `Turning clockwise from North to <strong>${item.dir}</strong> gives a three-figure bearing of <strong>${ans3}°</strong>.`
-            };
-          } else {
-            const scaleKm = pick([2, 4, 5, 10]);
-            const cm = randInt(3, 9);
-            const realKm = cm * scaleKm;
-            const svg = buildScaleMapSVG(cm, `1 cm = ${scaleKm} km`, 'Town A', 'Town B');
-            return {
-              prompt: `Use the map scale below to calculate the actual distance between <strong>Town A</strong> and <strong>Town B</strong>.<br>${svg}`,
-              answer: `${realKm} km`,
-              acceptable: [`${realKm} km`, `${realKm}km`, String(realKm)],
-              placeholder: 'e.g. 15 km', 
-              hint: `Multiply the map measurement (${cm} cm) by ${scaleKm} km.`,
-              worked: `${cm} × ${scaleKm} km = <strong>${realKm} km</strong>.`
-            };
-          }
-        } else if (bge === 'Third Level') {
-          const variant = randInt(1, 3);
-          if (variant === 1) {
-            const bearing = randInt(22, 95);
-            const ans3 = pad3(bearing);
-            const svg = buildBearingSVG(bearing, 'P', 'Q', bearing, false);
-            return {
-              prompt: `Write the <strong>three-figure bearing</strong> of <strong>Q from P</strong> shown in the diagram.<br>${svg}`,
-              answer: `${ans3}°`,
-              acceptable: [`${ans3}°`, ans3, `${bearing}°`, String(bearing)],
-              placeholder: 'e.g. 045°', 
-              hint: 'Three-figure bearings always use 3 digits, so include a leading zero if less than 100°.',
-              worked: `${bearing}° clockwise from North is written with three digits as <strong>${ans3}°</strong>.`
-            };
-          } else if (variant === 2) {
-            const anti = randInt(30, 145);
-            const b = 360 - anti;
-            const b3 = pad3(b);
-            const svg = buildBearingSVG(b, 'A', 'B', anti, true);
-            return {
-              prompt: `Calculate the <strong>three-figure bearing</strong> of <strong>B from A</strong> using the angle shown in the diagram.<br>${svg}`,
-              answer: `${b3}°`,
-              acceptable: [`${b3}°`, b3, String(b)],
-              placeholder: 'e.g. 240°', 
-              hint: 'Bearings are measured clockwise from North, so subtract the anti-clockwise angle from 360°.',
-              worked: `360° − ${anti}° = <strong>${b3}°</strong>.`
-            };
-          } else {
-            const scaleM = pick([25, 50, 100, 200, 250]);
-            const realM = scaleM * randInt(4, 12);
-            const cm = realM / scaleM;
-            return {
-              prompt: `A scale drawing of a school playing field uses a scale of <strong>1 cm : ${scaleM} m</strong>. A running track is actually <strong>${realM} m</strong> long. How long should the line be on the scale drawing (in cm)?`,
-              answer: `${cm} cm`,
-              acceptable: [`${cm} cm`, `${cm}cm`, String(cm)],
-              placeholder: 'e.g. 6 cm', 
-              hint: `Divide the actual distance (${realM} m) by ${scaleM} m.`,
-              worked: `${realM} ÷ ${scaleM} = <strong>${cm} cm</strong>.`
-            };
-          }
-        } else {
-          // Fourth Level: Back Bearings with parallel North lines diagram & Ratio Scales (1 : n)
-          if (Math.random() < 0.65) {
-            const fwd = pick([35, 48, 62, 75, 115, 130, 148]);
-            const back = fwd + 180;
-            const fwd3 = pad3(fwd);
-            const back3 = pad3(back);
-            const svg = buildBackBearingSVG(fwd);
-            return {
-              prompt: `The bearing of <strong>B from A</strong> is <strong>${fwd3}°</strong> as shown. Calculate the <strong>back bearing</strong> (the bearing of <strong>A from B</strong>).<br>${svg}`,
-              answer: `${back3}°`,
-              acceptable: [`${back3}°`, back3, `${back}°`, String(back)],
-              placeholder: 'e.g. 215°', 
-              hint: 'Use parallel North lines: the co-interior angle at B is 180° − ' + fwd + '°, then subtract from 360° (or simply add 180°).',
-              worked: `Since ${fwd3}° < 180°, add 180°: ${fwd3}° + 180° = <strong>${back3}°</strong>.`
-            };
-          } else {
-            const ratioK = pick([20000, 25000, 50000, 100000]);
-            const kmPerCm = ratioK / 100000;
-            const cm = pick([4, 6, 8, 10, 12]);
-            const realKm = roundTo(cm * kmPerCm, 2);
-            const svg = buildScaleMapSVG(cm, `1 : ${ratioK.toLocaleString()}`, 'Summit X', 'Summit Y');
-            return {
-              prompt: `An Ordnance Survey map has a scale of <strong>1 : ${ratioK.toLocaleString()}</strong>. Calculate the real distance in <strong>kilometres (km)</strong> between Summit X and Summit Y.<br>${svg}`,
-              answer: `${realKm} km`,
-              acceptable: [`${realKm} km`, `${realKm}km`, String(realKm)],
-              placeholder: 'e.g. 15 km', 
-              hint: `Multiply ${cm} cm by ${ratioK.toLocaleString()} to get centimetres, then divide by 100,000 to convert to km.`,
-              worked: `${cm} × ${ratioK.toLocaleString()} = ${(cm * ratioK).toLocaleString()} cm = ${(cm * ratioK / 100).toLocaleString()} m = <strong>${realKm} km</strong>.`
-            };
-          }
-        }
       }
 
       // -------------------- TOPIC 10: RATIO & DIRECT PROPORTION --------------------
@@ -1999,12 +1732,12 @@
       box.innerHTML = CURRICULUM.map(t => {
         const checked = state.visibleTopics.includes(t.id);
         return `
-          <label class="flex items-center justify-between gap-2 p-1.5 rounded-lg hover:bg-white cursor-pointer border border-transparent hover:border-slate-200">
-            <span class="flex items-center gap-1.5 truncate text-slate-700 font-medium">
-              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSingleTopicVisibility('${t.id}')" class="rounded text-crimson focus:ring-crimson">
-              <span class="truncate">${t.icon} ${t.name}</span>
+          <label class="flex items-start justify-between gap-2 p-1.5 rounded-lg hover:bg-white cursor-pointer border border-transparent hover:border-slate-200">
+            <span class="flex items-start gap-1.5 min-w-0 text-slate-700 font-medium">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSingleTopicVisibility('${t.id}')" class="rounded text-crimson focus:ring-crimson mt-0.5 shrink-0">
+              <span class="leading-snug break-words">${t.icon} ${t.name}</span>
             </span>
-            ${t.coveredSoFar ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0">Covered</span>' : ''}
+            ${t.coveredSoFar ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">Covered</span>' : ''}
           </label>
         `;
       }).join('');
@@ -2063,8 +1796,8 @@
           const isSubActive = isTopicActive && state.selectedSubtopic === sub.id;
           return `
             <button onclick="selectTopic('${topic.id}', '${sub.id}')"
-              class="w-full text-left pl-8 pr-2.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center justify-between ${isSubActive ? 'bg-gold text-crimson-dark font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-crimson'}">
-              <span class="truncate">${sub.name}</span>
+              class="w-full text-left pl-8 pr-2.5 py-1.5 rounded-lg text-xs font-medium leading-snug transition flex items-start justify-between ${isSubActive ? 'bg-gold text-crimson-dark font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-crimson'}">
+              <span class="break-words">${sub.name}</span>
             </button>
           `;
         }).join('');
@@ -2072,12 +1805,12 @@
         return `
           <div class="rounded-xl border ${isTopicActive ? 'border-crimson/40 bg-crimson-50/40' : 'border-transparent'}">
             <button onclick="selectTopic('${topic.id}', 'ALL')"
-              class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-between transition ${isTopicActive && state.selectedSubtopic === 'ALL' ? 'bg-crimson text-white shadow-xs' : 'text-slate-800 hover:bg-slate-100'}">
-              <span class="flex items-center gap-2 truncate">
-                <span>${topic.icon}</span>
-                <span class="truncate">${topic.name}</span>
+              class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-start justify-between gap-2 transition ${isTopicActive && state.selectedSubtopic === 'ALL' ? 'bg-crimson text-white shadow-xs' : 'text-slate-800 hover:bg-slate-100'}">
+              <span class="flex items-start gap-2 min-w-0">
+                <span class="shrink-0">${topic.icon}</span>
+                <span class="leading-snug break-words">${topic.name}</span>
               </span>
-              <span class="text-[10px] font-mono opacity-75 ml-1">${topic.code}</span>
+              <span class="text-[10px] font-mono opacity-75 ml-1 shrink-0 mt-0.5">${topic.code}</span>
             </button>
             <div class="${isTopicActive ? 'block' : 'hidden'} py-1 pr-1 space-y-0.5">
               ${subHtml}

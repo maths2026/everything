@@ -1619,12 +1619,12 @@
       box.innerHTML = CURRICULUM.map(t => {
         const checked = state.visibleTopics.includes(t.id);
         return `
-          <label class="flex items-center justify-between gap-2 p-1.5 rounded-lg hover:bg-white cursor-pointer">
-            <span class="flex items-center gap-2 truncate">
-              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSingleTopic('${t.id}')" class="accent-crimson rounded" />
-              <span class="truncate font-medium text-slate-700">${t.code}: ${t.name}</span>
+          <label class="flex items-start justify-between gap-2 p-1.5 rounded-lg hover:bg-white cursor-pointer">
+            <span class="flex items-start gap-2 min-w-0">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSingleTopic('${t.id}')" class="accent-crimson rounded mt-0.5 shrink-0" />
+              <span class="font-medium text-slate-700 leading-snug break-words">${t.code}: ${t.name}</span>
             </span>
-            ${t.coveredSoFar ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold shrink-0">Prelim</span>' : '<span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-bold shrink-0">Post</span>'}
+            ${t.coveredSoFar ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold shrink-0 mt-0.5">Prelim</span>' : '<span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-bold shrink-0 mt-0.5">Post</span>'}
           </label>`;
       }).join('');
     }
@@ -1649,12 +1649,12 @@
         const isSel = state.selectedTopic === t.id;
         return `
           <div class="rounded-xl border ${isSel ? 'border-crimson bg-crimson-50/40' : 'border-slate-200 bg-white'} overflow-hidden">
-            <button onclick="selectTopic('${t.id}', 'ALL')" class="w-full text-left px-3 py-2 text-xs font-bold flex items-center justify-between gap-2 ${isSel ? 'text-crimson-dark' : 'text-slate-800 hover:bg-slate-50'}">
-              <span class="truncate">${t.icon} ${t.code}: ${t.name}</span>
+            <button onclick="selectTopic('${t.id}', 'ALL')" class="w-full text-left px-3 py-2 text-xs font-bold flex items-start justify-between gap-2 ${isSel ? 'text-crimson-dark' : 'text-slate-800 hover:bg-slate-50'}">
+              <span class="leading-snug break-words">${t.icon} ${t.code}: ${t.name}</span>
             </button>
             <div class="px-2 pb-2 space-y-1">
               ${t.subtopics.map(sub => `
-                <button onclick="selectTopic('${t.id}', '${sub.id}')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition ${state.selectedSubtopic === sub.id ? 'bg-gold text-crimson-dark font-bold' : 'text-slate-600 hover:bg-slate-100'}">
+                <button onclick="selectTopic('${t.id}', '${sub.id}')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-medium leading-snug transition ${state.selectedSubtopic === sub.id ? 'bg-gold text-crimson-dark font-bold' : 'text-slate-600 hover:bg-slate-100'}">
                   • ${sub.name}
                 </button>`).join('')}
             </div>

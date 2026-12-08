@@ -1467,9 +1467,8 @@
       // -------------------- M1: PYTHAGORAS' THEOREM --------------------
       if (subId === 'n5_pyth_direct' || subId === 'n5_pyth_twostage') {
         if (subId === 'n5_pyth_twostage') {
-          // Two-stage right triangle calculation: find shared diagonal first, then second hypotenuse
-          const a = 6, b = 8; // diag = 10
-          const c = 24; // final hyp = sqrt(10^2 + 24^2) = 26
+          const a = 6, b = 8;
+          const c = 24;
           const svg2 = buildTwoStagePythagorasSVG(a, b, c);
           return {
             prompt: `A rectangular security gate measures <strong>6 m by 8 m</strong>, giving a diagonal brace of length <em>d</em>. A second support beam forms a right angle with this diagonal brace and has length <strong>24 m</strong> as shown. Calculate the length <strong>L</strong> of the longest outer cable.<br>${svg2}`,
@@ -1512,7 +1511,7 @@
 
       if (subId === 'n5_comp_area') {
         const rectL = pick([10, 12, 14]);
-        const rectW = pick([6, 8, 10]); // also diameter of semicircle
+        const rectW = pick([6, 8, 10]);
         const r = rectW / 2;
         const rectArea = rectL * rectW;
         const semiArea = roundTo(0.5 * 3.14 * r * r, 2);
@@ -1599,8 +1598,8 @@
 
       // -------------------- F2: CURRENCY CONVERSION --------------------
       if (subId === 'n5_currency_single' || subId === 'n5_currency_multi') {
-        const rateOut = 1.18; // £1 = €1.18
-        const rateBack = 1.20; // £1 = €1.20 on return
+        const rateOut = 1.18;
+        const rateBack = 1.20;
         const gbpStart = pick([500, 600, 800]);
         const euros = roundTo(gbpStart * rateOut, 2);
         if (subId === 'n5_currency_multi') {
@@ -1645,7 +1644,6 @@
       }
 
       if (subId === 'n5_std_dev' || subId === 'n5_compare_data') {
-        // Clean integer-mean datasets for exact N5 sample standard deviation s = sqrt(sum(x-xbar)^2 / (n-1))
         const sets = [
           { nums: [10, 12, 14, 16, 18], mean: 14, sumSq: 40, sd: 3.16 },
           { nums: [20, 22, 25, 26, 27], mean: 24, sumSq: 34, sd: 2.92 },
@@ -1807,9 +1805,6 @@
 
       // -------------------- T3: CONTAINER PACKING & PRECEDENCE TABLES --------------------
       if (subId === 'n5_container_packing') {
-        // Classic N5 Apps orientation packing: Crate 60x40x30 cm, Boxes 20x15x10 cm
-        // Orientation A: (60/20)*(40/15)*(30/10) = 3 * 2 * 3 = 18
-        // Orientation B: (60/15)*(40/20)*(30/10) = 4 * 2 * 3 = 24
         const svg = buildContainerPackingSVG();
         return {
           prompt: `Small cartons measuring <strong>20 cm × 15 cm × 10 cm</strong> are packed into a shipping crate measuring <strong>60 cm × 40 cm × 30 cm</strong> as shown. All cartons must be packed the same way up. What is the <strong>maximum number</strong> of cartons that can fit inside one crate?<br>${svg}`,
@@ -1918,12 +1913,12 @@
       box.innerHTML = CURRICULUM.map(t => {
         const checked = state.visibleTopics.includes(t.id);
         return `
-          <label class="flex items-center justify-between gap-2 p-1.5 rounded-lg hover:bg-white cursor-pointer border border-transparent hover:border-slate-200">
-            <span class="flex items-center gap-1.5 truncate text-slate-700 font-medium">
-              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSingleTopicVisibility('${t.id}')" class="rounded text-crimson focus:ring-crimson">
-              <span class="truncate">${t.icon} ${t.name}</span>
+          <label class="flex items-start justify-between gap-2 p-1.5 rounded-lg hover:bg-white cursor-pointer border border-transparent hover:border-slate-200">
+            <span class="flex items-start gap-1.5 min-w-0 text-slate-700 font-medium">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSingleTopicVisibility('${t.id}')" class="rounded text-crimson focus:ring-crimson mt-0.5 shrink-0">
+              <span class="leading-snug break-words">${t.icon} ${t.name}</span>
             </span>
-            ${t.coveredSoFar ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0">Prelim</span>' : ''}
+            ${t.coveredSoFar ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0 mt-0.5">Prelim</span>' : ''}
           </label>
         `;
       }).join('');
@@ -1982,8 +1977,8 @@
           const isSubActive = isTopicActive && state.selectedSubtopic === sub.id;
           return `
             <button onclick="selectTopic('${topic.id}', '${sub.id}')"
-              class="w-full text-left pl-8 pr-2.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center justify-between ${isSubActive ? 'bg-gold text-crimson-dark font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-crimson'}">
-              <span class="truncate">${sub.name}</span>
+              class="w-full text-left pl-8 pr-2.5 py-1.5 rounded-lg text-xs font-medium leading-snug transition flex items-start justify-between ${isSubActive ? 'bg-gold text-crimson-dark font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-crimson'}">
+              <span class="break-words">${sub.name}</span>
             </button>
           `;
         }).join('');
@@ -1991,12 +1986,12 @@
         return `
           <div class="rounded-xl border ${isTopicActive ? 'border-crimson/40 bg-crimson-50/40' : 'border-transparent'}">
             <button onclick="selectTopic('${topic.id}', 'ALL')"
-              class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-between transition ${isTopicActive && state.selectedSubtopic === 'ALL' ? 'bg-crimson text-white shadow-xs' : 'text-slate-800 hover:bg-slate-100'}">
-              <span class="flex items-center gap-2 truncate">
-                <span>${topic.icon}</span>
-                <span class="truncate">${topic.name}</span>
+              class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-start justify-between gap-2 transition ${isTopicActive && state.selectedSubtopic === 'ALL' ? 'bg-crimson text-white shadow-xs' : 'text-slate-800 hover:bg-slate-100'}">
+              <span class="flex items-start gap-2 min-w-0">
+                <span class="shrink-0">${topic.icon}</span>
+                <span class="leading-snug break-words">${topic.name}</span>
               </span>
-              <span class="text-[10px] font-mono opacity-75 ml-1">${topic.code}</span>
+              <span class="text-[10px] font-mono opacity-75 ml-1 shrink-0 mt-0.5">${topic.code}</span>
             </button>
             <div class="${isTopicActive ? 'block' : 'hidden'} py-1 pr-1 space-y-0.5">
               ${subHtml}

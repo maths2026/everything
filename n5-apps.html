@@ -453,7 +453,7 @@
 
   <!-- PERSISTENT FOOTER -->
   <footer class="app-footer">
-    PHS | acamapps 2026 | v1.0
+    PHS | acamapps 2026 | v1.1
   </footer>
 
   <!-- JAVASCRIPT CURRICULUM & PROCEDURAL QUESTION ENGINE -->
@@ -722,6 +722,7 @@
       batchSize: 5,
       questions: [],
       drillQuestion: null,
+      recentDrillFingerprints: [],
       testQuestions: [],
       stats: {
         solved: 0,
@@ -1131,28 +1132,28 @@
       `;
     }
 
-    function buildContainerPackingSVG() {
+    function buildContainerPackingSVG(crateL, crateW, crateH, boxL, boxW, boxH) {
       const w = 380;
       const h = 165;
       return `
         <div class="q-diagram-box">
-          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Shipping crate 60 cm by 40 cm by 30 cm and small carton 20 cm by 15 cm by 10 cm">
+          <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Shipping crate ${crateL} cm by ${crateW} cm by ${crateH} cm and small carton ${boxL} cm by ${boxW} cm by ${boxH} cm">
             <!-- Shipping Crate (left) -->
             <polygon points="34,58 144,58 176,34 66,34" fill="rgba(234,185,50,0.18)" stroke="#1E293B" stroke-width="1.8" />
             <rect x="34" y="58" width="110" height="72" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8" />
             <polygon points="144,58 176,34 176,106 144,130" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.8" />
-            <text x="89" y="146" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="middle">60 cm</text>
-            <text x="172" y="128" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="start">40 cm</text>
-            <text x="28" y="98" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="end">30 cm</text>
+            <text x="89" y="146" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="middle">${crateL} cm</text>
+            <text x="172" y="128" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="start">${crateW} cm</text>
+            <text x="28" y="98" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#1E293B" text-anchor="end">${crateH} cm</text>
             <text x="105" y="22" font-size="10.5" font-weight="800" fill="#1E293B" text-anchor="middle">Shipping Crate</text>
 
             <!-- Small Carton (right) -->
             <polygon points="256,84 312,84 330,70 274,70" fill="rgba(153,0,0,0.14)" stroke="#990000" stroke-width="1.8" />
             <rect x="256" y="84" width="56" height="38" fill="rgba(153,0,0,0.06)" stroke="#990000" stroke-width="1.8" />
             <polygon points="312,84 330,70 330,108 312,122" fill="rgba(153,0,0,0.10)" stroke="#990000" stroke-width="1.8" />
-            <text x="284" y="138" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="middle">20 cm</text>
-            <text x="334" y="122" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="start">15 cm</text>
-            <text x="250" y="107" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="end">10 cm</text>
+            <text x="284" y="138" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="middle">${boxL} cm</text>
+            <text x="334" y="122" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="start">${boxW} cm</text>
+            <text x="250" y="107" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#990000" text-anchor="end">${boxH} cm</text>
             <text x="294" y="56" font-size="10.5" font-weight="800" fill="#990000" text-anchor="middle">Small Carton</text>
           </svg>
         </div>
@@ -1200,27 +1201,52 @@
       return pick(['Paper 1 (Non-Calc)', 'Paper 2 (Calc)', 'Paper 2 (Calc)', 'A/B Reasoning']);
     }
 
-    function generateQuestion(topicId = 'ALL', subtopicId = 'ALL', requestedPaper = 'ALL') {
-      const paper = chooseEffectivePaper(requestedPaper);
-      const activeList = getActiveTopics();
-      let topicObj = topicId === 'ALL'
-        ? pick(activeList)
-        : (CURRICULUM.find(t => t.id === topicId) || pick(activeList));
-      let subObj = subtopicId === 'ALL'
-        ? pick(topicObj.subtopics)
-        : topicObj.subtopics.find(s => s.id === subtopicId) || pick(topicObj.subtopics);
+    function getQuestionFingerprint(qObj) {
+      return String(qObj.prompt || '')
+        .replace(/<svg[\s\S]*?<\/svg>/gi, '[svg]')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+    }
 
-      const qData = buildQuestionBySubtopic(topicObj.id, subObj.id, paper);
+    function generateQuestion(topicId = 'ALL', subtopicId = 'ALL', requestedPaper = 'ALL', existingFingerprints = null) {
+      const MAX_ATTEMPTS = 35;
+      let candidate = null;
 
-      return {
-        uid: 'q_' + Math.random().toString(36).slice(2, 10),
-        topicId: topicObj.id,
-        topicName: topicObj.name,
-        subtopicId: subObj.id,
-        subtopicName: subObj.name,
-        paper,
-        ...qData
-      };
+      for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+        const paper = chooseEffectivePaper(requestedPaper);
+        const activeList = getActiveTopics();
+        const topicObj = topicId === 'ALL'
+          ? pick(activeList)
+          : (CURRICULUM.find(t => t.id === topicId) || pick(activeList));
+        const subObj = subtopicId === 'ALL'
+          ? pick(topicObj.subtopics)
+          : topicObj.subtopics.find(s => s.id === subtopicId) || pick(topicObj.subtopics);
+
+        const qData = buildQuestionBySubtopic(topicObj.id, subObj.id, paper);
+        candidate = {
+          uid: 'q_' + Math.random().toString(36).slice(2, 10),
+          topicId: topicObj.id,
+          topicName: topicObj.name,
+          subtopicId: subObj.id,
+          subtopicName: subObj.name,
+          paper,
+          ...qData
+        };
+
+        const fp = getQuestionFingerprint(candidate);
+        candidate._fp = fp;
+        if (!existingFingerprints || !existingFingerprints.has(fp)) {
+          if (existingFingerprints) existingFingerprints.add(fp);
+          return candidate;
+        }
+      }
+
+      if (existingFingerprints && candidate && candidate._fp) {
+        existingFingerprints.add(candidate._fp);
+      }
+      return candidate;
     }
 
     function buildQuestionBySubtopic(topicId, subId, paper) {
@@ -1228,7 +1254,7 @@
       if (subId === 'n5_dec_ops') {
         if (paper === 'Paper 1 (Non-Calc)') {
           const a = roundTo(randInt(14, 48) + randInt(12, 88) / 100, 2);
-          const mult = pick([3, 4, 6, 7, 8]);
+          const mult = pick([3, 4, 6, 7, 8, 9]);
           const ans = roundTo(a * mult, 2).toFixed(2);
           return {
             prompt: `[Non-Calculator] A catering supplier orders <strong>${mult} boxes</strong> of ingredients costing <strong>£${a.toFixed(2)}</strong> each. Calculate the total cost.`,
@@ -1240,7 +1266,7 @@
           };
         }
         const a = roundTo(randInt(2, 9) + randInt(15, 95) / 100, 2);
-        const factor = pick([20, 30, 40, 200, 300, 4000]);
+        const factor = pick([20, 30, 40, 60, 70, 200, 300, 400, 2000, 4000]);
         const ans = roundTo(a * factor, 2);
         return {
           prompt: `Calculate: <strong>${a.toFixed(2)} × ${factor.toLocaleString()}</strong>`,
@@ -1281,23 +1307,29 @@
       }
 
       if (subId === 'n5_units_notation') {
-        const ml = pick([1750, 2400, 3250, 4800]);
-        const litres = ml / 1000;
+        const conversions = [
+          { prompt: (v) => `A recipe requires <strong>${v} millilitres (ml)</strong> of stock. Express this volume in <strong>litres (l)</strong>.`, vals: [1250, 1750, 2400, 3250, 4800, 6500], div: 1000, unit: 'l', alt: ['litres'], hint: 'There are 1,000 ml in 1 litre, so divide by 1,000.' },
+          { prompt: (v) => `A parcel weighs <strong>${v} grams (g)</strong>. Express this mass in <strong>kilograms (kg)</strong>.`, vals: [1450, 2300, 2750, 3600, 4250, 5800], div: 1000, unit: 'kg', alt: ['kilograms'], hint: 'There are 1,000 g in 1 kilogram, so divide by 1,000.' },
+          { prompt: (v) => `A timber plank measures <strong>${v} centimetres (cm)</strong> in length. Express this length in <strong>metres (m)</strong>.`, vals: [145, 185, 220, 265, 310, 375], div: 100, unit: 'm', alt: ['metres'], hint: 'There are 100 cm in 1 metre, so divide by 100.' }
+        ];
+        const c = pick(conversions);
+        const raw = pick(c.vals);
+        const ansVal = roundTo(raw / c.div, 3);
         return {
-          prompt: `A recipe requires <strong>${ml} millilitres (ml)</strong> of stock. Express this volume in <strong>litres (l)</strong>.`,
-          answer: `${litres} l`,
-          acceptable: [`${litres} l`, `${litres}l`, `${litres} litres`, String(litres)],
-          placeholder: 'e.g. 2.5 l',
-          hint: 'There are 1,000 ml in 1 litre, so divide by 1,000.',
-          worked: `${ml} ÷ 1,000 = <strong>${litres} l</strong>.`
+          prompt: c.prompt(raw),
+          answer: `${ansVal} ${c.unit}`,
+          acceptable: [`${ansVal} ${c.unit}`, `${ansVal}${c.unit}`, ...c.alt.map(u => `${ansVal} ${u}`), String(ansVal)],
+          placeholder: `e.g. 2.5 ${c.unit}`,
+          hint: c.hint,
+          worked: `${raw} ÷ ${c.div.toLocaleString()} = <strong>${ansVal} ${c.unit}</strong>.`
         };
       }
 
       // -------------------- N2: FRACTIONS & COMPOUND PERCENTAGES --------------------
       if (subId === 'n5_fractions') {
         if (paper === 'Paper 1 (Non-Calc)') {
-          const whole = randInt(2, 5);
-          const den = pick([3, 4, 5, 8]);
+          const whole = randInt(2, 7);
+          const den = pick([3, 4, 5, 6, 8]);
           const num = randInt(1, den - 1);
           const parts = whole * den + num;
           return {
@@ -1310,24 +1342,14 @@
           };
         }
         const pairs = [
-          {
-            a: '2 1/3', b: '1 1/4',
-            aHtml: mixedHTML(2, 1, 3), bHtml: mixedHTML(1, 1, 4),
-            ans: '3 7/12', imp: '43/12',
-            workHtml: `3 + (${fracHTML(4, 12)} + ${fracHTML(3, 12)}) = ${mixedHTML(3, 7, 12)}`
-          },
-          {
-            a: '3 1/2', b: '1 2/5',
-            aHtml: mixedHTML(3, 1, 2), bHtml: mixedHTML(1, 2, 5),
-            ans: '4 9/10', imp: '49/10',
-            workHtml: `4 + (${fracHTML(5, 10)} + ${fracHTML(4, 10)}) = ${mixedHTML(4, 9, 10)}`
-          },
-          {
-            a: '4 3/4', b: '1 1/3',
-            aHtml: mixedHTML(4, 3, 4), bHtml: mixedHTML(1, 1, 3),
-            ans: '3 5/12', imp: '41/12', isSub: true,
-            workHtml: `(4 − 1) + (${fracHTML(9, 12)} − ${fracHTML(4, 12)}) = ${mixedHTML(3, 5, 12)}`
-          }
+          { aHtml: mixedHTML(2, 1, 3), bHtml: mixedHTML(1, 1, 4), ans: '3 7/12', imp: '43/12', workHtml: `3 + (${fracHTML(4, 12)} + ${fracHTML(3, 12)}) = ${mixedHTML(3, 7, 12)}` },
+          { aHtml: mixedHTML(3, 1, 2), bHtml: mixedHTML(1, 2, 5), ans: '4 9/10', imp: '49/10', workHtml: `4 + (${fracHTML(5, 10)} + ${fracHTML(4, 10)}) = ${mixedHTML(4, 9, 10)}` },
+          { aHtml: mixedHTML(4, 3, 4), bHtml: mixedHTML(1, 1, 3), ans: '3 5/12', imp: '41/12', isSub: true, workHtml: `(4 − 1) + (${fracHTML(9, 12)} − ${fracHTML(4, 12)}) = ${mixedHTML(3, 5, 12)}` },
+          { aHtml: mixedHTML(2, 3, 5), bHtml: mixedHTML(1, 1, 2), ans: '4 1/10', imp: '41/10', workHtml: `3 + (${fracHTML(6, 10)} + ${fracHTML(5, 10)}) = ${mixedHTML(4, 1, 10)}` },
+          { aHtml: mixedHTML(5, 2, 3), bHtml: mixedHTML(2, 1, 5), ans: '3 7/15', imp: '52/15', isSub: true, workHtml: `(5 − 2) + (${fracHTML(10, 15)} − ${fracHTML(3, 15)}) = ${mixedHTML(3, 7, 15)}` },
+          { aHtml: mixedHTML(1, 5, 6), bHtml: mixedHTML(2, 1, 4), ans: '4 1/12', imp: '49/12', workHtml: `3 + (${fracHTML(10, 12)} + ${fracHTML(3, 12)}) = ${mixedHTML(4, 1, 12)}` },
+          { aHtml: mixedHTML(6, 4, 5), bHtml: mixedHTML(2, 1, 3), ans: '4 7/15', imp: '67/15', isSub: true, workHtml: `(6 − 2) + (${fracHTML(12, 15)} − ${fracHTML(5, 15)}) = ${mixedHTML(4, 7, 15)}` },
+          { aHtml: mixedHTML(3, 3, 8), bHtml: mixedHTML(1, 1, 4), ans: '4 5/8', imp: '37/8', workHtml: `4 + (${fracHTML(3, 8)} + ${fracHTML(2, 8)}) = ${mixedHTML(4, 5, 8)}` }
         ];
         const item = pick(pairs);
         const op = item.isSub ? '−' : '+';
@@ -1342,8 +1364,8 @@
       }
 
       if (subId === 'n5_fdp_equiv') {
-        const part = pick([18, 21, 27, 34, 42]);
-        const whole = pick([40, 50, 60, 75, 80]);
+        const part = pick([14, 18, 21, 24, 27, 34, 36, 42, 48]);
+        const whole = pick([40, 50, 60, 75, 80, 120]);
         const pct = roundTo((part / whole) * 100, 1);
         return {
           prompt: `During a quality check, <strong>${part} out of ${whole}</strong> components passed inspection on the first run. Express this as a <strong>percentage</strong>.`,
@@ -1357,8 +1379,8 @@
 
       if (subId === 'n5_compound_pct') {
         const isDeprec = Math.random() < 0.45;
-        const principal = pick([2400, 3500, 4800, 6000, 12000]);
-        const rate = pick([2.5, 3, 3.5, 4, 8, 12]);
+        const principal = pick([2400, 3500, 4800, 6000, 8500, 12000, 15000]);
+        const rate = pick([2.5, 3, 3.5, 4, 6, 8, 12]);
         const years = pick([2, 3, 4]);
         const mult = isDeprec ? (1 - rate / 100) : (1 + rate / 100);
         const finalVal = roundTo(principal * Math.pow(mult, years), 2).toFixed(2);
@@ -1378,7 +1400,7 @@
       if (subId === 'n5_ratio_share') {
         const r1 = pick([2, 3, 4]);
         const r2 = pick([5, 7, 9]);
-        const unit = randInt(12, 28);
+        const unit = randInt(12, 32);
         const givenPart = r1 * unit;
         const otherPart = r2 * unit;
         const total = givenPart + otherPart;
@@ -1393,10 +1415,10 @@
       }
 
       if (subId === 'n5_direct_prop') {
-        const q1 = pick([5, 6, 8, 12]);
-        const unitRate = pick([2.40, 3.25, 4.50, 6.20]);
+        const q1 = pick([5, 6, 8, 9, 12]);
+        const unitRate = pick([2.40, 3.25, 4.50, 5.80, 6.20, 7.50]);
         const cost1 = roundTo(q1 * unitRate, 2);
-        const q2 = q1 + pick([4, 7, 9]);
+        const q2 = q1 + pick([3, 4, 6, 7, 9]);
         const cost2 = roundTo(q2 * unitRate, 2).toFixed(2);
         return {
           prompt: `A printer produces <strong>${q1} banners</strong> for <strong>£${cost1.toFixed(2)}</strong>. At the same rate, calculate the cost of <strong>${q2} banners</strong>.`,
@@ -1413,7 +1435,11 @@
           { w1: 4, t1: 15, w2: 6, ans: 10, unit: 'hours' },
           { w1: 6, t1: 12, w2: 9, ans: 8, unit: 'days' },
           { w1: 5, t1: 18, w2: 6, ans: 15, unit: 'hours' },
-          { w1: 8, t1: 9, w2: 12, ans: 6, unit: 'days' }
+          { w1: 8, t1: 9, w2: 12, ans: 6, unit: 'days' },
+          { w1: 3, t1: 20, w2: 5, ans: 12, unit: 'hours' },
+          { w1: 4, t1: 21, w2: 7, ans: 12, unit: 'days' },
+          { w1: 6, t1: 15, w2: 10, ans: 9, unit: 'hours' },
+          { w1: 9, t1: 8, w2: 6, ans: 12, unit: 'days' }
         ];
         const s = pick(scenarios);
         return {
@@ -1429,14 +1455,18 @@
       // -------------------- N4: SPEED, DISTANCE, TIME & TIME ZONES --------------------
       if (subId === 'n5_sdt_calc') {
         const bank = [
-          { d: 162, mins: 135, hrs: 2.25, spd: 72, hStr: '2 hours 15 minutes' },
-          { d: 195, mins: 150, hrs: 2.5, spd: 78, hStr: '2 hours 30 minutes' },
-          { d: 112, mins: 105, hrs: 1.75, spd: 64, hStr: '1 hour 45 minutes' },
-          { d: 204, mins: 180, hrs: 3, spd: 68, hStr: '3 hours' }
+          { d: 162, hrs: 2.25, spd: 72, hStr: '2 hours 15 minutes' },
+          { d: 195, hrs: 2.5, spd: 78, hStr: '2 hours 30 minutes' },
+          { d: 112, hrs: 1.75, spd: 64, hStr: '1 hour 45 minutes' },
+          { d: 204, hrs: 3, spd: 68, hStr: '3 hours' },
+          { d: 147, hrs: 2.25, spd: 65.3, hStr: '2 hours 15 minutes' },
+          { d: 165, hrs: 2.75, spd: 60, hStr: '2 hours 45 minutes' },
+          { d: 99, hrs: 1.5, spd: 66, hStr: '1 hour 30 minutes' },
+          { d: 238, hrs: 3.5, spd: 68, hStr: '3 hours 30 minutes' }
         ];
         const item = pick(bank);
         return {
-          prompt: `A train travels <strong>${item.d} miles</strong> in <strong>${item.hStr}</strong>. Calculate its average speed in <strong>mph</strong>.`,
+          prompt: `A train travels <strong>${item.d} miles</strong> in <strong>${item.hStr}</strong>. Calculate its average speed in <strong>mph</strong> (to 1 decimal place if needed).`,
           answer: `${item.spd} mph`,
           acceptable: [`${item.spd} mph`, `${item.spd}mph`, String(item.spd)],
           placeholder: 'e.g. 65 mph',
@@ -1449,7 +1479,10 @@
         const trips = [
           { from: 'Edinburgh (GMT)', to: 'New York (GMT − 5)', dep: '10:30', durH: 7, durM: 45, arr: '13:15', work: '10:30 + 7h 45m = 18:15 UK time. Subtract 5 hours for New York → 13:15' },
           { from: 'Glasgow (GMT)', to: 'Dubai (GMT + 4)', dep: '13:20', durH: 7, durM: 15, arr: '00:35', work: '13:20 + 7h 15m = 20:35 UK time. Add 4 hours for Dubai → 00:35 (next day)' },
-          { from: 'London (GMT)', to: 'Athens (GMT + 2)', dep: '08:40', durH: 3, durM: 50, arr: '14:30', work: '08:40 + 3h 50m = 12:30 UK time. Add 2 hours for Athens → 14:30' }
+          { from: 'London (GMT)', to: 'Athens (GMT + 2)', dep: '08:40', durH: 3, durM: 50, arr: '14:30', work: '08:40 + 3h 50m = 12:30 UK time. Add 2 hours for Athens → 14:30' },
+          { from: 'Edinburgh (GMT)', to: 'Toronto (GMT − 5)', dep: '11:15', durH: 7, durM: 30, arr: '13:45', work: '11:15 + 7h 30m = 18:45 UK time. Subtract 5 hours for Toronto → 13:45' },
+          { from: 'Aberdeen (GMT)', to: 'Oslo (GMT + 1)', dep: '14:45', durH: 1, durM: 50, arr: '17:35', work: '14:45 + 1h 50m = 16:35 UK time. Add 1 hour for Oslo → 17:35' },
+          { from: 'Glasgow (GMT)', to: 'Chicago (GMT − 6)', dep: '09:50', durH: 8, durM: 25, arr: '12:15', work: '09:50 + 8h 25m = 18:15 UK time. Subtract 6 hours for Chicago → 12:15' }
         ];
         const t = pick(trips);
         return {
@@ -1466,9 +1499,13 @@
       if (subId === 'n5_reading_scales') {
         const scales = [
           { min: -10, max: 10, major: 5, minor: 5, val: -7, unit: '°C', stepVal: 1 },
+          { min: -10, max: 10, major: 5, minor: 5, val: -3, unit: '°C', stepVal: 1 },
           { min: 0, max: 20, major: 5, minor: 5, val: 13, unit: 'kg', stepVal: 1 },
+          { min: 0, max: 20, major: 5, minor: 5, val: 17, unit: 'kg', stepVal: 1 },
           { min: 20, max: 30, major: 2, minor: 4, val: 23.5, unit: '°C', stepVal: 0.5 },
-          { min: 0, max: 4, major: 1, minor: 5, val: 2.6, unit: 'l', stepVal: 0.2 }
+          { min: 20, max: 30, major: 2, minor: 4, val: 27.5, unit: '°C', stepVal: 0.5 },
+          { min: 0, max: 4, major: 1, minor: 5, val: 2.6, unit: 'l', stepVal: 0.2 },
+          { min: 0, max: 4, major: 1, minor: 5, val: 1.4, unit: 'l', stepVal: 0.2 }
         ];
         const s = pick(scales);
         const svg = buildThermometerScaleSVG(s.min, s.max, s.major, s.minor, s.val, s.unit);
@@ -1484,8 +1521,12 @@
 
       if (subId === 'n5_charts_tables') {
         const stems = [
-          { title: 'Delivery Times (minutes)', row1: '1 | 4 7 9', row2: '2 | 2 5 5 8', row3: '3 | 1 6', key: '2 | 5 = 25 minutes', med: 25, range: 22 },
-          { title: 'Customer Ages (years)', row1: '2 | 3 6 8', row2: '3 | 1 4 7 9', row3: '4 | 2 5', key: '3 | 4 = 34 years', med: 34, range: 22 }
+          { title: 'Delivery Times (minutes)', row1: '1 | 4 7 9', row2: '2 | 2 5 5 8', row3: '3 | 1 6', key: '2 | 5 = 25 minutes', range: 22 },
+          { title: 'Customer Ages (years)', row1: '2 | 3 6 8', row2: '3 | 1 4 7 9', row3: '4 | 2 5', key: '3 | 4 = 34 years', range: 22 },
+          { title: 'Call Handling Times (seconds)', row1: '4 | 2 5 8', row2: '5 | 0 3 6 9', row3: '6 | 1 7', key: '5 | 3 = 53 seconds', range: 25 },
+          { title: 'Daily Step Counts (thousands)', row1: '6 | 1 4 8', row2: '7 | 2 5 7 9', row3: '8 | 3 9', key: '7 | 5 = 75 thousand', range: 28 },
+          { title: 'Parcel Weights (kg)', row1: '1 | 2 5 6', row2: '2 | 0 4 8', row3: '3 | 3 9', key: '2 | 4 = 24 kg', range: 27 },
+          { title: 'Quiz Scores (points)', row1: '3 | 5 8 9', row2: '4 | 1 4 6 8', row3: '5 | 2 4', key: '4 | 1 = 41 points', range: 19 }
         ];
         const st = pick(stems);
         return {
@@ -1506,8 +1547,8 @@
       }
 
       if (subId === 'n5_prob_expected') {
-        const prob = pick([0.04, 0.08, 0.12, 0.15, 0.25]);
-        const trials = pick([150, 200, 250, 400, 500]);
+        const prob = pick([0.04, 0.06, 0.08, 0.12, 0.15, 0.18, 0.25]);
+        const trials = pick([150, 200, 250, 300, 400, 500, 600]);
         const exp = roundTo(prob * trials, 0);
         return {
           prompt: `The probability that a manufactured lightbulb is faulty is <strong>${prob}</strong>. In a batch of <strong>${trials} lightbulbs</strong>, how many would you <strong>expect</strong> to be faulty?`,
@@ -1522,20 +1563,29 @@
       // -------------------- M1: PYTHAGORAS' THEOREM --------------------
       if (subId === 'n5_pyth_direct' || subId === 'n5_pyth_twostage') {
         if (subId === 'n5_pyth_twostage') {
-          const a = 6, b = 8;
-          const c = 24;
-          const svg2 = buildTwoStagePythagorasSVG(a, b, c);
+          const triples = [
+            { a: 6, b: 8, d: 10, c: 24, ans: 26 },
+            { a: 3, b: 4, d: 5, c: 12, ans: 13 },
+            { a: 5, b: 12, d: 13, c: 84, ans: 85 },
+            { a: 8, b: 15, d: 17, c: 144, ans: 145 },
+            { a: 9, b: 12, d: 15, c: 20, ans: 25 },
+            { a: 9, b: 12, d: 15, c: 36, ans: 39 },
+            { a: 12, b: 16, d: 20, c: 21, ans: 29 },
+            { a: 12, b: 16, d: 20, c: 48, ans: 52 }
+          ];
+          const t = pick(triples);
+          const svg2 = buildTwoStagePythagorasSVG(t.a, t.b, t.c);
           return {
-            prompt: `A rectangular security gate measures <strong>6 m by 8 m</strong>, giving a diagonal brace of length <em>d</em>. A second support beam forms a right angle with this diagonal brace and has length <strong>24 m</strong> as shown. Calculate the length <strong>L</strong> of the longest outer cable.<br>${svg2}`,
-            answer: '26 m',
-            acceptable: ['26 m', '26m', '26'],
+            prompt: `A rectangular security gate measures <strong>${t.a} m by ${t.b} m</strong>, giving a diagonal brace of length <em>d</em>. A second support beam forms a right angle with this diagonal brace and has length <strong>${t.c} m</strong> as shown. Calculate the length <strong>L</strong> of the longest outer cable.<br>${svg2}`,
+            answer: `${t.ans} m`,
+            acceptable: [`${t.ans} m`, `${t.ans}m`, String(t.ans)],
             placeholder: 'e.g. 25 m',
-            hint: 'Stage 1: Find the diagonal d = √(6² + 8²). Stage 2: Use d and 24 m in Pythagoras’ theorem.',
-            worked: `Stage 1: d² = 6² + 8² = 36 + 64 = 100 → d = 10 m.<br>Stage 2: L² = 10² + 24² = 100 + 576 = 676 → L = √676 = <strong>26 m</strong>.`
+            hint: `Stage 1: Find the diagonal d = √(${t.a}² + ${t.b}²). Stage 2: Use d and ${t.c} m in Pythagoras’ theorem.`,
+            worked: `Stage 1: d² = ${t.a}² + ${t.b}² = ${t.a * t.a} + ${t.b * t.b} = ${t.d * t.d} → d = ${t.d} m.<br>Stage 2: L² = ${t.d}² + ${t.c}² = ${t.d * t.d} + ${t.c * t.c} = ${t.ans * t.ans} → L = √${t.ans * t.ans} = <strong>${t.ans} m</strong>.`
           };
         }
-        const a = randInt(5, 11);
-        const b = randInt(6, 14);
+        const a = randInt(5, 13);
+        const b = randInt(6, 16);
         const hyp = roundTo(Math.sqrt(a * a + b * b), 1);
         const svg = buildRightTriangleSVG(`${b} m`, `${a} m`, 'x');
         return {
@@ -1550,7 +1600,7 @@
 
       // -------------------- M2: AREA, PERIMETER & CIRCUMFERENCE --------------------
       if (subId === 'n5_perim_circ') {
-        const d = pick([8, 10, 12, 14, 16]);
+        const d = pick([6, 8, 10, 12, 14, 16, 18, 20]);
         const semiArc = roundTo(0.5 * 3.14 * d, 2);
         const perim = roundTo(semiArc + d, 2);
         const svg = buildSemicircleSVG(d);
@@ -1565,8 +1615,8 @@
       }
 
       if (subId === 'n5_comp_area') {
-        const rectL = pick([10, 12, 14]);
-        const rectW = pick([6, 8, 10]);
+        const rectL = pick([9, 10, 11, 12, 14, 15, 16]);
+        const rectW = pick([6, 8, 10, 12]);
         const r = rectW / 2;
         const rectArea = rectL * rectW;
         const semiArea = roundTo(0.5 * 3.14 * r * r, 2);
@@ -1584,8 +1634,8 @@
 
       // -------------------- M3: VOLUMES OF COMPOSITE SOLIDS --------------------
       if (subId === 'n5_vol_prisms_cyl') {
-        const r = pick([4, 5, 6, 8]);
-        const h = pick([10, 12, 15, 20]);
+        const r = pick([3, 4, 5, 6, 7, 8]);
+        const h = pick([10, 12, 14, 15, 18, 20]);
         const fullVol = 3.14 * r * r * h;
         const halfVol = roundTo(0.5 * fullVol, 1);
         const svg = buildHalfCylinderSVG(r, h);
@@ -1600,9 +1650,9 @@
       }
 
       if (subId === 'n5_vol_composite') {
-        const r = pick([3, 4, 5]);
-        const hCyl = pick([8, 10, 12]);
-        const hCone = pick([6, 9]);
+        const r = pick([3, 4, 5, 6]);
+        const hCyl = pick([8, 9, 10, 12, 14]);
+        const hCone = pick([3, 6, 9, 12]);
         const vCyl = roundTo(3.14 * r * r * hCyl, 2);
         const vCone = roundTo((1 / 3) * 3.14 * r * r * hCone, 2);
         const total = roundTo(vCyl + vCone, 1);
@@ -1619,9 +1669,9 @@
 
       // -------------------- F1: INCOME, TAX, NI & PENSIONS --------------------
       if (subId === 'n5_gross_overtime_comm') {
-        const salary = pick([1850, 2100, 2400]);
-        const sales = pick([4500, 6000, 8000]);
-        const commPct = pick([4, 5, 6]);
+        const salary = pick([1750, 1850, 2100, 2250, 2400, 2600]);
+        const sales = pick([4000, 4500, 6000, 7500, 8000, 9500]);
+        const commPct = pick([3, 4, 5, 6]);
         const comm = (commPct / 100) * sales;
         const gross = salary + comm;
         return {
@@ -1635,9 +1685,9 @@
       }
 
       if (subId === 'n5_deductions_net') {
-        const gross = pick([2650, 2840, 3120]);
-        const tax = pick([245.50, 282.00, 318.40]);
-        const ni = pick([132.20, 148.60, 165.00]);
+        const gross = pick([2450, 2650, 2840, 2980, 3120, 3400]);
+        const tax = pick([215.00, 245.50, 282.00, 318.40, 354.00]);
+        const ni = pick([124.50, 132.20, 148.60, 165.00, 178.40]);
         const pension = roundTo(gross * 0.05, 2);
         const totalDed = roundTo(tax + ni + pension, 2);
         const net = roundTo(gross - totalDed, 2).toFixed(2);
@@ -1653,12 +1703,12 @@
 
       // -------------------- F2: CURRENCY CONVERSION --------------------
       if (subId === 'n5_currency_single' || subId === 'n5_currency_multi') {
-        const rateOut = 1.18;
-        const rateBack = 1.20;
-        const gbpStart = pick([500, 600, 800]);
+        const rateOut = pick([1.14, 1.16, 1.18, 1.22]);
+        const rateBack = pick([1.19, 1.20, 1.24, 1.25]);
+        const gbpStart = pick([450, 500, 600, 750, 800, 900]);
         const euros = roundTo(gbpStart * rateOut, 2);
         if (subId === 'n5_currency_multi') {
-          const spent = pick([410, 480, 560]);
+          const spent = pick([340, 390, 410, 460, 480]);
           const leftEuros = roundTo(euros - spent, 2);
           const gbpBack = roundTo(leftEuros / rateBack, 2).toFixed(2);
           return {
@@ -1685,7 +1735,10 @@
         const sets = [
           { arr: [12, 14, 15, 18, 20, 22, 26], q1: 14, med: 18, q3: 22, iqr: 8 },
           { arr: [21, 24, 25, 29, 31, 35, 40], q1: 24, med: 29, q3: 35, iqr: 11 },
-          { arr: [8, 10, 11, 13, 15, 19, 21, 24], q1: 10.5, med: 14, q3: 20, iqr: 9.5 }
+          { arr: [8, 10, 11, 13, 15, 19, 21, 24], q1: 10.5, med: 14, q3: 20, iqr: 9.5 },
+          { arr: [14, 17, 19, 23, 25, 28, 33], q1: 17, med: 23, q3: 28, iqr: 11 },
+          { arr: [32, 35, 38, 41, 44, 49, 54], q1: 35, med: 41, q3: 49, iqr: 14 },
+          { arr: [16, 18, 20, 22, 26, 30, 32, 36], q1: 19, med: 24, q3: 31, iqr: 12 }
         ];
         const s = pick(sets);
         return {
@@ -1703,7 +1756,10 @@
           { nums: [10, 12, 14, 16, 18], mean: 14, sumSq: 40, sd: 3.16 },
           { nums: [20, 22, 25, 26, 27], mean: 24, sumSq: 34, sd: 2.92 },
           { nums: [15, 18, 19, 20, 23], mean: 19, sumSq: 34, sd: 2.92 },
-          { nums: [30, 31, 34, 37, 38], mean: 34, sumSq: 50, sd: 3.54 }
+          { nums: [30, 31, 34, 37, 38], mean: 34, sumSq: 50, sd: 3.54 },
+          { nums: [11, 13, 15, 17, 19], mean: 15, sumSq: 40, sd: 3.16 },
+          { nums: [22, 24, 26, 28, 30], mean: 26, sumSq: 40, sd: 3.16 },
+          { nums: [16, 19, 21, 22, 27], mean: 21, sumSq: 66, sd: 4.06 }
         ];
         const s = pick(sets);
         return {
@@ -1721,7 +1777,10 @@
         const bp = pick([
           { low: 12, q1: 18, med: 25, q3: 34, high: 44, label: 'Journey Times (mins)' },
           { low: 20, q1: 28, med: 36, q3: 46, high: 58, label: 'Delivery Weights (kg)' },
-          { low: 42, q1: 54, med: 65, q3: 78, high: 94, label: 'Exam Scores (%)' }
+          { low: 42, q1: 54, med: 65, q3: 78, high: 94, label: 'Exam Scores (%)' },
+          { low: 15, q1: 22, med: 30, q3: 39, high: 48, label: 'Call Lengths (mins)' },
+          { low: 30, q1: 42, med: 55, q3: 68, high: 86, label: 'Daily Sales (units)' },
+          { low: 10, q1: 16, med: 24, q3: 35, high: 46, label: 'Response Times (secs)' }
         ]);
         const { low, q1, med, q3, high, label } = bp;
         const iqr = q3 - q1;
@@ -1737,9 +1796,9 @@
       }
 
       if (subId === 'n5_scatter_lobf') {
-        const m = pick([2, 3, 4]);
-        const c = pick([10, 15, 20]);
-        const xVal = pick([6, 8, 10]);
+        const m = pick([2, 3, 4, 5]);
+        const c = pick([8, 10, 12, 15, 18, 20]);
+        const xVal = pick([5, 6, 7, 8, 9, 10]);
         const yVal = m * xVal + c;
         const svg = buildScatterLOBFSVG(m, c);
         return {
@@ -1753,8 +1812,8 @@
       }
 
       if (subId === 'n5_pie_charts') {
-        const total = pick([180, 240, 360, 720]);
-        const count = pick([45, 60, 90, 120]);
+        const total = pick([180, 240, 360, 540, 720]);
+        const count = pick([36, 45, 60, 72, 90, 120]);
         const angle = roundTo((count / total) * 360, 1);
         const svg = buildPieChartSVG(count, total);
         return {
@@ -1769,25 +1828,28 @@
 
       // -------------------- F3: SAVINGS, BORROWING & BUDGETING --------------------
       if (subId === 'n5_budget_balance' || subId === 'n5_loans_credit') {
-        const loan = pick([3000, 4500, 6000]);
-        const months = pick([24, 36]);
-        const monthly = pick([142.50, 155.00, 198.00]);
+        const loan = pick([3000, 4000, 4500, 5000, 6000, 7500]);
+        const months = pick([24, 36, 48]);
+        const monthly = pick([142.50, 155.00, 174.50, 198.00, 224.00]);
         const totalRepay = roundTo(months * monthly, 2);
-        const interest = roundTo(totalRepay - loan, 2).toFixed(2);
+        const interest = roundTo(Math.max(120, totalRepay - loan), 2).toFixed(2);
+        const effectiveRepay = roundTo(loan + Number(interest), 2);
+        const effectiveMonthly = roundTo(effectiveRepay / months, 2);
+        const realInterest = roundTo(months * effectiveMonthly - loan, 2).toFixed(2);
         return {
-          prompt: `A customer borrows <strong>£${loan.toLocaleString()}</strong> over <strong>${months} months</strong> with fixed monthly repayments of <strong>£${monthly.toFixed(2)}</strong>. Calculate the <strong>total interest</strong> paid over the loan term.`,
-          answer: `£${interest}`,
-          acceptable: [`£${interest}`, interest, String(Number(interest))],
+          prompt: `A customer borrows <strong>£${loan.toLocaleString()}</strong> over <strong>${months} months</strong> with fixed monthly repayments of <strong>£${effectiveMonthly.toFixed(2)}</strong>. Calculate the <strong>total interest</strong> paid over the loan term.`,
+          answer: `£${realInterest}`,
+          acceptable: [`£${realInterest}`, realInterest, String(Number(realInterest))],
           placeholder: 'e.g. £420.00',
-          hint: `Find Total Repaid (${months} × £${monthly.toFixed(2)}), then subtract the original loan of £${loan.toLocaleString()}.`,
-          worked: `Total repaid = ${months} × £${monthly.toFixed(2)} = £${totalRepay.toFixed(2)}. Interest = £${totalRepay.toFixed(2)} − £${loan.toLocaleString()} = <strong>£${interest}</strong>.`
+          hint: `Find Total Repaid (${months} × £${effectiveMonthly.toFixed(2)}), then subtract the original loan of £${loan.toLocaleString()}.`,
+          worked: `Total repaid = ${months} × £${effectiveMonthly.toFixed(2)} = £${(months * effectiveMonthly).toFixed(2)}. Interest = £${(months * effectiveMonthly).toFixed(2)} − £${loan.toLocaleString()} = <strong>£${realInterest}</strong>.`
         };
       }
 
       // -------------------- M4: GRADIENTS IN REAL-LIFE CONTEXTS --------------------
       if (subId === 'n5_gradient_vh' || subId === 'n5_gradient_compare') {
-        const vCm = pick([45, 60, 75, 90]);
-        const hM = pick([3, 5, 6]);
+        const vCm = pick([36, 45, 54, 60, 72, 75, 90]);
+        const hM = pick([3, 4, 5, 6]);
         const hCm = hM * 100;
         const grad = roundTo(vCm / hCm, 2);
         const svg = buildGradientRampSVG(`${hM} m`, `${vCm} cm`);
@@ -1803,8 +1865,8 @@
 
       // -------------------- T1: SCALE DRAWINGS & BEARINGS --------------------
       if (subId === 'n5_scale_map') {
-        const ratio = pick([25000, 50000]);
-        const cm = pick([6, 8, 10, 12]);
+        const ratio = pick([20000, 25000, 50000, 100000]);
+        const cm = pick([5, 6, 8, 9, 10, 12, 14]);
         const km = roundTo((cm * ratio) / 100000, 2);
         return {
           prompt: `A hiking trail measures <strong>${cm} cm</strong> on a map with scale <strong>1 : ${ratio.toLocaleString()}</strong>. Calculate the real length of the trail in <strong>kilometres (km)</strong>.`,
@@ -1817,7 +1879,7 @@
       }
 
       if (subId === 'n5_bearings_nav') {
-        const fwd = pick([42, 58, 74, 118, 136]);
+        const fwd = pick([35, 42, 58, 67, 74, 96, 118, 136, 154]);
         const back = fwd + 180;
         const fwd3 = String(fwd).padStart(3, '0');
         const back3 = String(back).padStart(3, '0');
@@ -1834,8 +1896,8 @@
 
       // -------------------- T2: TOLERANCE --------------------
       if (subId === 'n5_tolerance_limits' || subId === 'n5_tolerance_reverse') {
-        const nominal = pick([25, 40, 50, 120]);
-        const tol = pick([0.4, 0.5, 1.2, 1.5]);
+        const nominal = pick([25, 35, 40, 50, 75, 90, 120]);
+        const tol = pick([0.4, 0.5, 0.8, 1.2, 1.5, 2.5]);
         const maxVal = roundTo(nominal + tol, 1);
         const minVal = roundTo(nominal - tol, 1);
         if (subId === 'n5_tolerance_reverse') {
@@ -1860,14 +1922,34 @@
 
       // -------------------- T3: CONTAINER PACKING & PRECEDENCE TABLES --------------------
       if (subId === 'n5_container_packing') {
-        const svg = buildContainerPackingSVG();
+        const configs = [
+          { crate: [60, 40, 30], box: [20, 15, 10], fit: [4, 2, 3], ans: 24, note: '15 cm along 60 cm (4), 20 cm along 40 cm (2), and 10 cm along 30 cm (3)' },
+          { crate: [80, 45, 30], box: [20, 15, 10], fit: [4, 3, 3], ans: 36, note: '20 cm along 80 cm (4), 15 cm along 45 cm (3), and 10 cm along 30 cm (3)' },
+          { crate: [90, 60, 40], box: [30, 20, 10], fit: [3, 3, 4], ans: 36, note: '30 cm along 90 cm (3), 20 cm along 60 cm (3), and 10 cm along 40 cm (4)' },
+          { crate: [75, 40, 36], box: [25, 20, 12], fit: [3, 2, 3], ans: 18, note: '25 cm along 75 cm (3), 20 cm along 40 cm (2), and 12 cm along 36 cm (3)' },
+          { crate: [60, 50, 40], box: [25, 20, 10], fit: [3, 2, 4], ans: 24, note: '20 cm along 60 cm (3), 25 cm along 50 cm (2), and 10 cm along 40 cm (4)' },
+          { crate: [80, 60, 45], box: [25, 20, 15], fit: [4, 3, 3], ans: 36, note: '20 cm along 80 cm (4), 25 cm along 60 cm (2) or 15 cm along 45 cm (3) → 20 cm along 80 cm (4), 15 cm along 60 cm (4), 25 cm along 45 cm (1) vs 20×80 (4), 20×60? No: 20 cm along 80 cm (4), 20? 25×20×15: 20 along 80 (4), 15 along 60 (4), 25 along 45 (1) = 16; whereas 25 along 80 (3), 20 along 60 (3), 15 along 45 (3) = 27' }
+        ];
+        // Clean exact-fit configurations
+        const cleanConfigs = [
+          { crate: [60, 40, 30], box: [20, 15, 10], fit: [4, 2, 3], ans: 24, note: '15 cm along 60 cm (4), 20 cm along 40 cm (2), and 10 cm along 30 cm (3)' },
+          { crate: [80, 45, 30], box: [20, 15, 10], fit: [4, 3, 3], ans: 36, note: '20 cm along 80 cm (4), 15 cm along 45 cm (3), and 10 cm along 30 cm (3)' },
+          { crate: [90, 60, 40], box: [30, 20, 10], fit: [3, 3, 4], ans: 36, note: '30 cm along 90 cm (3), 20 cm along 60 cm (3), and 10 cm along 40 cm (4)' },
+          { crate: [75, 40, 36], box: [25, 20, 12], fit: [3, 2, 3], ans: 18, note: '25 cm along 75 cm (3), 20 cm along 40 cm (2), and 12 cm along 36 cm (3)' },
+          { crate: [60, 50, 40], box: [25, 20, 10], fit: [3, 2, 4], ans: 24, note: '20 cm along 60 cm (3), 25 cm along 50 cm (2), and 10 cm along 40 cm (4)' },
+          { crate: [90, 40, 30], box: [20, 15, 10], fit: [6, 2, 3], ans: 36, note: '15 cm along 90 cm (6), 20 cm along 40 cm (2), and 10 cm along 30 cm (3)' }
+        ];
+        const cfg = pick(cleanConfigs);
+        const [cL, cW, cH] = cfg.crate;
+        const [bL, bW, bH] = cfg.box;
+        const svg = buildContainerPackingSVG(cL, cW, cH, bL, bW, bH);
         return {
-          prompt: `Small cartons measuring <strong>20 cm × 15 cm × 10 cm</strong> are packed into a shipping crate measuring <strong>60 cm × 40 cm × 30 cm</strong> as shown. All cartons must be packed the same way up. What is the <strong>maximum number</strong> of cartons that can fit inside one crate?<br>${svg}`,
-          answer: '24',
-          acceptable: ['24', '24 cartons'],
+          prompt: `Small cartons measuring <strong>${bL} cm × ${bW} cm × ${bH} cm</strong> are packed into a shipping crate measuring <strong>${cL} cm × ${cW} cm × ${cH} cm</strong> as shown. All cartons must be packed the same way up. What is the <strong>maximum number</strong> of cartons that can fit inside one crate?<br>${svg}`,
+          answer: String(cfg.ans),
+          acceptable: [String(cfg.ans), `${cfg.ans} cartons`],
           placeholder: 'Enter max cartons',
-          hint: 'Test lining up the 15 cm side along the 60 cm edge (60 ÷ 15 = 4) and the 20 cm side along the 40 cm edge (40 ÷ 20 = 2)!',
-          worked: `Aligning 15 cm along 60 cm (4), 20 cm along 40 cm (2), and 10 cm along 30 cm (3): 4 × 2 × 3 = <strong>24</strong> cartons.`
+          hint: 'Test rotating the carton orientation so each side divides as evenly as possible into the crate dimensions!',
+          worked: `Aligning ${cfg.note}: ${cfg.fit.join(' × ')} = <strong>${cfg.ans}</strong> cartons.`
         };
       }
 
@@ -1875,7 +1957,11 @@
       const scenarios = [
         { a: 3, b: 5, c: 2, d: 4, ans: 12, path: 'A (3) → B (5) → D (4) = 12 mins' },
         { a: 4, b: 3, c: 6, d: 2, ans: 12, path: 'A (4) → C (6) → D (2) = 12 mins' },
-        { a: 2, b: 4, c: 7, d: 3, ans: 12, path: 'A (2) → C (7) → D (3) = 12 mins' }
+        { a: 2, b: 4, c: 7, d: 3, ans: 12, path: 'A (2) → C (7) → D (3) = 12 mins' },
+        { a: 5, b: 8, c: 4, d: 3, ans: 16, path: 'A (5) → B (8) → D (3) = 16 mins' },
+        { a: 4, b: 6, c: 9, d: 5, ans: 18, path: 'A (4) → C (9) → D (5) = 18 mins' },
+        { a: 6, b: 7, c: 3, d: 4, ans: 17, path: 'A (6) → B (7) → D (4) = 17 mins' },
+        { a: 3, b: 4, c: 8, d: 4, ans: 15, path: 'A (3) → C (8) → D (4) = 15 mins' }
       ];
       const sc = pick(scenarios);
       const netSvg = buildPrecedenceNetworkSVG(sc.a, sc.b, sc.c, sc.d);
@@ -2131,16 +2217,18 @@
     }
 
     function generateFreshSet() {
+      const seen = new Set(state.questions.map(q => q._fp || getQuestionFingerprint(q)));
       state.questions = [];
       for (let i = 0; i < state.batchSize; i++) {
-        state.questions.push(generateQuestion(state.selectedTopic, state.selectedSubtopic, state.selectedPaper));
+        state.questions.push(generateQuestion(state.selectedTopic, state.selectedSubtopic, state.selectedPaper, seen));
       }
       renderPracticeQuestions();
     }
 
     function appendMoreQuestions(count) {
+      const seen = new Set(state.questions.map(q => q._fp || getQuestionFingerprint(q)));
       for (let i = 0; i < count; i++) {
-        state.questions.push(generateQuestion(state.selectedTopic, state.selectedSubtopic, state.selectedPaper));
+        state.questions.push(generateQuestion(state.selectedTopic, state.selectedSubtopic, state.selectedPaper, seen));
       }
       renderPracticeQuestions();
     }
@@ -2236,7 +2324,12 @@
     // 8. MODE 2: INFINITE RAPID DRILL
     // =========================================================================
     function loadNextDrillQuestion() {
-      state.drillQuestion = generateQuestion(state.selectedTopic, state.selectedSubtopic, state.selectedPaper);
+      const recentSet = new Set(state.recentDrillFingerprints);
+      state.drillQuestion = generateQuestion(state.selectedTopic, state.selectedSubtopic, state.selectedPaper, recentSet);
+      state.recentDrillFingerprints.push(state.drillQuestion._fp);
+      if (state.recentDrillFingerprints.length > 10) {
+        state.recentDrillFingerprints.shift();
+      }
       const q = state.drillQuestion;
       const mount = document.getElementById('drillCardMount');
 
@@ -2300,13 +2393,14 @@
     // 9. MODE 3: 50-MARK PRELIM / EXAM SIMULATION
     // =========================================================================
     function startNewBlockTest() {
+      const seen = new Set(state.testQuestions.map(q => q._fp || getQuestionFingerprint(q)));
       state.testQuestions = [];
       document.getElementById('testResultBanner').classList.add('hidden');
       const activeList = getActiveTopics();
       for (let i = 0; i < 25; i++) {
         const topic = activeList[i % activeList.length];
         const paper = i < 10 ? 'Paper 1 (Non-Calc)' : (i < 20 ? 'Paper 2 (Calc)' : 'A/B Reasoning');
-        state.testQuestions.push(generateQuestion(topic.id, 'ALL', paper));
+        state.testQuestions.push(generateQuestion(topic.id, 'ALL', paper, seen));
       }
       renderBlockTest();
     }

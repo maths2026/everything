@@ -75,6 +75,24 @@
       gap: 0.06em;
     }
 
+    /* Geometry SVG diagram frame */
+    .geom-box {
+      margin-top: 0.75rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      padding: 0.65rem 1rem;
+    }
+    .geom-caption {
+      font-size: 0.7rem;
+      color: #64748B;
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; padding-bottom: 42px; }
@@ -667,7 +685,7 @@
     }
 
     // =========================================================================
-    // 3. MATH, FORMATTING & RANDOM HELPERS
+    // 3. MATH, FORMATTING & SVG GEOMETRY DIAGRAM HELPERS
     // =========================================================================
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -678,6 +696,125 @@
     // Proper vertical stacked fraction HTML helpers
     const fracHTML = (n, d) => `<span class="frac"><span class="frac-num">${n}</span><span class="frac-den">${d}</span></span>`;
     const mixedHTML = (w, n, d) => `<span class="mixed-num"><span>${w}</span>${fracHTML(n, d)}</span>`;
+
+    // Clean SVG Geometry Diagram Builders (Not to scale)
+    function wrapDiagram(svgInner, caption = 'Diagram not to scale') {
+      return `<div class="geom-box">${svgInner}<span class="geom-caption">${caption}</span></div>`;
+    }
+
+    function svgRectangle(l, w, unit = 'm') {
+      return wrapDiagram(`
+        <svg width="225" height="125" viewBox="0 0 225 125" class="overflow-visible">
+          <rect x="42" y="24" width="140" height="72" fill="#FEF9C3" fill-opacity="0.55" stroke="#1E293B" stroke-width="2.2"/>
+          <text x="112" y="113" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">${l} ${unit}</text>
+          <text x="190" y="64" text-anchor="start" fill="#0F172A" font-size="11.5" font-weight="700">${w} ${unit}</text>
+        </svg>
+      `);
+    }
+
+    function svgTriangleArea(b, h, unit = 'cm') {
+      return wrapDiagram(`
+        <svg width="225" height="130" viewBox="0 0 225 130" class="overflow-visible">
+          <polygon points="35,104 185,104 118,24" fill="#FEF2F2" fill-opacity="0.55" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="118" y1="24" x2="118" y2="104" stroke="#990000" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <polyline points="118,93 129,93 129,104" fill="none" stroke="#990000" stroke-width="1.5"/>
+          <text x="125" y="68" text-anchor="start" fill="#990000" font-size="11.5" font-weight="800">${h} ${unit}</text>
+          <text x="110" y="122" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">${b} ${unit}</text>
+        </svg>
+      `);
+    }
+
+    function svgParallelogram(b, h, slant, unit = 'cm') {
+      return wrapDiagram(`
+        <svg width="225" height="130" viewBox="0 0 225 130" class="overflow-visible">
+          <polygon points="58,28 188,28 162,102 32,102" fill="#FEF9C3" fill-opacity="0.55" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="58" y1="28" x2="58" y2="102" stroke="#990000" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <polyline points="58,91 69,91 69,102" fill="none" stroke="#990000" stroke-width="1.5"/>
+          <text x="65" y="68" text-anchor="start" fill="#990000" font-size="11.5" font-weight="800">${h} ${unit}</text>
+          <text x="97" y="120" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">${b} ${unit}</text>
+          <text x="182" y="68" text-anchor="start" fill="#64748B" font-size="11" font-weight="600">${slant} ${unit}</text>
+        </svg>
+      `);
+    }
+
+    function svgLShape(topW, leftH, rightH, botW, unit = 'm') {
+      return wrapDiagram(`
+        <svg width="220" height="145" viewBox="0 0 220 145" class="overflow-visible">
+          <polygon points="45,22 115,22 115,72 175,72 175,118 45,118" fill="#FEF2F2" fill-opacity="0.55" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+          <text x="80" y="16" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">${topW} ${unit}</text>
+          <text x="38" y="72" text-anchor="end" fill="#0F172A" font-size="11.5" font-weight="700">${leftH} ${unit}</text>
+          <text x="182" y="98" text-anchor="start" fill="#0F172A" font-size="11.5" font-weight="700">${rightH} ${unit}</text>
+          <text x="110" y="135" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">${botW} ${unit}</text>
+        </svg>
+      `);
+    }
+
+    function svgCircle(mode, val, unit = 'cm') {
+      return wrapDiagram(`
+        <svg width="190" height="130" viewBox="0 0 190 130" class="overflow-visible">
+          <circle cx="95" cy="65" r="46" fill="#FEF9C3" fill-opacity="0.45" stroke="#1E293B" stroke-width="2.2"/>
+          <circle cx="95" cy="65" r="2.5" fill="#990000"/>
+          ${mode === 'd' ? `
+            <line x1="49" y1="65" x2="141" y2="65" stroke="#990000" stroke-width="2"/>
+            <text x="95" y="57" text-anchor="middle" fill="#990000" font-size="11.5" font-weight="800">${val} ${unit}</text>
+          ` : `
+            <line x1="95" y1="65" x2="141" y2="65" stroke="#990000" stroke-width="2"/>
+            <text x="118" y="57" text-anchor="middle" fill="#990000" font-size="11.5" font-weight="800">${val} ${unit}</text>
+          `}
+        </svg>
+      `);
+    }
+
+    function svgSemicircle(d, unit = 'cm') {
+      return wrapDiagram(`
+        <svg width="205" height="115" viewBox="0 0 205 115" class="overflow-visible">
+          <path d="M 42,84 A 60,60 0 0 1 162,84 Z" fill="#FEF2F2" fill-opacity="0.55" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+          <text x="102" y="102" text-anchor="middle" fill="#990000" font-size="11.5" font-weight="800">${d} ${unit}</text>
+        </svg>
+      `);
+    }
+
+    function svgRightTriangle({ oppLabel, adjLabel, hypLabel }) {
+      return wrapDiagram(`
+        <svg width="225" height="138" viewBox="0 0 225 138" class="overflow-visible">
+          <polygon points="48,22 48,110 182,110" fill="#FEF2F2" fill-opacity="0.55" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+          <polyline points="48,96 62,96 62,110" fill="none" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="41" y="70" text-anchor="end" fill="#0F172A" font-size="11.5" font-weight="700">${oppLabel}</text>
+          <text x="115" y="128" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">${adjLabel}</text>
+          <text x="122" y="58" text-anchor="start" fill="#990000" font-size="11.5" font-weight="800">${hypLabel}</text>
+        </svg>
+      `);
+    }
+
+    function svgCuboid3D(l, b, h, unit = 'cm') {
+      return wrapDiagram(`
+        <svg width="230" height="145" viewBox="0 0 230 145" class="overflow-visible">
+          <line x1="75" y1="25" x2="75" y2="95" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="75" y1="95" x2="35" y2="120" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="75" y1="95" x2="195" y2="95" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <polygon points="35,50 155,50 195,25 75,25" fill="#FEF2F2" fill-opacity="0.45" stroke="#1E293B" stroke-width="2"/>
+          <rect x="35" y="50" width="120" height="70" fill="#FFFFFF" fill-opacity="0.65" stroke="#1E293B" stroke-width="2"/>
+          <polygon points="155,50 195,25 195,95 155,120" fill="#FEF9C3" fill-opacity="0.45" stroke="#1E293B" stroke-width="2"/>
+          <text x="95" y="136" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">${l} ${unit}</text>
+          <text x="184" y="114" text-anchor="start" fill="#0F172A" font-size="11.5" font-weight="700">${b} ${unit}</text>
+          <text x="203" y="64" text-anchor="start" fill="#0F172A" font-size="11.5" font-weight="700">${h} ${unit}</text>
+        </svg>
+      `);
+    }
+
+    function svgCylinder(r, h, unit = 'cm') {
+      return wrapDiagram(`
+        <svg width="200" height="145" viewBox="0 0 200 145" class="overflow-visible">
+          <path d="M 55,32 L 55,112 A 45,14 0 0 0 145,112 L 145,32" fill="#FEF2F2" fill-opacity="0.45" stroke="#1E293B" stroke-width="2"/>
+          <ellipse cx="100" cy="32" rx="45" ry="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+          <path d="M 55,112 A 45,14 0 0 1 145,112" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <line x1="100" y1="32" x2="145" y2="32" stroke="#990000" stroke-width="2"/>
+          <circle cx="100" cy="32" r="2.5" fill="#990000"/>
+          <text x="122" y="26" text-anchor="middle" fill="#990000" font-size="11.5" font-weight="800">${r} ${unit}</text>
+          <text x="154" y="76" text-anchor="start" fill="#0F172A" font-size="11.5" font-weight="700">${h} ${unit}</text>
+        </svg>
+      `);
+    }
 
     // =========================================================================
     // 4. S3B PROCEDURAL QUESTION GENERATORS (Level 3 & Level 4 / N5 Apps)
@@ -1116,13 +1253,14 @@
         };
       }
 
-      // -------------------- U6: AREA & PERIMETER --------------------
+      // -------------------- U6: AREA & PERIMETER (WITH DIAGRAMS) --------------------
       if (subId === 'ap_perimeter_units') {
         const l = randInt(8, 18);
         const w = randInt(4, 11);
         const p = 2 * (l + w);
         return {
-          prompt: `Calculate the <strong>perimeter</strong> of a rectangular garden measuring <strong>${l} m</strong> by <strong>${w} m</strong>.`,
+          prompt: `Calculate the <strong>perimeter</strong> of the rectangular garden shown.`,
+          diagramHTML: svgRectangle(l, w, 'm'),
           answer: `${p} m`,
           acceptable: [`${p} m`, `${p}m`, String(p)],
           placeholder: 'e.g. 36 m',
@@ -1138,50 +1276,57 @@
           const h = pick([4, 6, 8, 10, 12]);
           const area = 0.5 * b * h;
           return {
-            prompt: `Calculate the <strong>area</strong> of a triangle with base <strong>${b} cm</strong> and height <strong>${h} cm</strong>.`,
+            prompt: `Calculate the <strong>area</strong> of the triangle shown.`,
+            diagramHTML: svgTriangleArea(b, h, 'cm'),
             answer: `${area} cm²`,
             acceptable: [`${area} cm²`, `${area}cm²`, `${area} cm2`, String(area)],
-            placeholder: 'e.g. 24',
+            placeholder: 'e.g. 24 cm²',
             hint: `Use A = ${fracHTML(1, 2)} × base × height.`,
             worked: `A = ${fracHTML(1, 2)} × ${b} × ${h} = <strong>${area} cm²</strong>.`
           };
         } else {
           const b = randInt(7, 16);
           const h = randInt(4, 10);
+          const slant = h + pick([2, 3]);
           const area = b * h;
           return {
-            prompt: `Calculate the <strong>area</strong> of a parallelogram with base <strong>${b} cm</strong> and perpendicular height <strong>${h} cm</strong>.`,
+            prompt: `Calculate the <strong>area</strong> of the parallelogram shown.`,
+            diagramHTML: svgParallelogram(b, h, slant, 'cm'),
             answer: `${area} cm²`,
             acceptable: [`${area} cm²`, `${area}cm²`, `${area} cm2`, String(area)],
-            placeholder: 'e.g. 56',
-            hint: 'Use A = base × perpendicular height.',
+            placeholder: 'e.g. 56 cm²',
+            hint: 'Use A = base × perpendicular height (ignore the slanted side).',
             worked: `A = ${b} × ${h} = <strong>${area} cm²</strong>.`
           };
         }
       }
 
       if (subId === 'ap_composite_shapes') {
-        const l1 = randInt(8, 12);
-        const w1 = randInt(5, 7);
-        const l2 = randInt(4, 6);
-        const w2 = randInt(3, 5);
-        const total = l1 * w1 + l2 * w2;
+        const topW = pick([5, 6, 7]);
+        const leftH = pick([9, 10, 11]);
+        const rightH = pick([4, 5]);
+        const botW = topW + pick([5, 6, 7]);
+        const area1 = topW * (leftH - rightH);
+        const area2 = botW * rightH;
+        const total = area1 + area2;
         return {
-          prompt: `An L-shaped floor is split into two rectangles: Rectangle A measures <strong>${l1} m by ${w1} m</strong> and Rectangle B measures <strong>${l2} m by ${w2} m</strong>. Calculate the total floor area.`,
+          prompt: `Calculate the total <strong>area</strong> of the L-shaped floor shown.`,
+          diagramHTML: svgLShape(topW, leftH, rightH, botW, 'm'),
           answer: `${total} m²`,
           acceptable: [`${total} m²`, `${total}m²`, `${total} m2`, String(total)],
-          placeholder: 'e.g. 68',
-          hint: 'Find the area of each rectangle separately and add them together.',
-          worked: `Area A = ${l1} × ${w1} = ${l1 * w1} m². Area B = ${l2} × ${w2} = ${l2 * w2} m². Total = <strong>${total} m²</strong>.`
+          placeholder: 'e.g. 68 m²',
+          hint: `Split the shape horizontally into two rectangles: (${topW} m × ${leftH - rightH} m) and (${botW} m × ${rightH} m).`,
+          worked: `Top rectangle = ${topW} × ${leftH - rightH} = ${area1} m². Bottom rectangle = ${botW} × ${rightH} = ${area2} m². Total = <strong>${total} m²</strong>.`
         };
       }
 
-      // -------------------- U7: AREA & CIRCUMFERENCE OF CIRCLES --------------------
+      // -------------------- U7: AREA & CIRCUMFERENCE OF CIRCLES (WITH DIAGRAMS) --------------------
       if (subId === 'circ_circumference') {
         const d = pick([6, 8, 10, 12, 14, 16]);
         const ans = roundTo(3.14 * d, 2);
         return {
-          prompt: `Calculate the <strong>circumference</strong> of a circle with diameter <strong>${d} cm</strong>. (Use π = 3.14)`,
+          prompt: `Calculate the <strong>circumference</strong> of the circle shown. (Use π = 3.14)`,
+          diagramHTML: svgCircle('d', d, 'cm'),
           answer: `${ans} cm`,
           acceptable: [`${ans} cm`, `${ans}cm`, String(ans), `${roundTo(Math.PI * d, 1)} cm`, String(roundTo(Math.PI * d, 1))],
           placeholder: 'e.g. 31.4 cm',
@@ -1197,10 +1342,11 @@
           const r = d / 2;
           const ans = roundTo(3.14 * r * r, 2);
           return {
-            prompt: `A circular mirror has a <strong>diameter of ${d} cm</strong>. Calculate its <strong>area</strong>. (Use π = 3.14)`,
+            prompt: `Calculate the <strong>area</strong> of the circular mirror shown. (Use π = 3.14)`,
+            diagramHTML: svgCircle('d', d, 'cm'),
             answer: `${ans} cm²`,
             acceptable: [`${ans} cm²`, `${ans}cm²`, `${ans} cm2`, String(ans)],
-            placeholder: 'e.g. 78.5',
+            placeholder: 'e.g. 78.5 cm²',
             hint: `First halve the diameter (${d} ÷ 2 = ${r} cm) to get the radius, then use A = πr².`,
             worked: `Radius r = ${d} ÷ 2 = ${r} cm. A = 3.14 × ${r}² = 3.14 × ${r * r} = <strong>${ans} cm²</strong>.`
           };
@@ -1208,10 +1354,11 @@
         const r = pick([3, 4, 5, 6, 8, 10]);
         const ans = roundTo(3.14 * r * r, 2);
         return {
-          prompt: `Calculate the <strong>area</strong> of a circle with radius <strong>${r} cm</strong>. (Use π = 3.14)`,
+          prompt: `Calculate the <strong>area</strong> of the circle shown. (Use π = 3.14)`,
+          diagramHTML: svgCircle('r', r, 'cm'),
           answer: `${ans} cm²`,
           acceptable: [`${ans} cm²`, `${ans}cm²`, `${ans} cm2`, String(ans)],
-          placeholder: 'e.g. 78.5',
+          placeholder: 'e.g. 78.5 cm²',
           hint: 'Use A = π × r² (remember r² means r × r).',
           worked: `A = 3.14 × ${r}² = 3.14 × ${r * r} = <strong>${ans} cm²</strong>.`
         };
@@ -1222,10 +1369,11 @@
         const r = d / 2;
         const semiArea = roundTo(0.5 * 3.14 * r * r, 2);
         return {
-          prompt: `Calculate the <strong>area of a semicircle</strong> with diameter <strong>${d} cm</strong>. (Use π = 3.14)`,
+          prompt: `Calculate the <strong>area of the semicircle</strong> shown. (Use π = 3.14)`,
+          diagramHTML: svgSemicircle(d, 'cm'),
           answer: `${semiArea} cm²`,
           acceptable: [`${semiArea} cm²`, `${semiArea}cm²`, `${semiArea} cm2`, String(semiArea)],
-          placeholder: 'e.g. 39.25',
+          placeholder: 'e.g. 39.25 cm²',
           hint: `Find the radius (${r} cm), find the full circle area (πr²), then divide by 2.`,
           worked: `Full circle = 3.14 × ${r}² = ${roundTo(3.14 * r * r, 2)} cm². Semicircle = ÷ 2 = <strong>${semiArea} cm²</strong>.`
         };
@@ -1321,17 +1469,18 @@
         };
       }
 
-      // -------------------- U10 & U11: PYTHAGORAS & N5 APPS --------------------
+      // -------------------- U10 & U11: PYTHAGORAS & N5 APPS (WITH DIAGRAMS) --------------------
       if (subId === 'pyth_hypotenuse') {
         const triples = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]];
         const [a, b, c] = pick(triples);
         return {
-          prompt: `A right-angled triangle has shorter sides of <strong>${a} cm</strong> and <strong>${b} cm</strong>. Calculate the length of the <strong>hypotenuse</strong>.`,
+          prompt: `Calculate the length of the <strong>hypotenuse (x)</strong> in the right-angled triangle shown.`,
+          diagramHTML: svgRightTriangle({ oppLabel: `${a} cm`, adjLabel: `${b} cm`, hypLabel: 'x cm' }),
           answer: `${c} cm`,
           acceptable: [`${c} cm`, `${c}cm`, String(c)],
           placeholder: 'e.g. 13 cm',
           hint: 'Use c² = a² + b², then take the square root.',
-          worked: `c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}. c = √${c*c} = <strong>${c} cm</strong>.`
+          worked: `x² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}. x = √${c*c} = <strong>${c} cm</strong>.`
         };
       }
 
@@ -1339,12 +1488,13 @@
         const triples = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15]];
         const [a, b, c] = pick(triples);
         return {
-          prompt: `A right-angled triangle has a hypotenuse of <strong>${c} cm</strong> and one shorter side of <strong>${a} cm</strong>. Calculate the length of the other shorter side.`,
+          prompt: `Calculate the length of the shorter side <strong>x</strong> in the right-angled triangle shown.`,
+          diagramHTML: svgRightTriangle({ oppLabel: `${a} cm`, adjLabel: 'x cm', hypLabel: `${c} cm` }),
           answer: `${b} cm`,
           acceptable: [`${b} cm`, `${b}cm`, String(b)],
           placeholder: 'e.g. 12 cm',
           hint: 'Subtract the squares to find a shorter side: b² = c² − a².',
-          worked: `b² = ${c}² − ${a}² = ${c*c} − ${a*a} = ${b*b}. b = √${b*b} = <strong>${b} cm</strong>.`
+          worked: `x² = ${c}² − ${a}² = ${c*c} − ${a*a} = ${b*b}. x = √${b*b} = <strong>${b} cm</strong>.`
         };
       }
 
@@ -1356,26 +1506,28 @@
         ];
         const s = pick(ladderScenarios);
         return {
-          prompt: `<strong>[N5 Apps Context]</strong> A <strong>${s.ladder} m</strong> safety ladder leans against a vertical wall. The foot of the ladder is placed <strong>${s.base} m</strong> out from the base of the wall. How high up the wall does the ladder reach?`,
+          prompt: `<strong>[N5 Apps Context]</strong> A <strong>${s.ladder} m</strong> safety ladder leans against a vertical wall. The foot of the ladder is placed <strong>${s.base} m</strong> out from the base of the wall. How high up the wall (<strong>h</strong>) does the ladder reach?`,
+          diagramHTML: svgRightTriangle({ oppLabel: 'h m', adjLabel: `${s.base} m`, hypLabel: `${s.ladder} m` }),
           answer: `${s.height} m`,
           acceptable: [`${s.height} m`, `${s.height}m`, String(s.height)],
           placeholder: 'e.g. 4 m',
-          hint: 'Sketch the right-angled triangle: the ladder is the hypotenuse (longest side).',
+          hint: 'The ladder forms the hypotenuse (longest side) of the right-angled triangle.',
           worked: `h² = ${s.ladder}² − ${s.base}² = ${s.ladder*s.ladder} − ${s.base*s.base} = ${s.height*s.height}. h = <strong>${s.height} m</strong>.`
         };
       }
 
-      // -------------------- U12: VOLUME --------------------
+      // -------------------- U12: VOLUME (WITH DIAGRAMS) --------------------
       if (subId === 'vol_cuboids_prisms') {
         const l = randInt(4, 9);
         const b = randInt(3, 6);
         const h = randInt(2, 5);
         const vol = l * b * h;
         return {
-          prompt: `Calculate the <strong>volume</strong> of a cuboid box measuring <strong>${l} cm</strong> by <strong>${b} cm</strong> by <strong>${h} cm</strong>.`,
+          prompt: `Calculate the <strong>volume</strong> of the cuboid box shown.`,
+          diagramHTML: svgCuboid3D(l, b, h, 'cm'),
           answer: `${vol} cm³`,
           acceptable: [`${vol} cm³`, `${vol}cm³`, `${vol} cm3`, String(vol)],
-          placeholder: 'e.g. 72',
+          placeholder: 'e.g. 72 cm³',
           hint: 'Use V = length × breadth × height.',
           worked: `V = ${l} × ${b} × ${h} = <strong>${vol} cm³</strong>.`
         };
@@ -1386,10 +1538,11 @@
         const h = pick([5, 10]);
         const vol = roundTo(3.14 * r * r * h, 1);
         return {
-          prompt: `Calculate the <strong>volume</strong> of a cylindrical tin with radius <strong>${r} cm</strong> and height <strong>${h} cm</strong>. (Use π = 3.14)`,
+          prompt: `Calculate the <strong>volume</strong> of the cylindrical tin shown. (Use π = 3.14)`,
+          diagramHTML: svgCylinder(r, h, 'cm'),
           answer: `${vol} cm³`,
           acceptable: [`${vol} cm³`, `${vol}cm³`, `${vol} cm3`, String(vol)],
-          placeholder: 'e.g. 125.6',
+          placeholder: 'e.g. 125.6 cm³',
           hint: 'Use V = π × r² × h.',
           worked: `V = 3.14 × ${r}² × ${h} = 3.14 × ${r * r} × ${h} = <strong>${vol} cm³</strong>.`
         };
@@ -1765,7 +1918,8 @@
           </div>
 
           <div class="text-slate-800 text-base leading-relaxed mb-4">
-            ${q.prompt}
+            <div>${q.prompt}</div>
+            ${q.diagramHTML || ''}
           </div>
 
           <!-- Interactive Answer Bar -->
@@ -1847,7 +2001,8 @@
           </div>
 
           <div class="text-lg font-medium text-slate-900 py-2">
-            ${q.prompt}
+            <div>${q.prompt}</div>
+            ${q.diagramHTML || ''}
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -1921,7 +2076,10 @@
             </div>
             <span class="text-xs font-extrabold text-crimson-dark bg-gold/40 px-2.5 py-0.5 rounded-full">[2 marks]</span>
           </div>
-          <div class="text-base text-slate-800 mb-3">${q.prompt}</div>
+          <div class="text-base text-slate-800 mb-3">
+            <div>${q.prompt}</div>
+            ${q.diagramHTML || ''}
+          </div>
           <div class="flex items-center gap-3">
             <input type="text" id="tinput-${q.uid}" placeholder="${q.placeholder}"
               class="px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-crimson font-mono text-sm w-56" />

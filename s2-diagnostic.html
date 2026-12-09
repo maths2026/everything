@@ -708,20 +708,20 @@
             return {
               subtopicId,
               type: 'mcq',
-              prompt: `Simplify:   x^${p1} × x^${p2}`,
-              options: shuffle([`x^${ansP}`, `x^${p1 * p2}`, `2x^${ansP}`, `x^${Math.abs(p1 - p2)}`]),
-              answer: `x^${ansP}`,
-              explanation: `When multiplying powers with the same base, add the indices: ${p1} + ${p2} = ${ansP}, giving x^${ansP}.`
+              prompt: `Simplify:   x<sup>${p1}</sup> × x<sup>${p2}</sup>`,
+              options: shuffle([`x<sup>${ansP}</sup>`, `x<sup>${p1 * p2}</sup>`, `2x<sup>${ansP}</sup>`, `x<sup>${Math.abs(p1 - p2)}</sup>`]),
+              answer: `x<sup>${ansP}</sup>`,
+              explanation: `When multiplying powers with the same base, add the indices: ${p1} + ${p2} = ${ansP}, giving x<sup>${ansP}</sup>.`
             };
           } else {
             const p1 = randInt(8, 14), p2 = randInt(3, 6), ansP = p1 - p2;
             return {
               subtopicId,
               type: 'mcq',
-              prompt: `Simplify:   y^${p1} ÷ y^${p2}`,
-              options: shuffle([`y^${ansP}`, `y^${p1 + p2}`, `1^${ansP}`, `y^${Math.floor(p1 / p2)}`]),
-              answer: `y^${ansP}`,
-              explanation: `When dividing powers with the same base, subtract the indices: ${p1} − ${p2} = ${ansP}, giving y^${ansP}.`
+              prompt: `Simplify:   y<sup>${p1}</sup> ÷ y<sup>${p2}</sup>`,
+              options: shuffle([`y<sup>${ansP}</sup>`, `y<sup>${p1 + p2}</sup>`, `1<sup>${ansP}</sup>`, `y<sup>${Math.floor(p1 / p2)}</sup>`]),
+              answer: `y<sup>${ansP}</sup>`,
+              explanation: `When dividing powers with the same base, subtract the indices: ${p1} − ${p2} = ${ansP}, giving y<sup>${ansP}</sup>.`
             };
           }
         }
@@ -1175,10 +1175,10 @@
       const pct = Math.round(((currentIndex + 1) / questions.length) * 100);
       document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
 
-      document.getElementById('q-prompt').textContent = q.prompt;
+      document.getElementById('q-prompt').innerHTML = q.prompt;
       const subEl = document.getElementById('q-subtext');
       if (q.subtext) {
-        subEl.textContent = q.subtext;
+        subEl.innerHTML = q.subtext;
         subEl.classList.remove('hidden');
         subEl.className = 'text-base sm:text-lg font-mono font-bold text-crimson bg-amber-50 px-4 py-2.5 rounded-xl border border-amber-200 inline-block';
       } else {

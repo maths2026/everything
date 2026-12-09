@@ -49,6 +49,32 @@
       margin-top: auto;
     }
 
+    /* Proper stacked vertical fraction notation */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 0.14em;
+      font-size: 0.86em;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.18em 0.08em;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 0.08em 0.18em 0;
+      text-align: center;
+    }
+    .mixed-num {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      gap: 0.06em;
+    }
+
     @media print {
       .no-print { display: none !important; }
       body { background: #FFFFFF !important; }
@@ -400,7 +426,7 @@
 
   <!-- PERSISTENT FOOTER -->
   <footer class="app-footer no-print">
-    PHS | acamapps 2026 | v1.2 (Synced with S2 Generator)
+    PHS | acamapps 2026 | v1.2
   </footer>
 
   <!-- ==================== JAVASCRIPT: DYNAMIC QUESTION ENGINE & DIAGNOSTIC LOGIC ==================== -->
@@ -415,6 +441,20 @@
       }
       return a;
     };
+
+    function fracHTML(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+
+    function mixedHTML(whole, num, den) {
+      return `<span class="mixed-num"><span>${whole}</span>${fracHTML(num, den)}</span>`;
+    }
+
+    function formatMathFractions(text) {
+      return String(text)
+        .replace(/(\d+)\s+(\d+)\/(\d+)/g, (_, w, n, d) => mixedHTML(w, n, d))
+        .replace(/(?<![\w\/])(\d+)\/(\d+)(?![\w\/])/g, (_, n, d) => fracHTML(n, d));
+    }
 
     // Synced 1:1 with s2.html coveredSoFar: true topics (T1 to T10 — 18 subtopics across all 10 covered topics)
     const SUBTOPICS = [
@@ -507,14 +547,14 @@
         topicId: 'measurement',
         strand: 'T7: Measurement (Area & Volume)',
         name: 'Area of Triangles, Parallelograms & Kites',
-        tip: 'Triangle: A = ½ × base × height. Parallelogram: A = base × vertical height. Kite/Rhombus: A = ½ × d₁ × d₂.'
+        tip: `Triangle: A = ${fracHTML(1, 2)} × base × height. Parallelogram: A = base × vertical height. Kite/Rhombus: A = ${fracHTML(1, 2)} × d₁ × d₂.`
       },
       {
         id: 't7_volume_prisms',
         topicId: 'measurement',
         strand: 'T7: Measurement (Area & Volume)',
         name: 'Volume of Cuboids & Triangular Prisms',
-        tip: 'Cuboid: V = l × b × h. Triangular prism: find the triangle cross-section area (½bh) first, then multiply by length.'
+        tip: `Cuboid: V = l × b × h. Triangular prism: find the triangle cross-section area (${fracHTML(1, 2)}bh) first, then multiply by length.`
       },
       // T8: Algebra: Formulae, Brackets & Equations
       {
@@ -819,28 +859,44 @@
             return {
               subtopicId,
               type: 'numeric',
-              prompt: `Calculate ${num}/${den} of £${total}.`,
+              prompt: `Calculate ${fracHTML(num, den)} of £${total}.`,
               prefix: '£',
               placeholder: 'Enter amount',
               answer: String(ans),
               altAnswers: [`£${ans}`],
-              explanation: `1/${den} of £${total} = £${mult}, so ${num}/${den} of £${total} = ${num} × £${mult} = £${ans}.`
+              explanation: `${fracHTML(1, den)} of £${total} = £${mult}, so ${fracHTML(num, den)} of £${total} = ${num} × £${mult} = £${ans}.`
             };
           } else {
             const combos = [
-              { q: '2/3 + 1/4', ans: '11/12', opts: ['11/12', '3/7', '3/12', '9/12'] },
-              { q: '3/4 − 2/5', ans: '7/20', opts: ['7/20', '1/1', '5/20', '1/9'] },
-              { q: '3/5 + 1/2', ans: '11/10', opts: ['11/10', '4/7', '4/10', '9/10'] },
-              { q: '5/6 − 1/3', ans: '1/2', opts: ['1/2', '4/3', '2/6', '4/6'] }
+              {
+                qHtml: `${fracHTML(2, 3)} + ${fracHTML(1, 4)}`,
+                ans: '11/12',
+                opts: ['11/12', '3/7', '3/12', '9/12']
+              },
+              {
+                qHtml: `${fracHTML(3, 4)} − ${fracHTML(2, 5)}`,
+                ans: '7/20',
+                opts: ['7/20', '1/1', '5/20', '1/9']
+              },
+              {
+                qHtml: `${fracHTML(3, 5)} + ${fracHTML(1, 2)}`,
+                ans: '11/10',
+                opts: ['11/10', '4/7', '4/10', '9/10']
+              },
+              {
+                qHtml: `${fracHTML(5, 6)} − ${fracHTML(1, 3)}`,
+                ans: '1/2',
+                opts: ['1/2', '4/3', '2/6', '4/6']
+              }
             ];
             const c = pick(combos);
             return {
               subtopicId,
               type: 'mcq',
-              prompt: `Calculate and simplify:   ${c.q}`,
+              prompt: `Calculate and simplify:   ${c.qHtml}`,
               options: shuffle(c.opts),
               answer: c.ans,
-              explanation: `Converting to a common denominator gives ${c.ans}.`
+              explanation: `Converting to a common denominator gives ${formatMathFractions(c.ans)}.`
             };
           }
         }
@@ -876,7 +932,7 @@
               placeholder: 'Enter %',
               answer: String(it.ans),
               altAnswers: [`${it.ans}%`],
-              explanation: `${it.mark}/${it.total} × 100% = ${it.ans}%.`
+              explanation: `${fracHTML(it.mark, it.total)} × 100% = ${it.ans}%.`
             };
           }
         }
@@ -901,7 +957,7 @@
               visualSvg: svg,
               placeholder: 'Area',
               answer: String(area),
-              explanation: `A = ½ × base × height = ½ × ${b} × ${h} = ${area} cm².`
+              explanation: `A = ${fracHTML(1, 2)} × base × height = ${fracHTML(1, 2)} × ${b} × ${h} = ${area} cm².`
             };
           } else {
             const d1 = randInt(6, 12) * 2, d2 = randInt(5, 11), area = (d1 * d2) / 2;
@@ -912,7 +968,7 @@
               prompt: `A kite has diagonals measuring ${d1} cm and ${d2} cm. Calculate the area of the kite.`,
               placeholder: 'Area',
               answer: String(area),
-              explanation: `Area of a kite = ½ × d₁ × d₂ = ½ × ${d1} × ${d2} = ${area} cm².`
+              explanation: `Area of a kite = ${fracHTML(1, 2)} × d₁ × d₂ = ${fracHTML(1, 2)} × ${d1} × ${d2} = ${area} cm².`
             };
           }
         }
@@ -940,7 +996,7 @@
               prompt: `A triangular prism has a triangular cross-section of base ${triB} cm and height ${triH} cm, and a prism length of ${len} cm. Calculate its volume.`,
               placeholder: 'Volume',
               answer: String(vol),
-              explanation: `Triangle area = ½ × ${triB} × ${triH} = ${crossArea} cm². Volume = ${crossArea} × ${len} = ${vol} cm³.`
+              explanation: `Triangle area = ${fracHTML(1, 2)} × ${triB} × ${triH} = ${crossArea} cm². Volume = ${crossArea} × ${len} = ${vol} cm³.`
             };
           }
         }
@@ -1210,7 +1266,7 @@
               ? 'border-crimson bg-crimson-50 text-crimson-dark shadow-xs'
               : 'border-slate-200 bg-white hover:border-gold hover:bg-amber-50/40 text-slate-800'
           }`;
-          btn.innerHTML = `<span>${opt}</span><span class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+          btn.innerHTML = `<span>${formatMathFractions(opt)}</span><span class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${
             isSelected ? 'border-crimson bg-crimson text-white text-xs' : 'border-slate-300'
           }">${isSelected ? '✓' : ''}</span>`;
           btn.onclick = () => {
@@ -1447,8 +1503,8 @@
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${st.name}</span>
           </div>
           <div class="flex flex-wrap gap-4 text-xs font-semibold pt-1">
-            <span class="${correct ? 'text-emerald-700' : 'text-rose-700'}">Your Answer: <strong>${userAns || 'Skipped'}</strong></span>
-            ${!correct ? `<span class="text-emerald-800">Correct Answer: <strong>${q.prefix || ''}${q.answer}${q.suffix || ''}</strong></span>` : ''}
+            <span class="${correct ? 'text-emerald-700' : 'text-rose-700'}">Your Answer: <strong>${userAns ? formatMathFractions(userAns) : 'Skipped'}</strong></span>
+            ${!correct ? `<span class="text-emerald-800">Correct Answer: <strong>${q.prefix || ''}${formatMathFractions(q.answer)}${q.suffix || ''}</strong></span>` : ''}
           </div>
           <p class="text-xs text-slate-600 bg-white/80 p-2.5 rounded-lg border border-slate-200/80">
             <strong>Method:</strong> ${q.explanation}

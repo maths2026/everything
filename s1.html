@@ -69,6 +69,25 @@
       letter-spacing: 0.12em;
     }
 
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      line-height: 1.08;
+      font-weight: 700;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.22em 1px;
+      display: block;
+    }
+    .frac-den {
+      padding: 1px 0.22em 0;
+      display: block;
+    }
+
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #f8fafc; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
@@ -184,7 +203,7 @@
               <span>👁️</span>
               <span>Show / Hide Topics</span>
             </span>
-            <span id="visibleTopicsCountPill" class="px-2 py-0.5 rounded-full bg-crimson text-white text-[10px] font-extrabold">13/13</span>
+            <span id="visibleTopicsCountPill" class="px-2 py-0.5 rounded-full bg-crimson text-white text-[10px] font-extrabold">14/14</span>
           </button>
         </div>
 
@@ -389,7 +408,7 @@
   <!-- JAVASCRIPT CURRICULUM & PROCEDURAL QUESTION ENGINE -->
   <script>
     // =========================================================================
-    // 1. FULL-YEAR S1 CURRICULUM TAXONOMY (Covered: Whole numbers, operations, BODMAS, decimals, angles, coordinates, fractions & percentages)
+    // 1. FULL-YEAR S1 CURRICULUM TAXONOMY (Covered: Whole numbers, operations, BODMAS, decimals, angles, coordinates & line symmetry)
     // =========================================================================
     const CURRICULUM = [
       {
@@ -479,7 +498,7 @@
       {
         id: 'fractions_percentages',
         code: 'T9',
-        coveredSoFar: true,
+        coveredSoFar: false,
         name: 'Fractions & Percentages',
         icon: '🍕',
         subtopics: [
@@ -566,7 +585,7 @@
     // =========================================================================
     // 2. APPLICATION STATE (with LocalStorage persistence)
     // =========================================================================
-    const STORAGE_VISIBLE_KEY = 'phs_s1_visible_topics_v7';
+    const STORAGE_VISIBLE_KEY = 'phs_s1_visible_topics_v8';
     const STORAGE_CHECKLIST_KEY = 'phs_s1_pupil_checklist_v3';
 
     function loadSavedVisibleTopics() {
@@ -628,6 +647,11 @@
     const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; };
     const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
     const roundTo = (num, dp) => Math.round((num + Number.EPSILON) * Math.pow(10, dp)) / Math.pow(10, dp);
+    const renderFrac = (num, den) => `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    function formatAnswerDisplay(ans) {
+      const m = String(ans).match(/^(\d+)\/(\d+)$/);
+      return m ? renderFrac(m[1], m[2]) : ans;
+    }
 
     function formatChimney(top, bottom, op) {
       const s1 = String(top);
@@ -649,7 +673,7 @@
       let gridLines = '';
       let axisLabels = '';
 
-      for (let i = -5; i <= 5; i++) {
+      for (let i = -5 <= 5 ? -5 : -5; i <= 5; i++) {
         const pos = pad + (i + 5) * step;
         const isAxis = i === 0;
         const stroke = isAxis ? '#990000' : '#CBD5E1';
@@ -1168,12 +1192,12 @@
         const num = baseNum * mult;
         const den = baseDen * mult;
         return {
-          prompt: `Write the fraction <strong>${num}/${den}</strong> in its simplest form.`,
+          prompt: `Write the fraction ${renderFrac(num, den)} in its simplest form.`,
           answer: `${baseNum}/${baseDen}`,
           acceptable: [`${baseNum}/${baseDen}`],
           placeholder: 'e.g. 2/3',
           hint: `Divide both the numerator and denominator by their HCF (${mult}).`,
-          worked: `Dividing top and bottom by ${mult}: ${num}÷${mult} / ${den}÷${mult} = <strong>${baseNum}/${baseDen}</strong>.`
+          worked: `Dividing top and bottom by ${mult}: ${renderFrac(`${num} ÷ ${mult}`, `${den} ÷ ${mult}`)} = <strong>${renderFrac(baseNum, baseDen)}</strong>.`
         };
       }
 
@@ -1184,34 +1208,35 @@
         const total = den * unitVal;
         const ans = num * unitVal;
         return {
-          prompt: `Calculate <strong>${num}/${den}</strong> of <strong>£${total}</strong>.`,
+          prompt: `Calculate ${renderFrac(num, den)} of <strong>£${total}</strong>.`,
           answer: String(ans),
           acceptable: [String(ans), `£${ans}`],
           placeholder: 'Enter amount',
           hint: `Divide ${total} by the bottom number (${den}), then multiply by the top number (${num}).`,
-          worked: `1/${den} of £${total} = £${unitVal}. Then ${num} × £${unitVal} = <strong>£${ans}</strong>.`
+          worked: `${renderFrac(1, den)} of £${total} = £${unitVal}. Then ${num} × £${unitVal} = <strong>£${ans}</strong>.`
         };
       }
 
       if (subId === 'fdp_convert') {
         const bank = [
-          { f: '1/2', d: '0.5', p: '50%' },
-          { f: '1/4', d: '0.25', p: '25%' },
-          { f: '3/4', d: '0.75', p: '75%' },
-          { f: '1/5', d: '0.2', p: '20%' },
-          { f: '2/5', d: '0.4', p: '40%' },
-          { f: '3/5', d: '0.6', p: '60%' },
-          { f: '1/10', d: '0.1', p: '10%' },
-          { f: '3/10', d: '0.3', p: '30%' }
+          { num: 1, den: 2, d: '0.5', p: '50%' },
+          { num: 1, den: 4, d: '0.25', p: '25%' },
+          { num: 3, den: 4, d: '0.75', p: '75%' },
+          { num: 1, den: 5, d: '0.2', p: '20%' },
+          { num: 2, den: 5, d: '0.4', p: '40%' },
+          { num: 3, den: 5, d: '0.6', p: '60%' },
+          { num: 1, den: 10, d: '0.1', p: '10%' },
+          { num: 3, den: 10, d: '0.3', p: '30%' }
         ];
         const item = pick(bank);
+        const fHtml = renderFrac(item.num, item.den);
         return {
-          prompt: `Write <strong>${item.f}</strong> as a <strong>percentage</strong>.`,
+          prompt: `Write ${fHtml} as a <strong>percentage</strong>.`,
           answer: item.p,
           acceptable: [item.p, item.p.replace('%', '')],
           placeholder: 'e.g. 25%',
           hint: 'Convert the fraction to hundredths (out of 100).',
-          worked: `${item.f} = ${item.d} = <strong>${item.p}</strong>.`
+          worked: `${fHtml} = ${item.d} = <strong>${item.p}</strong>.`
         };
       }
 
@@ -1225,7 +1250,7 @@
           acceptable: [String(ans)],
           placeholder: 'Enter answer',
           hint: 'Find 10% first (divide by 10) or use the equivalent fraction.',
-          worked: `${pct}% of ${amount} = (${pct}/100) × ${amount} = <strong>${ans}</strong>.`
+          worked: `${pct}% of ${amount} = ${renderFrac(pct, 100)} × ${amount} = <strong>${ans}</strong>.`
         };
       }
 
@@ -1443,8 +1468,8 @@
             answer: `${area} cm²`,
             acceptable: [`${area} cm²`, `${area}cm²`, `${area} cm2`, String(area)],
             placeholder: 'e.g. 24',
-            hint: 'Use A = ½ × base × height.',
-            worked: `Area = ½ × ${base} × ${height} = <strong>${area} cm²</strong>.`
+            hint: `Use A = ${renderFrac(1, 2)} × base × height.`,
+            worked: `Area = ${renderFrac(1, 2)} × ${base} × ${height} = <strong>${area} cm²</strong>.`
           };
         }
         const l = randInt(5, 14);
@@ -1544,7 +1569,7 @@
         acceptable: [`${redBalls}/${totalBalls}`],
         placeholder: 'e.g. 3/10',
         hint: 'Probability = (Number of red counters) ÷ (Total number of counters).',
-        worked: `There are ${redBalls} red out of ${totalBalls} total counters, so P(red) = <strong>${redBalls}/${totalBalls}</strong>.`
+        worked: `There are ${redBalls} red out of ${totalBalls} total counters, so P(red) = <strong>${renderFrac(redBalls, totalBalls)}</strong>.`
       };
     }
 
@@ -1931,13 +1956,13 @@
       if (isCorrect) {
         fb.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm space-y-2';
         fb.innerHTML = `
-          <div class="font-extrabold">✅ Spot on! Answer: ${q.answer}</div>
+          <div class="font-extrabold">✅ Spot on! Answer: ${formatAnswerDisplay(q.answer)}</div>
           <button onclick="loadNextDrillQuestion()" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700 transition">Next Question →</button>
         `;
       } else {
         fb.className = 'p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm space-y-2';
         fb.innerHTML = `
-          <div class="font-extrabold">❌ Incorrect. Correct answer: ${q.answer}</div>
+          <div class="font-extrabold">❌ Incorrect. Correct answer: ${formatAnswerDisplay(q.answer)}</div>
           <div class="text-xs text-slate-700">${q.worked}</div>
           <button onclick="loadNextDrillQuestion()" class="px-4 py-1.5 rounded-lg bg-crimson text-white font-bold text-xs hover:bg-crimson-dark transition">Next Question →</button>
         `;
@@ -1977,7 +2002,7 @@
             <span id="tmark-${q.uid}" class="text-xs font-extrabold"></span>
           </div>
           <div id="tsol-${q.uid}" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
-            <strong>Answer: ${q.answer}</strong> — ${q.worked}
+            <strong>Answer: ${formatAnswerDisplay(q.answer)}</strong> — ${q.worked}
           </div>
         </div>
       `).join('');

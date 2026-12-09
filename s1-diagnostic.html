@@ -49,6 +49,32 @@
       margin-top: auto;
     }
 
+    /* Proper stacked vertical fraction notation */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 0.14em;
+      font-size: 0.86em;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.18em 0.08em;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 0.08em 0.18em 0;
+      text-align: center;
+    }
+    .mixed-num {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      gap: 0.06em;
+    }
+
     @media print {
       .no-print { display: none !important; }
       body { background: #FFFFFF !important; }
@@ -391,7 +417,7 @@
 
   <!-- PERSISTENT FOOTER -->
   <footer class="app-footer no-print">
-    PHS | acamapps 2026 | v1.2 (Synced with S1 Generator)
+    PHS | acamapps 2026 | v1.2
   </footer>
 
   <!-- ==================== JAVASCRIPT: DYNAMIC QUESTION ENGINE & DIAGNOSTIC LOGIC ==================== -->
@@ -407,6 +433,25 @@
       return a;
     };
     const fmtInt = (n) => n.toLocaleString('en-GB');
+
+    function buildUniqueOptions(correct, candidates, count = 4) {
+      const uniqueDistractors = [...new Set(candidates)].filter(opt => opt !== correct);
+      return shuffle([correct, ...uniqueDistractors.slice(0, count - 1)]);
+    }
+
+    function fracHTML(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+
+    function mixedHTML(whole, num, den) {
+      return `<span class="mixed-num"><span>${whole}</span>${fracHTML(num, den)}</span>`;
+    }
+
+    function formatMathFractions(text) {
+      return String(text)
+        .replace(/(\d+)\s+(\d+)\/(\d+)/g, (_, w, n, d) => mixedHTML(w, n, d))
+        .replace(/(?<![\w\/])(\d+)\/(\d+)(?![\w\/])/g, (_, n, d) => fracHTML(n, d));
+    }
 
     // Synced 1:1 with s1.html coveredSoFar: true topics (T1, T2, T3, T4, T5, T6, T9 — 2 subtopics per topic = 14)
     const SUBTOPICS = [
@@ -522,35 +567,38 @@
         // T1.1 Place Value & Ordering
         case 't1_place_order': {
           if (variantIdx === 0) {
-            const hTh = randInt(2, 8), tTh = randInt(1, 9), th = randInt(1, 9), h = randInt(1, 9), t = randInt(1, 9), u = randInt(1, 9);
+            // Sample 6 distinct digits so the asked digit only appears once (no ambiguity like 48,821)
+            const [hTh, tTh, th, h, t, u] = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 6);
             const num = hTh * 100000 + tTh * 10000 + th * 1000 + h * 100 + t * 10 + u;
             const correct = fmtInt(tTh * 10000);
             return {
               subtopicId,
               type: 'mcq',
               prompt: `In the whole number ${fmtInt(num)}, what is the value of the digit ${tTh}?`,
-              options: shuffle([correct, fmtInt(tTh * 1000), fmtInt(tTh * 100000), fmtInt(tTh * 100)]),
+              options: buildUniqueOptions(correct, [fmtInt(tTh * 1000), fmtInt(tTh * 100000), fmtInt(tTh * 100)]),
               answer: correct,
               explanation: `In ${fmtInt(num)}, the digit ${tTh} sits in the ten-thousands column, so its value is ${correct}.`
             };
           } else {
             const base = randInt(3, 7) * 100000;
-            const a = base + randInt(10, 40) * 1000 + randInt(100, 490);
-            const b = base + randInt(50, 89) * 1000 + randInt(10, 95);
-            const c = base + randInt(10, 40) * 1000 + randInt(510, 990);
-            const small = randInt(40, 89) * 1000 + randInt(100, 900);
-            const sorted = [small, a, c, b].sort((x, y) => x - y);
-            const correct = sorted.map(fmtInt).join(', ');
+            const lowTh = randInt(10, 35);
+            const midTh = lowTh + randInt(5, 18);
+            const highTh = randInt(55, 89);
+            const n1 = randInt(40, 89) * 1000 + randInt(100, 900);
+            const n2 = base + lowTh * 1000 + randInt(100, 490);
+            const n3 = base + midTh * 1000 + randInt(510, 990);
+            const n4 = base + highTh * 1000 + randInt(10, 95);
+            const correct = [n1, n2, n3, n4].map(fmtInt).join(', ');
             return {
               subtopicId,
               type: 'mcq',
               prompt: `Arrange these whole numbers in ascending order (smallest first):`,
-              subtext: shuffle([small, a, b, c]).map(fmtInt).join('   |   '),
-              options: shuffle([
-                correct,
-                [a, small, c, b].map(fmtInt).join(', '),
-                [...sorted].reverse().map(fmtInt).join(', '),
-                [small, c, a, b].map(fmtInt).join(', ')
+              subtext: shuffle([n1, n2, n3, n4]).map(fmtInt).join('   |   '),
+              options: buildUniqueOptions(correct, [
+                [n2, n1, n3, n4].map(fmtInt).join(', '),
+                [n4, n3, n2, n1].map(fmtInt).join(', '),
+                [n1, n3, n2, n4].map(fmtInt).join(', '),
+                [n1, n2, n4, n3].map(fmtInt).join(', ')
               ]),
               answer: correct,
               explanation: `Comparing place values from left to right gives: ${correct}.`
@@ -813,19 +861,23 @@
           if (variantIdx === 0) {
             const given = randInt(108, 154), missing = 180 - given;
             const rad = ((180 - given) * Math.PI) / 180;
-            const ox = 130, oy = 130, len = 95;
+            const ox = 130, oy = 130, len = 95, arcR = 26;
+            const ax = ox + arcR * Math.cos(rad), ay = oy - arcR * Math.sin(rad);
             const svg = `
-              <svg viewBox="0 0 260 155" class="w-72 h-auto">
+              <svg viewBox="0 0 260 165" class="w-72 h-auto">
                 <line x1="25" y1="${oy}" x2="235" y2="${oy}" stroke="#111827" stroke-width="2.5"/>
                 <line x1="${ox}" y1="${oy}" x2="${(ox + len * Math.cos(rad)).toFixed(1)}" y2="${(oy - len * Math.sin(rad)).toFixed(1)}" stroke="#990000" stroke-width="2.2"/>
-                <text x="${ox - 58}" y="${oy - 22}" font-size="13" font-weight="700" fill="#1E293B">${given}°</text>
-                <text x="${ox + 34}" y="${oy - 16}" font-size="15" font-weight="800" font-style="italic" fill="#990000">y</text>
+                <path d="M ${ox - arcR} ${oy} A ${arcR} ${arcR} 0 0 1 ${ax.toFixed(1)} ${ay.toFixed(1)}" fill="none" stroke="#475569" stroke-width="1.6"/>
+                <path d="M ${ax.toFixed(1)} ${ay.toFixed(1)} A ${arcR} ${arcR} 0 0 1 ${ox + arcR} ${oy}" fill="none" stroke="#990000" stroke-width="1.8"/>
+                <text x="${ox - 62}" y="${oy - 24}" font-size="13" font-weight="700" fill="#1E293B">${given}°</text>
+                <text x="${ox + 34}" y="${oy - 14}" font-size="15" font-weight="800" font-style="italic" fill="#990000">y</text>
+                <text x="130" y="154" text-anchor="middle" font-size="10" font-weight="600" fill="#64748B">Not drawn to scale</text>
               </svg>`;
             return {
               subtopicId,
               type: 'numeric',
               suffix: '°',
-              prompt: `Angles on a straight line add up to 180°. Calculate the size of missing angle y.`,
+              prompt: `Angles on a straight line add up to 180°. Calculate the size of angle y.`,
               visualSvg: svg,
               placeholder: 'Degrees',
               answer: String(missing),
@@ -868,7 +920,14 @@
               subtopicId,
               type: 'mcq',
               prompt: `Find the coordinates of the midpoint of the line segment joining A(${x1}, ${y1}) and B(${x2}, ${y2}).`,
-              options: shuffle([correct, `(${mx + 1}, ${my})`, `(${my}, ${mx})`, `(${x2 - x1}, ${y2 - y1})`]),
+              options: buildUniqueOptions(correct, [
+                `(${mx + 1}, ${my})`,
+                `(${mx}, ${my + 1})`,
+                `(${my}, ${mx})`,
+                `(${x2 - x1}, ${y2 - y1})`,
+                `(${x1 + x2}, ${y1 + y2})`,
+                `(${mx - 1}, ${my - 1})`
+              ]),
               answer: correct,
               explanation: `Average the x-coordinates ((${x1} + ${x2}) ÷ 2 = ${mx}) and the y-coordinates ((${y1} + ${y2}) ÷ 2 = ${my}) to get ${correct}.`
             };
@@ -883,7 +942,7 @@
             { name: 'Parallelogram', lines: '0', svg: `<svg viewBox="0 0 190 150" class="w-44 h-auto"><polygon points="50,30 165,30 140,120 25,120" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>` },
             { name: 'Regular Hexagon', lines: '6', svg: `<svg viewBox="0 0 180 160" class="w-44 h-auto"><polygon points="90,18 152,54 152,118 90,154 28,118 28,54" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>` },
             { name: 'Kite', lines: '1', svg: `<svg viewBox="0 0 180 160" class="w-44 h-auto"><polygon points="90,16 145,62 90,148 35,62" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>` },
-            { name: 'Rectangle (non-square)', lines: '2', svg: `<svg viewBox="0 0 190 140" class="w-44 h-auto"><rect x="25" y="30" width="140" height="80" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>` }
+            { name: 'Rectangle (not a square)', lines: '2', svg: `<svg viewBox="0 0 190 140" class="w-44 h-auto"><rect x="25" y="30" width="140" height="80" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>` }
           ];
           const chosen = shapes[(variantIdx * 3 + randInt(0, 2)) % shapes.length];
           return {
@@ -901,19 +960,20 @@
         case 't9_fractions': {
           if (variantIdx === 0) {
             const pairs = [
-              { num: 18, den: 24, ans: '3/4', hcf: 6 },
-              { num: 15, den: 35, ans: '3/7', hcf: 5 },
-              { num: 16, den: 20, ans: '4/5', hcf: 4 },
-              { num: 21, den: 28, ans: '3/4', hcf: 7 }
+              { num: 18, den: 24, ans: '3/4', wrong: ['9/12', '2/3', '6/8'], hcf: 6 },
+              { num: 15, den: 35, ans: '3/7', wrong: ['5/7', '3/5', '1/3'], hcf: 5 },
+              { num: 16, den: 20, ans: '4/5', wrong: ['8/10', '3/4', '2/5'], hcf: 4 },
+              { num: 21, den: 28, ans: '3/4', wrong: ['7/14', '2/3', '3/7'], hcf: 7 }
             ];
             const p = pick(pairs);
+            const [ansNum, ansDen] = p.ans.split('/');
             return {
               subtopicId,
               type: 'mcq',
-              prompt: `Simplify the fraction ${p.num}/${p.den} fully.`,
-              options: shuffle([p.ans, `${p.num / 2}/${p.den / 2}`, '2/3', '5/6']),
+              prompt: `Simplify the fraction ${fracHTML(p.num, p.den)} fully.`,
+              options: buildUniqueOptions(p.ans, p.wrong),
               answer: p.ans,
-              explanation: `Divide both top and bottom by ${p.hcf}: ${p.num} ÷ ${p.hcf} = ${p.ans.split('/')[0]} and ${p.den} ÷ ${p.hcf} = ${p.ans.split('/')[1]}, giving ${p.ans}.`
+              explanation: `Divide both top and bottom by ${p.hcf}: ${p.num} ÷ ${p.hcf} = ${ansNum} and ${p.den} ÷ ${p.hcf} = ${ansDen}, giving ${fracHTML(ansNum, ansDen)}.`
             };
           } else {
             const den = pick([4, 5, 6, 8]);
@@ -923,10 +983,10 @@
             return {
               subtopicId,
               type: 'numeric',
-              prompt: `Calculate ${num}/${den} of ${total}.`,
+              prompt: `Calculate ${fracHTML(num, den)} of ${total}.`,
               placeholder: 'Enter your answer',
               answer: String(ans),
-              explanation: `First find 1/${den} of ${total}: ${total} ÷ ${den} = ${total / den}. Then multiply by ${num}: ${total / den} × ${num} = ${ans}.`
+              explanation: `First find ${fracHTML(1, den)} of ${total}: ${total} ÷ ${den} = ${total / den}. Then multiply by ${num}: ${total / den} × ${num} = ${ans}.`
             };
           }
         }
@@ -935,19 +995,19 @@
         case 't9_fdp_percentages': {
           if (variantIdx === 0) {
             const items = [
-              { frac: '3/4', pct: '75%', dec: '0.75' },
-              { frac: '2/5', pct: '40%', dec: '0.4' },
-              { frac: '7/20', pct: '35%', dec: '0.35' },
-              { frac: '3/10', pct: '30%', dec: '0.3' }
+              { num: 3, den: 4, pct: '75%', dec: '0.75' },
+              { num: 2, den: 5, pct: '40%', dec: '0.4' },
+              { num: 7, den: 20, pct: '35%', dec: '0.35' },
+              { num: 3, den: 10, pct: '30%', dec: '0.3' }
             ];
             const item = pick(items);
             return {
               subtopicId,
               type: 'mcq',
-              prompt: `Write the fraction ${item.frac} as a percentage.`,
-              options: shuffle([item.pct, '25%', '45%', '60%']),
+              prompt: `Write the fraction ${fracHTML(item.num, item.den)} as a percentage.`,
+              options: buildUniqueOptions(item.pct, ['25%', '45%', '60%', '80%']),
               answer: item.pct,
-              explanation: `${item.frac} = ${item.dec} = ${item.pct}.`
+              explanation: `${fracHTML(item.num, item.den)} = ${item.dec} = ${item.pct}.`
             };
           } else {
             const pct = pick([15, 25, 30, 35, 40]);
@@ -1027,10 +1087,10 @@
       const pct = Math.round(((currentIndex + 1) / questions.length) * 100);
       document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
 
-      document.getElementById('q-prompt').textContent = q.prompt;
+      document.getElementById('q-prompt').innerHTML = q.prompt;
       const subEl = document.getElementById('q-subtext');
       if (q.subtext) {
-        subEl.textContent = q.subtext;
+        subEl.innerHTML = q.subtext;
         subEl.classList.remove('hidden');
         subEl.className = 'text-base sm:text-lg font-mono font-bold text-crimson bg-amber-50 px-4 py-2.5 rounded-xl border border-amber-200 inline-block';
       } else {
@@ -1062,7 +1122,7 @@
               ? 'border-crimson bg-crimson-50 text-crimson-dark shadow-xs'
               : 'border-slate-200 bg-white hover:border-gold hover:bg-amber-50/40 text-slate-800'
           }`;
-          btn.innerHTML = `<span>${opt}</span><span class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+          btn.innerHTML = `<span>${formatMathFractions(opt)}</span><span class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${
             isSelected ? 'border-crimson bg-crimson text-white text-xs' : 'border-slate-300'
           }">${isSelected ? '✓' : ''}</span>`;
           btn.onclick = () => {
@@ -1162,6 +1222,18 @@
           ty.setAttribute('x', toPxX(0) - 8); ty.setAttribute('y', py + 3);
           ty.setAttribute('text-anchor', 'end'); ty.setAttribute('font-size', '9'); ty.setAttribute('fill', '#475569');
           ty.textContent = i; svg.appendChild(ty);
+        }
+      }
+
+      // Subtle integer grid intersection markers so snap points are visually clear
+      for (let gx = -5; gx <= 5; gx++) {
+        for (let gy = -5; gy <= 5; gy++) {
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('cx', toPxX(gx));
+          dot.setAttribute('cy', toPxY(gy));
+          dot.setAttribute('r', '1.8');
+          dot.setAttribute('fill', (gx === 0 || gy === 0) ? '#334155' : '#94A3B8');
+          svg.appendChild(dot);
         }
       }
 
@@ -1376,8 +1448,8 @@
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${st.name}</span>
           </div>
           <div class="flex flex-wrap gap-4 text-xs font-semibold pt-1">
-            <span class="${correct ? 'text-emerald-700' : 'text-rose-700'}">Your Answer: <strong>${userAns || 'Skipped'}</strong></span>
-            ${!correct ? `<span class="text-emerald-800">Correct Answer: <strong>${q.prefix || ''}${q.answer}${q.suffix || ''}</strong></span>` : ''}
+            <span class="${correct ? 'text-emerald-700' : 'text-rose-700'}">Your Answer: <strong>${userAns ? formatMathFractions(userAns) : 'Skipped'}</strong></span>
+            ${!correct ? `<span class="text-emerald-800">Correct Answer: <strong>${q.prefix || ''}${formatMathFractions(q.answer)}${q.suffix || ''}</strong></span>` : ''}
           </div>
           <p class="text-xs text-slate-600 bg-white/80 p-2.5 rounded-lg border border-slate-200/80">
             <strong>Method:</strong> ${q.explanation}

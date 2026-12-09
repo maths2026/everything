@@ -107,7 +107,7 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">S1 Mathematics Diagnostic Check</h1>
-          <p class="text-xs text-amber-200 font-semibold">PHS • Curriculum for Excellence (Third Level) • Synced to S1 Generator</p>
+          <p class="text-xs text-amber-200 font-semibold">PHS • CfE BGE Self-Study Database • Synced to S1 Generator</p>
         </div>
       </div>
 
@@ -136,13 +136,13 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-3 max-w-3xl">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-crimson-dark border-2 border-gold font-extrabold text-xs uppercase tracking-wider shadow-xs">
-              <span>⚠️ S1 COVERED CURRICULUM CHECK (T1–T6 &amp; T9) ⚠️</span>
+              <span>⚠️ S1 COVERED CURRICULUM CHECK (T1–T6) ⚠️</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Check Your S1 Maths Strengths &amp; Focus Areas
             </h2>
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Work through this interactive non-calculator check at your own pace. Every attempt generates <strong>brand-new questions</strong> across all <strong>7 covered S1 topics (14 subtopics)</strong>—giving you a personalised <strong>Red / Amber / Green</strong> breakdown and direct links to practice your focus areas in the S1 Question Generator.
+              Work through this interactive non-calculator check at your own pace. Every attempt generates <strong>brand-new questions</strong> across all <strong>6 covered S1 topics (12 subtopics)</strong>—giving you a personalised <strong>Red / Amber / Green</strong> breakdown and direct links to practice your focus areas in the S1 Question Generator.
             </p>
           </div>
 
@@ -167,71 +167,64 @@
           <div class="md:col-span-5 flex flex-col sm:flex-row gap-3">
             <button onclick="startDiagnostic('full')" class="flex-1 py-3 px-4 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-sm transition flex flex-col items-center justify-center">
               <span>Start Full Diagnostic</span>
-              <span class="text-[11px] font-semibold text-amber-200">28 Fresh Questions (2 per subtopic)</span>
+              <span class="text-[11px] font-semibold text-amber-200">24 Fresh Questions (2 per subtopic)</span>
             </button>
             <button onclick="startDiagnostic('quick')" class="flex-1 py-3 px-4 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-crimson-dark border border-amber-300 font-bold text-sm transition flex flex-col items-center justify-center">
               <span>Quick Check</span>
-              <span class="text-[11px] font-semibold text-amber-900">14 Fresh Questions (2 per topic)</span>
+              <span class="text-[11px] font-semibold text-amber-900">12 Fresh Questions (2 per topic)</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- 7 Covered S1 Topics Preview (Synced with s1.html) -->
+      <!-- 6 Covered S1 Topics Preview (Synced 1:1 with s1.html coveredSoFar: true) -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">Covered S1 Topics Assessed (7 Topics • 14 Subtopics)</h3>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">Covered S1 Topics Assessed (6 Topics • 12 Subtopics)</h3>
           <span class="text-xs font-semibold text-slate-500">Synced with S1 Question Generator • Fresh numbers every attempt</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <div class="font-extrabold text-crimson uppercase tracking-wider">T1. Whole Numbers &amp; Place Value</div>
             <ul class="space-y-1 text-slate-600 font-medium">
-              <li>• Place value, reading &amp; ordering</li>
-              <li>• Rounding (10, 100, 1000) &amp; ×/÷ powers of 10</li>
+              <li>• Read, write, order &amp; place value (up to 1,000,000)</li>
+              <li>• Rounding to nearest 10, 100, 1,000</li>
             </ul>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="font-extrabold text-crimson uppercase tracking-wider">T2. Whole Number Operations</div>
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T2. Whole Number Operations (+, −, ×, ÷)</div>
             <ul class="space-y-1 text-slate-600 font-medium">
-              <li>• Written addition &amp; subtraction</li>
-              <li>• Written multiplication &amp; division</li>
+              <li>• Addition &amp; subtraction (up to 1,000,000)</li>
+              <li>• Multiplication &amp; division by single digits (up to 9)</li>
             </ul>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="font-extrabold text-crimson uppercase tracking-wider">T3. Order of Operations</div>
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T3. Rounding (to 100,000) &amp; BODMAS</div>
             <ul class="space-y-1 text-slate-600 font-medium">
-              <li>• Two-step priority (× / ÷ before + / −)</li>
-              <li>• Brackets &amp; indices/squares in BODMAS</li>
+              <li>• Rounding to nearest 10, 100, 1,000, 10,000 &amp; 100,000</li>
+              <li>• Order of operations: priority &amp; brackets</li>
             </ul>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="font-extrabold text-crimson uppercase tracking-wider">T4. Decimals &amp; Powers of 10</div>
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T4. Angles &amp; Compass Directions</div>
             <ul class="space-y-1 text-slate-600 font-medium">
-              <li>• Decimal place value, ordering &amp; rounding</li>
-              <li>• Decimal operations &amp; ×/÷ by 10, 100, multiples</li>
+              <li>• Acute, obtuse, straight, reflex &amp; naming angles (∠ABC)</li>
+              <li>• Complementary (90°), supplementary (180°) &amp; 8 compass points</li>
             </ul>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="font-extrabold text-crimson uppercase tracking-wider">T5. Angles &amp; Properties</div>
+            <div class="font-extrabold text-crimson uppercase tracking-wider">T5. Decimals, Money &amp; Powers of 10</div>
             <ul class="space-y-1 text-slate-600 font-medium">
-              <li>• Acute, obtuse, reflex &amp; protractor reading</li>
-              <li>• Straight line, point, triangles &amp; vertically opposite</li>
+              <li>• Ordering to 3 d.p., add/subtract &amp; ×/÷ decimals &amp; money</li>
+              <li>• × &amp; ÷ by 10, 100, 1000 &amp; multiples thereof</li>
             </ul>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <div class="font-extrabold text-crimson uppercase tracking-wider">T6. Coordinates &amp; Line Symmetry</div>
             <ul class="space-y-1 text-slate-600 font-medium">
-              <li>• Reading &amp; plotting in 4 quadrants</li>
-              <li>• Midpoints, shape vertices &amp; line symmetry</li>
-            </ul>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 sm:col-span-2">
-            <div class="font-extrabold text-crimson uppercase tracking-wider">T9. Fractions &amp; Percentages</div>
-            <ul class="space-y-1 text-slate-600 font-medium">
-              <li>• Simplifying fractions &amp; fraction of a quantity</li>
-              <li>• Converting F/D/P &amp; percentage of a quantity</li>
+              <li>• Reading &amp; plotting coordinates in 4 quadrants</li>
+              <li>• Line symmetry on 2D shapes</li>
             </ul>
           </div>
         </div>
@@ -250,7 +243,7 @@
             <span id="quiz-subtopic-label" class="text-slate-600">Place Value &amp; Ordering</span>
           </div>
           <div class="font-mono text-slate-700">
-            Question <span id="q-current-num" class="text-crimson font-extrabold">1</span> of <span id="q-total-num">28</span>
+            Question <span id="q-current-num" class="text-crimson font-extrabold">1</span> of <span id="q-total-num">24</span>
           </div>
         </div>
 
@@ -328,7 +321,7 @@
 
           <div class="flex items-center gap-4 bg-slate-50 px-5 py-4 rounded-2xl border border-slate-200 shrink-0">
             <div class="text-center">
-              <div id="res-score-big" class="text-3xl font-extrabold text-crimson font-mono">0/28</div>
+              <div id="res-score-big" class="text-3xl font-extrabold text-crimson font-mono">0/24</div>
               <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Overall Score</div>
             </div>
             <div class="h-10 w-px bg-slate-200"></div>
@@ -371,7 +364,7 @@
             </h3>
             <span id="count-red" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">0</span>
           </div>
-          <p class="text-xs text-slate-500">Subtopics scoring under 50%. Click the link on any card to practise in the S1 Generator.</p>
+          <p class="text-xs text-slate-500">Subtopics scoring under 50%. <span class="no-print">Click the link on any card to practise in the S1 Generator.</span></p>
           <div id="list-red" class="space-y-2.5"></div>
         </div>
 
@@ -400,8 +393,8 @@
         </div>
       </div>
 
-      <!-- Question-by-Question Review Accordion -->
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4 print-card">
+      <!-- Question-by-Question Review Accordion (Excluded from Print / Save PDF) -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4 no-print">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-base font-extrabold text-slate-900">Question-by-Question Review &amp; Worked Solutions</h3>
           <div class="flex items-center gap-2 text-xs font-bold no-print">
@@ -417,7 +410,7 @@
 
   <!-- PERSISTENT FOOTER -->
   <footer class="app-footer no-print">
-    PHS | acamapps 2026 | v1.2
+    PHS | acamapps 2026 | v1.4
   </footer>
 
   <!-- ==================== JAVASCRIPT: DYNAMIC QUESTION ENGINE & DIAGNOSTIC LOGIC ==================== -->
@@ -433,141 +426,152 @@
       return a;
     };
     const fmtInt = (n) => n.toLocaleString('en-GB');
+    const roundTo = (num, dp) => Math.round((num + Number.EPSILON) * Math.pow(10, dp)) / Math.pow(10, dp);
 
     function buildUniqueOptions(correct, candidates, count = 4) {
       const uniqueDistractors = [...new Set(candidates)].filter(opt => opt !== correct);
       return shuffle([correct, ...uniqueDistractors.slice(0, count - 1)]);
     }
 
-    function fracHTML(num, den) {
-      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    function buildStaticCoordinateGridSVG(px, py, label = 'P') {
+      const size = 300, pad = 28, step = (size - pad * 2) / 10;
+      const toPxX = (x) => pad + (x + 5) * step;
+      const toPxY = (y) => pad + (5 - y) * step;
+
+      let lines = '';
+      for (let i = -5; i <= 5; i++) {
+        const xPos = toPxX(i), yPos = toPxY(i), isAxis = i === 0;
+        lines += `<line x1="${xPos}" y1="${pad}" x2="${xPos}" y2="${size - pad}" stroke="${isAxis ? '#990000' : '#CBD5E1'}" stroke-width="${isAxis ? '1.8' : '1'}"/>`;
+        lines += `<line x1="${pad}" y1="${yPos}" x2="${size - pad}" y2="${yPos}" stroke="${isAxis ? '#990000' : '#CBD5E1'}" stroke-width="${isAxis ? '1.8' : '1'}"/>`;
+        if (i !== 0) {
+          lines += `<text x="${xPos}" y="${toPxY(0) + 13}" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#475569">${i}</text>`;
+          lines += `<text x="${toPxX(0) - 8}" y="${yPos + 3}" text-anchor="end" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#475569">${i}</text>`;
+        }
+      }
+      const cx = toPxX(px), cy = toPxY(py);
+      const lx = px >= 4 ? cx - 12 : cx + 9;
+      const ly = py >= 4 ? cy + 15 : cy - 8;
+      return `
+        <svg viewBox="0 0 ${size} ${size}" class="w-72 h-auto bg-white rounded-xl border border-slate-300">
+          ${lines}
+          <text x="${size - pad + 9}" y="${toPxY(0) + 4}" font-size="11" font-weight="700" fill="#990000">x</text>
+          <text x="${toPxX(0) + 6}" y="${pad - 7}" font-size="11" font-weight="700" fill="#990000">y</text>
+          <circle cx="${cx}" cy="${cy}" r="6" fill="#EAB932" stroke="#990000" stroke-width="2.2"/>
+          <text x="${lx}" y="${ly}" font-size="12.5" font-weight="800" fill="#990000">${label}</text>
+        </svg>`;
     }
 
-    function mixedHTML(whole, num, den) {
-      return `<span class="mixed-num"><span>${whole}</span>${fracHTML(num, den)}</span>`;
-    }
-
-    function formatMathFractions(text) {
-      return String(text)
-        .replace(/(\d+)\s+(\d+)\/(\d+)/g, (_, w, n, d) => mixedHTML(w, n, d))
-        .replace(/(?<![\w\/])(\d+)\/(\d+)(?![\w\/])/g, (_, n, d) => fracHTML(n, d));
-    }
-
-    // Synced 1:1 with s1.html coveredSoFar: true topics (T1, T2, T3, T4, T5, T6, T9 — 2 subtopics per topic = 14)
+    // Synced 1:1 with s1.html coveredSoFar: true topics (T1, T2, T3, T4, T5, T6 — 2 subtopics per topic = 12)
     const SUBTOPICS = [
       // T1: Whole Numbers & Place Value
       {
         id: 't1_place_order',
         topicId: 'whole_numbers',
+        s1SubtopicId: 'place_value',
         strand: 'T1: Whole Numbers & Place Value',
-        name: 'Place Value & Ordering Whole Numbers',
+        name: 'Read, Write, Order & Place Value (up to 1,000,000)',
         tip: 'Compare numbers column by column from left to right (Hundred Thousands → Units). Moving one place left multiplies a digit’s value by 10.'
       },
       {
-        id: 't1_round_powers',
+        id: 't1_rounding_basic',
         topicId: 'whole_numbers',
+        s1SubtopicId: 'rounding_basic',
         strand: 'T1: Whole Numbers & Place Value',
-        name: 'Rounding & Multiply/Divide by 10, 100, 1000',
-        tip: 'Look one place to the right of your rounding digit (5+ rounds up). Multiplying by 10, 100, 1000 adds 1, 2, or 3 zeros to whole numbers.'
+        name: 'Rounding to Nearest 10, 100, 1,000',
+        tip: 'Look one place to the right of your rounding digit: 5 or more rounds up; 4 or less rounds down.'
       },
-      // T2: Whole Number Operations (+, -, x, ÷)
+      // T2: Whole Number Operations (+, −, ×, ÷)
       {
         id: 't2_add_sub',
         topicId: 'whole_ops',
-        strand: 'T2: Whole Number Operations',
-        name: 'Addition & Subtraction of Whole Numbers',
+        s1SubtopicId: 'written_add',
+        strand: 'T2: Whole Number Operations (+, −, ×, ÷)',
+        name: 'Addition & Subtraction (up to 1,000,000)',
         tip: 'Line up units under units carefully in chimney sums and remember to carry or borrow cleanly across columns.'
       },
       {
         id: 't2_mult_div',
         topicId: 'whole_ops',
-        strand: 'T2: Whole Number Operations',
-        name: 'Multiplication & Division of Whole Numbers',
-        tip: 'Multiply digit by digit from right to left. For short division, carry any remainder onto the next digit.'
+        s1SubtopicId: 'written_mult',
+        strand: 'T2: Whole Number Operations (+, −, ×, ÷)',
+        name: 'Multiplication & Division by Single Digits (up to 9)',
+        tip: 'Multiply digit by digit from right to left. For short division ("bus stop" method), carry any remainder onto the next digit.'
       },
-      // T3: Order of Operations (BODMAS)
+      // T3: Rounding (to 100,000) & BODMAS
       {
-        id: 't3_bodmas_basic',
-        topicId: 'order_of_operations',
-        strand: 'T3: Order of Operations (BODMAS)',
-        name: 'Two-Step Priority (× / ÷ before + / −)',
-        tip: 'Always complete Multiplication and Division before Addition and Subtraction, working left to right.'
-      },
-      {
-        id: 't3_bodmas_brackets_indices',
-        topicId: 'order_of_operations',
-        strand: 'T3: Order of Operations (BODMAS)',
-        name: 'Brackets & Indices / Squares in BODMAS',
-        tip: 'Evaluate inside Brackets first, then Orders (squares like 3² = 9), then ×/÷, and finally +/−.'
-      },
-      // T4: Decimals & Powers of 10
-      {
-        id: 't4_dec_place_ops',
-        topicId: 'decimals',
-        strand: 'T4: Decimals & Powers of 10',
-        name: 'Decimal Rounding, Ordering & Add/Subtract',
-        tip: 'Pad decimals with trailing zeros to compare places, and keep decimal points lined up vertically when adding or subtracting.'
+        id: 't3_rounding_large',
+        topicId: 'rounding_bodmas',
+        s1SubtopicId: 'rounding_large',
+        strand: 'T3: Rounding (to 100,000) & BODMAS',
+        name: 'Rounding to Nearest 10,000 & 100,000',
+        tip: 'Look at the digit immediately to the right of the 10,000s or 100,000s column (5 or more rounds up).'
       },
       {
-        id: 't4_dec_mult_powers',
-        topicId: 'decimals',
-        strand: 'T4: Decimals & Powers of 10',
-        name: 'Multiply & Divide Decimals by 10, 100 & Multiples',
-        tip: 'Multiplying shifts digits left (1 place for 10, 2 for 100). For × 30, multiply by 10 first and then by 3.'
+        id: 't3_bodmas',
+        topicId: 'rounding_bodmas',
+        s1SubtopicId: 'bodmas_basic',
+        strand: 'T3: Rounding (to 100,000) & BODMAS',
+        name: 'Order of Operations: Priority & Brackets',
+        tip: 'Remember BODMAS: Brackets first, then Multiplication and Division before Addition and Subtraction.'
       },
-      // T5: Angles (Basics & Angle Properties)
+      // T4: Angles & Compass Directions
       {
-        id: 't5_angles_measure_type',
+        id: 't4_angles_types_naming',
         topicId: 'angles',
-        strand: 'T5: Angles & Angle Properties',
-        name: 'Acute, Obtuse, Reflex & Protractor Reading',
-        tip: 'Acute < 90°, Obtuse is between 90° and 180°, Straight = 180°, Reflex is between 180° and 360°.'
+        s1SubtopicId: 'angles_types_naming',
+        strand: 'T4: Angles & Compass Directions',
+        name: 'Acute, Obtuse, Straight, Reflex & Naming Angles (∠ABC)',
+        tip: 'Acute < 90°, Right = 90°, Obtuse is 90°–180°, Straight = 180°, Reflex is 180°–360°. The middle letter in ∠ABC is the vertex.'
       },
       {
-        id: 't5_angles_properties',
+        id: 't4_angles_comp_supp_compass',
         topicId: 'angles',
-        strand: 'T5: Angles & Angle Properties',
-        name: 'Straight Line, Point, Triangles & Vertically Opposite',
-        tip: 'Straight line = 180°, full turn = 360°, angles in a triangle = 180°, and vertically opposite angles are equal.'
+        s1SubtopicId: 'angles_comp_supp',
+        strand: 'T4: Angles & Compass Directions',
+        name: 'Complementary (90°), Supplementary (180°) & Compass Turns',
+        tip: 'Complementary angles add up to 90°, supplementary angles add up to 180°, and each step on an 8-point compass is 45°.'
+      },
+      // T5: Decimals, Money & Powers of 10
+      {
+        id: 't5_dec_ops_money',
+        topicId: 'decimals',
+        s1SubtopicId: 'dec_place_add_sub',
+        strand: 'T5: Decimals, Money & Powers of 10',
+        name: 'Ordering, Add/Subtract & ×/÷ Decimals & Money',
+        tip: 'Keep decimal points lined up vertically when adding, subtracting, or multiplying/dividing money and decimals.'
+      },
+      {
+        id: 't5_dec_powers_10',
+        topicId: 'decimals',
+        s1SubtopicId: 'dec_powers_10',
+        strand: 'T5: Decimals, Money & Powers of 10',
+        name: '× & ÷ by 10, 100, 1000 & Multiples Thereof',
+        tip: 'Multiplying shifts digits left (1 place for 10, 2 for 100). For × 30, multiply by 3 first and then by 10.'
       },
       // T6: Coordinates & Line Symmetry
       {
         id: 't6_coordinates',
         topicId: 'coordinates_symmetry',
+        s1SubtopicId: 'coord_plot',
         strand: 'T6: Coordinates & Line Symmetry',
-        name: 'Four-Quadrant Coordinates & Midpoints',
+        name: 'Reading & Plotting Coordinates (4 Quadrants)',
         tip: 'Remember "along the corridor (x), then up or down the stairs (y)".'
       },
       {
         id: 't6_line_symmetry',
         topicId: 'coordinates_symmetry',
+        s1SubtopicId: 'symmetry_lines',
         strand: 'T6: Coordinates & Line Symmetry',
-        name: 'Line Symmetry in 2D Shapes',
+        name: 'Line Symmetry on 2D Shapes',
         tip: 'A line of symmetry folds a shape in half so both sides match up identically.'
-      },
-      // T9: Fractions & Percentages
-      {
-        id: 't9_fractions',
-        topicId: 'fractions_percentages',
-        strand: 'T9: Fractions & Percentages',
-        name: 'Simplifying Fractions & Fraction of a Quantity',
-        tip: 'Divide numerator and denominator by their highest common factor to simplify. For a fraction of an amount, divide by the bottom and multiply by the top.'
-      },
-      {
-        id: 't9_fdp_percentages',
-        topicId: 'fractions_percentages',
-        strand: 'T9: Fractions & Percentages',
-        name: 'Fractions, Decimals & Percentages',
-        tip: 'Percent means "out of 100". Find 10% by dividing by 10, 5% by halving 10%, and 1% by dividing by 100.'
       }
     ];
 
     function generateQuestionForSubtopic(subtopicId, variantIdx) {
       switch (subtopicId) {
-        // T1.1 Place Value & Ordering
+        // T1.1 Read, Write, Order & Place Value (up to 1,000,000)
         case 't1_place_order': {
           if (variantIdx === 0) {
-            // Sample 6 distinct digits so the asked digit only appears once (no ambiguity like 48,821)
             const [hTh, tTh, th, h, t, u] = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 6);
             const num = hTh * 100000 + tTh * 10000 + th * 1000 + h * 100 + t * 10 + u;
             const correct = fmtInt(tTh * 10000);
@@ -606,10 +610,22 @@
           }
         }
 
-        // T1.2 Rounding & Powers of 10
-        case 't1_round_powers': {
+        // T1.2 Rounding to Nearest 10, 100, 1,000
+        case 't1_rounding_basic': {
           if (variantIdx === 0) {
-            const num = randInt(234150, 876840);
+            const num = randInt(1245, 9876);
+            const rounded = Math.round(num / 100) * 100;
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Round ${fmtInt(num)} to the nearest 100.`,
+              placeholder: 'Enter rounded whole number',
+              answer: String(rounded),
+              altAnswers: [fmtInt(rounded)],
+              explanation: `Look at the tens digit of ${fmtInt(num)}. Rounding to the nearest 100 gives ${fmtInt(rounded)}.`
+            };
+          } else {
+            const num = randInt(14150, 89840);
             const rounded = Math.round(num / 1000) * 1000;
             return {
               subtopicId,
@@ -618,28 +634,15 @@
               placeholder: 'Enter rounded whole number',
               answer: String(rounded),
               altAnswers: [fmtInt(rounded)],
-              explanation: `Look at the hundreds digit of ${fmtInt(num)}. Rounding to the nearest 1,000 gives ${fmtInt(rounded)}.`
-            };
-          } else {
-            const n = randInt(34, 98);
-            const mult = pick([20, 30, 400]);
-            const ans = n * mult;
-            return {
-              subtopicId,
-              type: 'numeric',
-              prompt: `Calculate:   ${n} × ${mult}`,
-              placeholder: 'Enter your answer',
-              answer: String(ans),
-              altAnswers: [fmtInt(ans)],
-              explanation: `Multiply ${n} by ${mult / (mult >= 100 ? 100 : 10)} first, then multiply by ${mult >= 100 ? 100 : 10} to get ${fmtInt(ans)}.`
+              explanation: `The hundreds digit is ${Math.floor((num % 1000) / 100)}, so ${fmtInt(num)} rounds to ${fmtInt(rounded)}.`
             };
           }
         }
 
-        // T2.1 Addition & Subtraction of Whole Numbers
+        // T2.1 Addition & Subtraction of Whole Numbers (up to 1,000,000)
         case 't2_add_sub': {
           if (variantIdx === 0) {
-            const a = randInt(24500, 68900), b = randInt(12400, 29800), ans = a + b;
+            const a = randInt(124500, 489200), b = randInt(112850, 394390), ans = a + b;
             return {
               subtopicId,
               type: 'numeric',
@@ -650,7 +653,7 @@
               explanation: `Adding column by column from right to left gives ${fmtInt(ans)}.`
             };
           } else {
-            const a = randInt(52000, 91000), b = randInt(14500, 38900), ans = a - b;
+            const a = randInt(520000, 950000), b = randInt(145000, 389000), ans = a - b;
             return {
               subtopicId,
               type: 'numeric',
@@ -663,10 +666,10 @@
           }
         }
 
-        // T2.2 Multiplication & Division of Whole Numbers
+        // T2.2 Multiplication & Division by Single Digits (up to 9)
         case 't2_mult_div': {
           if (variantIdx === 0) {
-            const a = randInt(2140, 6890), d = randInt(6, 9), ans = a * d;
+            const a = randInt(1245, 4860), d = randInt(4, 9), ans = a * d;
             return {
               subtopicId,
               type: 'numeric',
@@ -677,7 +680,7 @@
               explanation: `${fmtInt(a)} × ${d} = ${fmtInt(ans)}.`
             };
           } else {
-            const d = randInt(6, 9), quotient = randInt(420, 890), dividend = d * quotient;
+            const d = randInt(4, 9), quotient = randInt(125, 468), dividend = d * quotient;
             return {
               subtopicId,
               type: 'numeric',
@@ -690,119 +693,68 @@
           }
         }
 
-        // T3.1 Two-Step BODMAS Priority
-        case 't3_bodmas_basic': {
+        // T3.1 Rounding to Nearest 10,000 & 100,000
+        case 't3_rounding_large': {
+          const place = variantIdx === 0 ? 10000 : 100000;
+          const num = randInt(142500, 889500);
+          const rounded = Math.round(num / place) * place;
+          return {
+            subtopicId,
+            type: 'numeric',
+            prompt: `Round ${fmtInt(num)} to the nearest ${fmtInt(place)}.`,
+            placeholder: 'Enter rounded whole number',
+            answer: String(rounded),
+            altAnswers: [fmtInt(rounded)],
+            explanation: `Look at the digit immediately to the right of the ${fmtInt(place)}s column (5 or more rounds up), giving ${fmtInt(rounded)}.`
+          };
+        }
+
+        // T3.2 Order of Operations: Priority & Brackets
+        case 't3_bodmas': {
           if (variantIdx === 0) {
-            const multA = randInt(3, 6), multB = randInt(4, 8);
-            const start = multA * multB + randInt(5, 19);
-            const ans = start - multA * multB;
+            const a = randInt(4, 16), b = randInt(3, 8), c = randInt(3, 9);
+            const ans = a + b * c;
             return {
               subtopicId,
               type: 'numeric',
-              prompt: `Use BODMAS to calculate:   ${start} − ${multA} × ${multB}`,
+              prompt: `Use BODMAS to calculate:   ${a} + ${b} × ${c}`,
               placeholder: 'Enter your answer',
               answer: String(ans),
-              explanation: `Multiply before subtracting: ${multA} × ${multB} = ${multA * multB}, then ${start} − ${multA * multB} = ${ans}.`
+              explanation: `Multiply before adding: ${b} × ${c} = ${b * c}, then ${a} + ${b * c} = ${ans}.`
             };
           } else {
-            const divB = randInt(3, 7), q = randInt(4, 9), divA = divB * q;
-            const add = randInt(6, 18), ans = add + q;
+            const a = randInt(4, 12), b = randInt(2, 7), c = randInt(3, 8);
+            const ans = (a + b) * c;
             return {
               subtopicId,
               type: 'numeric',
-              prompt: `Use BODMAS to calculate:   ${add} + ${divA} ÷ ${divB}`,
+              prompt: `Use BODMAS to calculate:   (${a} + ${b}) × ${c}`,
               placeholder: 'Enter your answer',
               answer: String(ans),
-              explanation: `Divide before adding: ${divA} ÷ ${divB} = ${q}, then ${add} + ${q} = ${ans}.`
+              explanation: `Brackets come first: (${a} + ${b}) = ${a + b}, then ${a + b} × ${c} = ${ans}.`
             };
           }
         }
 
-        // T3.2 Brackets & Indices in BODMAS
-        case 't3_bodmas_brackets_indices': {
+        // T4.1 Acute, Obtuse, Straight, Reflex & Naming Angles (∠ABC)
+        case 't4_angles_types_naming': {
           if (variantIdx === 0) {
-            const b1 = randInt(9, 16), b2 = randInt(3, 6), mult = randInt(3, 6);
-            const ans = (b1 - b2) * mult;
+            const types = [
+              { deg: randInt(25, 82), name: 'Acute', desc: 'less than 90°' },
+              { deg: randInt(98, 172), name: 'Obtuse', desc: 'between 90° and 180°' },
+              { deg: 180, name: 'Straight', desc: 'equal to 180°' },
+              { deg: randInt(195, 340), name: 'Reflex', desc: 'between 180° and 360°' }
+            ];
+            const chosen = pick(types);
             return {
               subtopicId,
-              type: 'numeric',
-              prompt: `Use BODMAS to calculate:   (${b1} − ${b2}) × ${mult}`,
-              placeholder: 'Enter your answer',
-              answer: String(ans),
-              explanation: `Brackets first: (${b1} − ${b2}) = ${b1 - b2}, then ${b1 - b2} × ${mult} = ${ans}.`
+              type: 'mcq',
+              prompt: `An angle ∠ABC measures ${chosen.deg}°. What type of angle is ∠ABC?`,
+              options: ['Acute', 'Obtuse', 'Straight', 'Reflex'],
+              answer: chosen.name,
+              explanation: `Since ${chosen.deg}° is ${chosen.desc}, ∠ABC is classified as ${chosen.name.toLowerCase()}.`
             };
           } else {
-            const sq = pick([2, 3, 4, 5]), mult = randInt(2, 4), add = randInt(5, 14);
-            const ans = add + mult * (sq * sq);
-            return {
-              subtopicId,
-              type: 'numeric',
-              prompt: `Use BODMAS to calculate:   ${add} + ${mult} × ${sq}²`,
-              placeholder: 'Enter your answer',
-              answer: String(ans),
-              explanation: `Indices first: ${sq}² = ${sq * sq}. Multiply next: ${mult} × ${sq * sq} = ${mult * sq * sq}. Finally ${add} + ${mult * sq * sq} = ${ans}.`
-            };
-          }
-        }
-
-        // T4.1 Decimal Rounding, Ordering & Add/Subtract
-        case 't4_dec_place_ops': {
-          if (variantIdx === 0) {
-            const whole = randInt(12, 48), d1 = randInt(1, 8), d2 = randInt(1, 8), d3 = randInt(5, 9), d4 = randInt(1, 9);
-            const raw = Number(`${whole}.${d1}${d2}${d3}${d4}`);
-            const rounded = raw.toFixed(2);
-            return {
-              subtopicId,
-              type: 'numeric',
-              prompt: `Round ${raw} to 2 decimal places.`,
-              placeholder: 'e.g. 14.37',
-              answer: rounded,
-              explanation: `The 3rd decimal digit is ${d3} (5 or more), so round up to ${rounded}.`
-            };
-          } else {
-            const a = (randInt(1420, 3890) / 100), b = (randInt(645, 1385) / 100), ans = (a + b).toFixed(2);
-            return {
-              subtopicId,
-              type: 'numeric',
-              prompt: `Calculate:   ${a.toFixed(2)} + ${b.toFixed(2)}`,
-              placeholder: 'Enter decimal answer',
-              answer: ans,
-              explanation: `Lining up the decimal points: ${a.toFixed(2)} + ${b.toFixed(2)} = ${ans}.`
-            };
-          }
-        }
-
-        // T4.2 Multiply & Divide Decimals by 10, 100 & Multiples
-        case 't4_dec_mult_powers': {
-          if (variantIdx === 0) {
-            const base = randInt(125, 895) / 100, factor = pick([10, 100, 1000]);
-            const ans = Number((base * factor).toPrecision(6));
-            return {
-              subtopicId,
-              type: 'numeric',
-              prompt: `Calculate:   ${base} × ${fmtInt(factor)}`,
-              placeholder: 'Enter your answer',
-              answer: String(ans),
-              altAnswers: [fmtInt(ans)],
-              explanation: `Multiplying ${base} by ${fmtInt(factor)} shifts digits ${Math.log10(factor)} place(s) left, giving ${ans}.`
-            };
-          } else {
-            const mult = pick([20, 30, 40]), base = randInt(12, 45) / 10;
-            const ans = Number((base * mult).toPrecision(6));
-            return {
-              subtopicId,
-              type: 'numeric',
-              prompt: `Calculate:   ${base.toFixed(1)} × ${mult}`,
-              placeholder: 'Enter your answer',
-              answer: String(ans),
-              explanation: `Multiply by 10 first (${base.toFixed(1)} × 10 = ${Math.round(base * 10)}), then multiply by ${mult / 10} to get ${ans}.`
-            };
-          }
-        }
-
-        // T5.1 Angle Types & Protractor
-        case 't5_angles_measure_type': {
-          if (variantIdx === 0) {
             const angle = randInt(6, 31) * 5;
             const rad = (angle * Math.PI) / 180;
             const cx = 160, cy = 155, r = 115;
@@ -837,69 +789,129 @@
               altAnswers: [`${angle}°`],
               explanation: `Starting from 0° on the horizontal baseline, the crimson ray points directly to ${angle}°.`
             };
+          }
+        }
+
+        // T4.2 Complementary (90°), Supplementary (180°) & Eight Compass Points
+        case 't4_angles_comp_supp_compass': {
+          if (variantIdx === 0) {
+            const isComp = Math.random() < 0.5;
+            if (isComp) {
+              const a = randInt(18, 72), ans = 90 - a;
+              return {
+                subtopicId,
+                type: 'numeric',
+                suffix: '°',
+                prompt: `Two angles are complementary (they add up to 90°). One angle measures ${a}°. Calculate the other angle.`,
+                placeholder: 'Degrees',
+                answer: String(ans),
+                altAnswers: [`${ans}°`],
+                explanation: `Complementary angles form a right angle (90°): 90° − ${a}° = ${ans}°.`
+              };
+            } else {
+              const a = randInt(35, 145), ans = 180 - a;
+              return {
+                subtopicId,
+                type: 'numeric',
+                suffix: '°',
+                prompt: `Two angles are supplementary (they lie on a straight line and add up to 180°). One angle measures ${a}°. Calculate the missing angle.`,
+                placeholder: 'Degrees',
+                answer: String(ans),
+                altAnswers: [`${ans}°`],
+                explanation: `Supplementary angles add up to 180°: 180° − ${a}° = ${ans}°.`
+              };
+            }
           } else {
-            const types = [
-              { deg: randInt(22, 84), name: 'Acute' },
-              { deg: randInt(96, 172), name: 'Obtuse' },
-              { deg: 180, name: 'Straight' },
-              { deg: randInt(195, 340), name: 'Reflex' }
-            ];
-            const chosen = pick(types);
+            const compass = ['North', 'North-East', 'East', 'South-East', 'South', 'South-West', 'West', 'North-West'];
+            const startIdx = randInt(0, 7);
+            const steps = pick([1, 2, 3, 4, 5]);
+            const deg = steps * 45;
+            const clockwise = Math.random() < 0.65;
+            const endIdx = clockwise ? (startIdx + steps) % 8 : (startIdx - steps + 8) % 8;
+            const correct = compass[endIdx];
             return {
               subtopicId,
               type: 'mcq',
-              prompt: `What is the correct mathematical name for an angle measuring ${chosen.deg}°?`,
-              options: ['Acute', 'Obtuse', 'Straight', 'Reflex'],
-              answer: chosen.name,
-              explanation: `An angle of ${chosen.deg}° is classified as ${chosen.name.toLowerCase()}.`
+              prompt: `You are facing ${compass[startIdx]}. You turn ${deg}° ${clockwise ? 'clockwise' : 'anticlockwise'}. Which compass direction are you now facing?`,
+              options: buildUniqueOptions(correct, [
+                compass[(endIdx + 1) % 8],
+                compass[(endIdx + 4) % 8],
+                compass[(endIdx + 7) % 8],
+                compass[(startIdx + 2) % 8]
+              ]),
+              answer: correct,
+              explanation: `${deg}° ÷ 45° = ${steps} step(s) ${clockwise ? 'clockwise' : 'anticlockwise'} from ${compass[startIdx]} brings you to ${correct}.`
             };
           }
         }
 
-        // T5.2 Angle Properties (Straight line, Triangles & Vertically Opposite)
-        case 't5_angles_properties': {
+        // T5.1 Ordering, Add/Subtract & ×/÷ Decimals & Money
+        case 't5_dec_ops_money': {
           if (variantIdx === 0) {
-            const given = randInt(108, 154), missing = 180 - given;
-            const rad = ((180 - given) * Math.PI) / 180;
-            const ox = 130, oy = 130, len = 95, arcR = 26;
-            const ax = ox + arcR * Math.cos(rad), ay = oy - arcR * Math.sin(rad);
-            const svg = `
-              <svg viewBox="0 0 260 165" class="w-72 h-auto">
-                <line x1="25" y1="${oy}" x2="235" y2="${oy}" stroke="#111827" stroke-width="2.5"/>
-                <line x1="${ox}" y1="${oy}" x2="${(ox + len * Math.cos(rad)).toFixed(1)}" y2="${(oy - len * Math.sin(rad)).toFixed(1)}" stroke="#990000" stroke-width="2.2"/>
-                <path d="M ${ox - arcR} ${oy} A ${arcR} ${arcR} 0 0 1 ${ax.toFixed(1)} ${ay.toFixed(1)}" fill="none" stroke="#475569" stroke-width="1.6"/>
-                <path d="M ${ax.toFixed(1)} ${ay.toFixed(1)} A ${arcR} ${arcR} 0 0 1 ${ox + arcR} ${oy}" fill="none" stroke="#990000" stroke-width="1.8"/>
-                <text x="${ox - 62}" y="${oy - 24}" font-size="13" font-weight="700" fill="#1E293B">${given}°</text>
-                <text x="${ox + 34}" y="${oy - 14}" font-size="15" font-weight="800" font-style="italic" fill="#990000">y</text>
-                <text x="130" y="154" text-anchor="middle" font-size="10" font-weight="600" fill="#64748B">Not drawn to scale</text>
-              </svg>`;
+            const isAdd = Math.random() < 0.5;
+            const a = roundTo(randInt(12, 48) + randInt(15, 85) / 100, 2);
+            const b = roundTo(randInt(3, 11) + randInt(1, 9) / 10, 1);
+            const ans = roundTo(isAdd ? a + b : a - b, 2);
             return {
               subtopicId,
               type: 'numeric',
-              suffix: '°',
-              prompt: `Angles on a straight line add up to 180°. Calculate the size of angle y.`,
-              visualSvg: svg,
-              placeholder: 'Degrees',
-              answer: String(missing),
-              altAnswers: [`${missing}°`],
-              explanation: `Angles on a straight line sum to 180°: y = 180° − ${given}° = ${missing}°.`
+              prompt: `Calculate:   ${a.toFixed(2)} ${isAdd ? '+' : '−'} ${b}`,
+              placeholder: 'e.g. 18.45',
+              answer: ans.toFixed(2),
+              altAnswers: [String(ans)],
+              explanation: `Lining up the decimal points vertically: ${a.toFixed(2)} ${isAdd ? '+' : '−'} ${b.toFixed(2)} = ${ans.toFixed(2)}.`
             };
           } else {
-            const a = randInt(48, 76), b = randInt(42, 68), ans = 180 - a - b;
+            const cost = roundTo(randInt(14, 38) + pick([0.25, 0.5, 0.75]), 2);
+            const sell = roundTo(cost + randInt(4, 15) + pick([0.2, 0.45, 0.8]), 2);
+            const profit = roundTo(sell - cost, 2);
             return {
               subtopicId,
               type: 'numeric',
-              suffix: '°',
-              prompt: `Two angles inside a triangle measure ${a}° and ${b}°. Calculate the size of the third angle.`,
-              placeholder: 'Degrees',
-              answer: String(ans),
-              altAnswers: [`${ans}°`],
-              explanation: `Angles in a triangle add up to 180°: 180° − (${a}° + ${b}°) = 180° − ${a + b}° = ${ans}°.`
+              prefix: '£',
+              prompt: `A shop buys a jacket for £${cost.toFixed(2)} and sells it for £${sell.toFixed(2)}. Calculate the profit.`,
+              placeholder: 'e.g. 8.50',
+              answer: profit.toFixed(2),
+              altAnswers: [`£${profit.toFixed(2)}`, String(profit)],
+              explanation: `Profit = Selling Price − Cost Price = £${sell.toFixed(2)} − £${cost.toFixed(2)} = £${profit.toFixed(2)}.`
             };
           }
         }
 
-        // T6.1 Four-Quadrant Coordinates
+        // T5.2 × & ÷ by 10, 100, 1000 & Multiples Thereof
+        case 't5_dec_powers_10': {
+          if (variantIdx === 0) {
+            const pow = pick([10, 100]);
+            const multDigit = pick([1, 2, 3, 4]);
+            const factor = pow * multDigit;
+            const a = roundTo(randInt(1, 14) + randInt(12, 89) / 100, 2);
+            const ans = roundTo(a * factor, 2);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Calculate:   ${a} × ${factor}`,
+              placeholder: 'Enter your answer',
+              answer: String(ans),
+              altAnswers: [ans.toFixed(2), fmtInt(ans)],
+              explanation: `${multDigit > 1 ? `Multiply ${a} by ${multDigit} first, then shift digits ${Math.log10(pow)} place(s) left to get ` : `Shift digits ${Math.log10(pow)} place(s) left to get `}${ans}.`
+            };
+          } else {
+            const pow = pick([10, 100]);
+            const start = randInt(120, 950);
+            const ans = roundTo(start / pow, 2);
+            return {
+              subtopicId,
+              type: 'numeric',
+              prompt: `Calculate:   ${start} ÷ ${pow}`,
+              placeholder: 'Enter your answer',
+              answer: String(ans),
+              altAnswers: [ans.toFixed(2)],
+              explanation: `Dividing by ${pow} moves the digits ${Math.log10(pow)} place(s) to the right: ${start} ÷ ${pow} = ${ans}.`
+            };
+          }
+        }
+
+        // T6.1 Four-Quadrant Coordinates (Plotting & Reading — No Midpoints)
         case 't6_coordinates': {
           if (variantIdx === 0) {
             const tx = pick([-4, -3, -2, -1, 1, 2, 3, 4]);
@@ -912,36 +924,34 @@
               explanation: `Start at (0, 0), move ${tx > 0 ? tx + ' right' : Math.abs(tx) + ' left'} along the x-axis, then ${ty > 0 ? ty + ' up' : Math.abs(ty) + ' down'} on the y-axis to reach (${tx}, ${ty}).`
             };
           } else {
-            const x1 = pick([-4, -2, 0, 2]), x2 = pick([4, 6, 8]);
-            const y1 = pick([-4, -2, 2, 4]), y2 = pick([-2, 0, 2, 6]);
-            const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-            const correct = `(${mx}, ${my})`;
+            const px = pick([-4, -3, -2, -1, 1, 2, 3, 4]);
+            const py = pick([-4, -3, -2, -1, 1, 2, 3, 4]);
+            const correct = `(${px}, ${py})`;
             return {
               subtopicId,
               type: 'mcq',
-              prompt: `Find the coordinates of the midpoint of the line segment joining A(${x1}, ${y1}) and B(${x2}, ${y2}).`,
+              prompt: `What are the coordinates of point P shown on the four-quadrant grid below?`,
+              visualSvg: buildStaticCoordinateGridSVG(px, py, 'P'),
               options: buildUniqueOptions(correct, [
-                `(${mx + 1}, ${my})`,
-                `(${mx}, ${my + 1})`,
-                `(${my}, ${mx})`,
-                `(${x2 - x1}, ${y2 - y1})`,
-                `(${x1 + x2}, ${y1 + y2})`,
-                `(${mx - 1}, ${my - 1})`
+                `(${py}, ${px})`,
+                `(${-px}, ${py})`,
+                `(${px}, ${-py})`,
+                `(${-px}, ${-py})`
               ]),
               answer: correct,
-              explanation: `Average the x-coordinates ((${x1} + ${x2}) ÷ 2 = ${mx}) and the y-coordinates ((${y1} + ${y2}) ÷ 2 = ${my}) to get ${correct}.`
+              explanation: `Along the corridor (x-axis) to ${px}, then up/down the stairs (y-axis) to ${py}, giving ${correct}.`
             };
           }
         }
 
-        // T6.2 Line Symmetry
+        // T6.2 Line Symmetry on 2D Shapes
         case 't6_line_symmetry': {
           const shapes = [
             { name: 'Regular Pentagon', lines: '5', svg: `<svg viewBox="0 0 180 160" class="w-44 h-auto"><polygon points="90,20 156,68 131,144 49,144 24,68" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>` },
             { name: 'Isosceles Trapezium', lines: '1', svg: `<svg viewBox="0 0 180 150" class="w-44 h-auto"><polygon points="55,30 125,30 155,120 25,120" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>` },
             { name: 'Parallelogram', lines: '0', svg: `<svg viewBox="0 0 190 150" class="w-44 h-auto"><polygon points="50,30 165,30 140,120 25,120" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>` },
             { name: 'Regular Hexagon', lines: '6', svg: `<svg viewBox="0 0 180 160" class="w-44 h-auto"><polygon points="90,18 152,54 152,118 90,154 28,118 28,54" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>` },
-            { name: 'Kite', lines: '1', svg: `<svg viewBox="0 0 180 160" class="w-44 h-auto"><polygon points="90,16 145,62 90,148 35,62" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>` },
+            { name: 'Equilateral Triangle', lines: '3', svg: `<svg viewBox="0 0 180 160" class="w-44 h-auto"><polygon points="90,22 155,138 25,138" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>` },
             { name: 'Rectangle (not a square)', lines: '2', svg: `<svg viewBox="0 0 190 140" class="w-44 h-auto"><rect x="25" y="30" width="140" height="80" fill="#FEF9C3" stroke="#990000" stroke-width="2.5"/></svg>` }
           ];
           const chosen = shapes[(variantIdx * 3 + randInt(0, 2)) % shapes.length];
@@ -950,78 +960,12 @@
             type: 'mcq',
             prompt: `How many lines of symmetry does this ${chosen.name} have?`,
             visualSvg: chosen.svg,
-            options: ['0', '1', '2', '5', '6'],
+            options: ['0', '1', '2', '3', '5', '6'].includes(chosen.lines)
+              ? buildUniqueOptions(chosen.lines, ['0', '1', '2', '3', '4', '5', '6'])
+              : ['0', '1', '2', '5', '6'],
             answer: chosen.lines,
             explanation: `A ${chosen.name.toLowerCase()} has ${chosen.lines} line(s) of symmetry.`
           };
-        }
-
-        // T9.1 Fractions
-        case 't9_fractions': {
-          if (variantIdx === 0) {
-            const pairs = [
-              { num: 18, den: 24, ans: '3/4', wrong: ['9/12', '2/3', '6/8'], hcf: 6 },
-              { num: 15, den: 35, ans: '3/7', wrong: ['5/7', '3/5', '1/3'], hcf: 5 },
-              { num: 16, den: 20, ans: '4/5', wrong: ['8/10', '3/4', '2/5'], hcf: 4 },
-              { num: 21, den: 28, ans: '3/4', wrong: ['7/14', '2/3', '3/7'], hcf: 7 }
-            ];
-            const p = pick(pairs);
-            const [ansNum, ansDen] = p.ans.split('/');
-            return {
-              subtopicId,
-              type: 'mcq',
-              prompt: `Simplify the fraction ${fracHTML(p.num, p.den)} fully.`,
-              options: buildUniqueOptions(p.ans, p.wrong),
-              answer: p.ans,
-              explanation: `Divide both top and bottom by ${p.hcf}: ${p.num} ÷ ${p.hcf} = ${ansNum} and ${p.den} ÷ ${p.hcf} = ${ansDen}, giving ${fracHTML(ansNum, ansDen)}.`
-            };
-          } else {
-            const den = pick([4, 5, 6, 8]);
-            const num = randInt(2, den - 1);
-            const total = den * randInt(6, 14);
-            const ans = (total / den) * num;
-            return {
-              subtopicId,
-              type: 'numeric',
-              prompt: `Calculate ${fracHTML(num, den)} of ${total}.`,
-              placeholder: 'Enter your answer',
-              answer: String(ans),
-              explanation: `First find ${fracHTML(1, den)} of ${total}: ${total} ÷ ${den} = ${total / den}. Then multiply by ${num}: ${total / den} × ${num} = ${ans}.`
-            };
-          }
-        }
-
-        // T9.2 FDP & Percentages
-        case 't9_fdp_percentages': {
-          if (variantIdx === 0) {
-            const items = [
-              { num: 3, den: 4, pct: '75%', dec: '0.75' },
-              { num: 2, den: 5, pct: '40%', dec: '0.4' },
-              { num: 7, den: 20, pct: '35%', dec: '0.35' },
-              { num: 3, den: 10, pct: '30%', dec: '0.3' }
-            ];
-            const item = pick(items);
-            return {
-              subtopicId,
-              type: 'mcq',
-              prompt: `Write the fraction ${fracHTML(item.num, item.den)} as a percentage.`,
-              options: buildUniqueOptions(item.pct, ['25%', '45%', '60%', '80%']),
-              answer: item.pct,
-              explanation: `${fracHTML(item.num, item.den)} = ${item.dec} = ${item.pct}.`
-            };
-          } else {
-            const pct = pick([15, 25, 30, 35, 40]);
-            const amount = pick([60, 80, 120, 140, 200]);
-            const ans = (pct / 100) * amount;
-            return {
-              subtopicId,
-              type: 'numeric',
-              prompt: `Calculate ${pct}% of ${amount}.`,
-              placeholder: 'Enter your answer',
-              answer: String(ans),
-              explanation: `10% of ${amount} = ${amount / 10}. Using 10% and 5% building blocks gives ${pct}% of ${amount} = ${ans}.`
-            };
-          }
         }
       }
     }
@@ -1122,7 +1066,7 @@
               ? 'border-crimson bg-crimson-50 text-crimson-dark shadow-xs'
               : 'border-slate-200 bg-white hover:border-gold hover:bg-amber-50/40 text-slate-800'
           }`;
-          btn.innerHTML = `<span>${formatMathFractions(opt)}</span><span class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+          btn.innerHTML = `<span>${opt}</span><span class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${
             isSelected ? 'border-crimson bg-crimson text-white text-xs' : 'border-slate-300'
           }">${isSelected ? '✓' : ''}</span>`;
           btn.onclick = () => {
@@ -1201,38 +1145,37 @@
         const vLine = document.createElementNS(svgNS, 'line');
         vLine.setAttribute('x1', px); vLine.setAttribute('y1', pad);
         vLine.setAttribute('x2', px); vLine.setAttribute('y2', size - pad);
-        vLine.setAttribute('stroke', isAxis ? '#111827' : '#CBD5E1');
-        vLine.setAttribute('stroke-width', isAxis ? '2' : '1');
+        vLine.setAttribute('stroke', isAxis ? '#990000' : '#CBD5E1');
+        vLine.setAttribute('stroke-width', isAxis ? '1.8' : '1');
         svg.appendChild(vLine);
 
         const hLine = document.createElementNS(svgNS, 'line');
         hLine.setAttribute('x1', pad); hLine.setAttribute('y1', py);
         hLine.setAttribute('x2', size - pad); hLine.setAttribute('y2', py);
-        hLine.setAttribute('stroke', isAxis ? '#111827' : '#CBD5E1');
-        hLine.setAttribute('stroke-width', isAxis ? '2' : '1');
+        hLine.setAttribute('stroke', isAxis ? '#990000' : '#CBD5E1');
+        hLine.setAttribute('stroke-width', isAxis ? '1.8' : '1');
         svg.appendChild(hLine);
 
         if (i !== 0) {
           const tx = document.createElementNS(svgNS, 'text');
           tx.setAttribute('x', px); tx.setAttribute('y', toPxY(0) + 13);
-          tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('font-size', '9'); tx.setAttribute('fill', '#475569');
+          tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('font-size', '9.5'); tx.setAttribute('fill', '#475569');
           tx.textContent = i; svg.appendChild(tx);
 
           const ty = document.createElementNS(svgNS, 'text');
           ty.setAttribute('x', toPxX(0) - 8); ty.setAttribute('y', py + 3);
-          ty.setAttribute('text-anchor', 'end'); ty.setAttribute('font-size', '9'); ty.setAttribute('fill', '#475569');
+          ty.setAttribute('text-anchor', 'end'); ty.setAttribute('font-size', '9.5'); ty.setAttribute('fill', '#475569');
           ty.textContent = i; svg.appendChild(ty);
         }
       }
 
-      // Subtle integer grid intersection markers so snap points are visually clear
       for (let gx = -5; gx <= 5; gx++) {
         for (let gy = -5; gy <= 5; gy++) {
           const dot = document.createElementNS(svgNS, 'circle');
           dot.setAttribute('cx', toPxX(gx));
           dot.setAttribute('cy', toPxY(gy));
           dot.setAttribute('r', '1.8');
-          dot.setAttribute('fill', (gx === 0 || gy === 0) ? '#334155' : '#94A3B8');
+          dot.setAttribute('fill', (gx === 0 || gy === 0) ? '#990000' : '#94A3B8');
           svg.appendChild(dot);
         }
       }
@@ -1245,8 +1188,8 @@
       if (selX !== null && selY !== null) {
         const circle = document.createElementNS(svgNS, 'circle');
         circle.setAttribute('cx', toPxX(selX)); circle.setAttribute('cy', toPxY(selY));
-        circle.setAttribute('r', '6.5'); circle.setAttribute('fill', '#990000');
-        circle.setAttribute('stroke', '#EAB932'); circle.setAttribute('stroke-width', '2.5');
+        circle.setAttribute('r', '6.5'); circle.setAttribute('fill', '#EAB932');
+        circle.setAttribute('stroke', '#990000'); circle.setAttribute('stroke-width', '2.5');
         svg.appendChild(circle);
       }
 
@@ -1355,6 +1298,7 @@
         const ratio = st.correct / st.total;
         const card = document.createElement('div');
         card.className = 'p-3.5 rounded-xl border text-xs space-y-1.5';
+        const s1Url = `s1.html?topic=${st.topicId}&subtopic=${st.s1SubtopicId}`;
 
         if (ratio < 0.5) {
           redCount++;
@@ -1367,7 +1311,7 @@
             </div>
             <p class="text-rose-800/90 leading-relaxed">${st.tip}</p>
             <div class="pt-1 no-print">
-              <a href="s1.html?topic=${st.topicId}" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-crimson hover:underline">
+              <a href="${s1Url}" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-crimson hover:underline">
                 Practise ${st.strand} in S1 Generator ↗
               </a>
             </div>`;
@@ -1383,7 +1327,7 @@
             </div>
             <p class="text-amber-900/90 leading-relaxed">${st.tip}</p>
             <div class="pt-1 no-print">
-              <a href="s1.html?topic=${st.topicId}" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-900 hover:underline">
+              <a href="${s1Url}" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-amber-900 hover:underline">
                 Practise ${st.strand} in S1 Generator ↗
               </a>
             </div>`;
@@ -1447,9 +1391,10 @@
             </div>
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${st.name}</span>
           </div>
+          ${q.visualSvg ? `<div class="pt-1">${q.visualSvg}</div>` : ''}
           <div class="flex flex-wrap gap-4 text-xs font-semibold pt-1">
-            <span class="${correct ? 'text-emerald-700' : 'text-rose-700'}">Your Answer: <strong>${userAns ? formatMathFractions(userAns) : 'Skipped'}</strong></span>
-            ${!correct ? `<span class="text-emerald-800">Correct Answer: <strong>${q.prefix || ''}${formatMathFractions(q.answer)}${q.suffix || ''}</strong></span>` : ''}
+            <span class="${correct ? 'text-emerald-700' : 'text-rose-700'}">Your Answer: <strong>${userAns ? userAns : 'Skipped'}</strong></span>
+            ${!correct ? `<span class="text-emerald-800">Correct Answer: <strong>${q.prefix || ''}${q.answer}${q.suffix || ''}</strong></span>` : ''}
           </div>
           <p class="text-xs text-slate-600 bg-white/80 p-2.5 rounded-lg border border-slate-200/80">
             <strong>Method:</strong> ${q.explanation}

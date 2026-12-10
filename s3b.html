@@ -631,6 +631,7 @@
     // 2. APPLICATION STATE (with S3B LocalStorage persistence)
     // =========================================================================
     const STORAGE_VISIBLE_KEY = 'phs_s3b_visible_topics_v1.1';
+    localStorage.removeItem('phs_s1_visible_topics_v1');
     const STORAGE_CHECKLIST_KEY = 'phs_s3b_pupil_checklist_v1';
 
     function loadSavedVisibleTopics() {

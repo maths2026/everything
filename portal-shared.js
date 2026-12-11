@@ -18,15 +18,36 @@
   `;
   document.head.appendChild(style);
 
-  // 2. Read the page-specific version (e.g. data-version="v1.3") if provided
+  // 2. Read the page-specific version
   const currentScript = document.currentScript;
   const pageVersion = currentScript && currentScript.dataset.version
     ? currentScript.dataset.version
     : 'v1.0';
 
-  // 3. Create and append the footer to the bottom of <body>
+  // 3. Create footer
   const footer = document.createElement('footer');
   footer.className = 'app-footer no-print';
-  footer.textContent = `PHS | acamapps 2026 | ${pageVersion}`;
+  footer.innerHTML = `<span>PHS | acamapps 2026 | ${pageVersion}</span>`;
+
+  // 4. Show total visit counter on index page only
+  const path = window.location.pathname;
+  const isHomePage = path.endsWith('/') || path.endsWith('/index.html');
+
+  if (isHomePage) {
+    const counterSpan = document.createElement('span');
+    counterSpan.id = 'visit-counter';
+    counterSpan.className = 'ml-2 text-slate-500 font-medium';
+    footer.appendChild(counterSpan);
+
+    fetch('https://acamapps.goatcounter.com/counter/TOTAL.json')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && data.count) {
+          counterSpan.textContent = `• Visits: ${data.count}`;
+        }
+      })
+      .catch(() => {});
+  }
+
   document.body.appendChild(footer);
 })();

@@ -1128,7 +1128,7 @@
       const status = document.createElement('div');
       status.className = 'text-xs font-extrabold px-3 py-1 rounded-full ' +
         (savedCoord ? 'bg-amber-100 text-crimson-dark border border-amber-300' : 'bg-slate-200 text-slate-600');
-      status.textContent = savedCoord ? `Selected Point: ${savedCoord}` : 'Tap any grid intersection to place your point';
+      status.textContent = savedCoord ? 'Point plotted on grid (tap another intersection to move)' : 'Tap any grid intersection to place your point';
       container.appendChild(status);
 
       const size = 320, pad = 28, step = (size - pad * 2) / 10;

@@ -348,6 +348,10 @@
             <button onclick="startNewBlockTest()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition">
               New Test Paper
             </button>
+            <button onclick="window.print()" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              Print Test
+            </button>
             <button onclick="gradeBlockTest()" id="submitTestBtn" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-sm transition">
               Submit &amp; Mark Test
             </button>
@@ -362,7 +366,7 @@
               <div class="text-3xl font-extrabold mt-1"><span id="testScoreMarks">0</span> / 40 Marks (<span id="testScorePct">0%</span>)</div>
               <p id="testFeedbackText" class="text-sm text-amber-100 mt-1"></p>
             </div>
-            <button onclick="startNewBlockTest()" class="px-4 py-2.5 rounded-xl bg-gold text-crimson-dark hover:bg-amber-300 font-extrabold text-sm transition self-start sm:self-center">
+            <button onclick="startNewBlockTest()" class="px-4 py-2.5 rounded-xl bg-gold text-crimson-dark hover:bg-amber-300 font-extrabold text-sm transition self-start sm:self-center no-print">
               Try Another 40-Mark Paper
             </button>
           </div>
@@ -2077,7 +2081,7 @@
     function renderBlockTest() {
       const container = document.getElementById('testQuestionsContainer');
       container.innerHTML = state.testQuestions.map((q, idx) => `
-        <div id="tcard-${q.uid}" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div id="tcard-${q.uid}" class="print-break bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-lg bg-crimson text-white font-extrabold text-xs">Question ${idx + 1}</span>
@@ -2089,7 +2093,7 @@
             <div>${q.prompt}</div>
             ${q.diagramHTML || ''}
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3 no-print">
             <input type="text" id="tinput-${q.uid}" placeholder="${q.placeholder}"
               class="px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-crimson font-mono text-sm w-56" />
             <span id="tmark-${q.uid}" class="text-xs font-extrabold"></span>

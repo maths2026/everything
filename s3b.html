@@ -343,10 +343,20 @@
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold text-crimson-dark font-extrabold text-xs mb-1">PHS S3B Assessment Simulation</span>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">40-Mark S3B Block Test</h2>
             <p class="text-sm text-slate-500">20 freshly generated questions (2 marks each) balanced across your active S3B Block 1 &amp; Block 2 topics.</p>
+            <div class="hidden print:flex flex-wrap gap-6 mt-3 pt-3 border-t border-slate-300 text-xs font-bold text-slate-800">
+              <span>Name: ____________________________</span>
+              <span>Class: __________</span>
+              <span>Date: ______________</span>
+              <span>Score: ______ / 40</span>
+            </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 no-print">
             <button onclick="startNewBlockTest()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition">
               New Test Paper
+            </button>
+            <button onclick="window.print()" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              Print Test
             </button>
             <button onclick="gradeBlockTest()" id="submitTestBtn" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-sm transition">
               Submit &amp; Mark Test
@@ -2069,7 +2079,7 @@
     function renderBlockTest() {
       const container = document.getElementById('testQuestionsContainer');
       container.innerHTML = state.testQuestions.map((q, idx) => `
-        <div id="tcard-${q.uid}" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div id="tcard-${q.uid}" class="print-break bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-lg bg-crimson text-white font-extrabold text-xs">Question ${idx + 1}</span>
@@ -2081,10 +2091,13 @@
             <div>${q.prompt}</div>
             ${q.diagramHTML || ''}
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3 no-print">
             <input type="text" id="tinput-${q.uid}" placeholder="${q.placeholder}"
               class="px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-crimson font-mono text-sm w-56" />
             <span id="tmark-${q.uid}" class="text-xs font-extrabold"></span>
+          </div>
+          <div class="hidden print:block mt-4 pt-6 border-b border-dashed border-slate-300 text-xs font-semibold text-slate-500">
+            Working &amp; Answer:
           </div>
           <div id="tsol-${q.uid}" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
             <strong>Answer: ${q.answerHTML || q.answer}</strong> — ${q.worked}

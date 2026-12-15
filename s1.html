@@ -485,7 +485,7 @@
         icon: '🧭',
         subtopics: [
           { id: 'coord_read_plot', name: 'Reading & Plotting Coordinates (4 Quadrants)' },
-          { id: 'coord_midpoint_shape', name: 'Midpoints & Shape Vertices' },
+          { id: 'coord_shape_vertices', name: 'Shape Vertices & Missing Coordinates' },
           { id: 'symmetry_lines', name: 'Line Symmetry' }
         ]
       },
@@ -591,7 +591,7 @@
     // =========================================================================
     const STORAGE_VISIBLE_KEY = 'phs_s1_visible_topics_v1.1';
     localStorage.removeItem('phs_s1_visible_topics_v1');
-    const STORAGE_CHECKLIST_KEY = 'phs_s1_pupil_checklist_v3';
+    const STORAGE_CHECKLIST_KEY = 'phs_s1_pupil_checklist_v4';
 
     function loadSavedVisibleTopics() {
       try {
@@ -665,10 +665,12 @@
       const line1 = s1.padStart(width, ' ');
       const line2 = op + s2.padStart(width - 1, ' ');
       const rule = '─'.repeat(width);
-      return `<pre class="chimney-grid inline-block bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-base font-bold text-slate-800 my-1">${line1}\n${line2}\n${rule}</pre>`;
+      return `<pre class="chimney-grid inline-block bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-base font-bold text-slate-800 my-1">${line1}
+${line2}
+${rule}</pre>`;
     }
 
-    function buildCoordinateSVG(points) {
+    function buildCoordinateSVG(points, options = {}) {
       const size = 260;
       const pad = 26;
       const step = (size - 2 * pad) / 10;
@@ -678,7 +680,7 @@
       let gridLines = '';
       let axisLabels = '';
 
-      for (let i = -5 <= 5 ? -5 : -5; i <= 5; i++) {
+      for (let i = -5; i <= 5; i++) {
         const pos = pad + (i + 5) * step;
         const isAxis = i === 0;
         const stroke = isAxis ? '#990000' : '#CBD5E1';
@@ -699,22 +701,123 @@
         const lx = pt.x >= 4 ? cx - 10 : cx + 9;
         const ly = pt.y >= 4 ? cy + 14 : cy - 8;
         pointMarkers += `
-          <circle cx="${cx}" cy="${cy}" r="5" fill="#EAB932" stroke="#990000" stroke-width="2" />
-          <text x="${lx}" y="${ly}" font-size="11.5" font-weight="800" font-family="Inter, sans-serif" fill="#990000">${pt.label}</text>
+          <circle cx="${cx}" cy="${cy}" r="5" fill="${pt.fill || '#EAB932'}" stroke="${pt.stroke || '#990000'}" stroke-width="2" />
+          <text x="${lx}" y="${ly}" font-size="11.5" font-weight="800" font-family="Inter, sans-serif" fill="${pt.stroke || '#990000'}">${pt.label}</text>
         `;
       });
 
+      const plotId = options.interactiveId || '';
+      const interactiveOverlay = plotId ? `
+        <g id="plot-user-marker-${plotId}" class="hidden pointer-events-none">
+          <circle id="plot-user-circle-${plotId}" cx="0" cy="0" r="5.5" fill="#EAB932" stroke="#990000" stroke-width="2" />
+          <text id="plot-user-label-${plotId}" x="0" y="0" font-size="11.5" font-weight="800" font-family="Inter, sans-serif" fill="#990000">${options.pointLabel || 'P'}</text>
+        </g>
+        <g id="plot-correct-marker-${plotId}" class="hidden pointer-events-none">
+          <circle cx="${toSvgX(options.targetX || 0)}" cy="${toSvgY(options.targetY || 0)}" r="6" fill="#10B981" stroke="#065F46" stroke-width="2" />
+          <text x="${(options.targetX || 0) >= 4 ? toSvgX(options.targetX || 0) - 10 : toSvgX(options.targetX || 0) + 9}" y="${(options.targetY || 0) >= 4 ? toSvgY(options.targetY || 0) + 14 : toSvgY(options.targetY || 0) - 8}" font-size="11.5" font-weight="800" font-family="Inter, sans-serif" fill="#065F46">${options.pointLabel || 'P'}</text>
+        </g>
+        <rect x="${pad - step / 2}" y="${pad - step / 2}" width="${size - 2 * pad + step}" height="${size - 2 * pad + step}" fill="transparent" class="cursor-crosshair" />
+      ` : '';
+
+      const svgEvents = plotId
+        ? `onclick="handleGridPlotClick(event, '${plotId}')" onmousemove="handleGridPlotHover(event, '${plotId}')" onmouseleave="handleGridPlotLeave('${plotId}')"`
+        : '';
+
+      const hoverGuide = plotId ? `
+        <circle id="plot-hover-${plotId}" cx="0" cy="0" r="4.5" fill="rgba(234, 185, 50, 0.35)" stroke="#990000" stroke-width="1.5" stroke-dasharray="2,2" class="hidden pointer-events-none" />
+      ` : '';
+
+      const statusBadge = plotId ? `
+        <div class="mt-1.5 flex items-center justify-between text-xs font-mono px-1">
+          <span class="text-slate-500">Clicked point:</span>
+          <span id="plot-readout-${plotId}" class="font-bold text-crimson">Click grid to plot</span>
+        </div>
+      ` : '';
+
       return `
-        <div class="my-2 inline-block bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
-          <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="max-w-full h-auto">
+        <div class="my-2 inline-block bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm select-none">
+          <svg id="plot-svg-${plotId}" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="max-w-full h-auto touch-manipulation" ${svgEvents}>
             ${gridLines}
             ${axisLabels}
             <text x="${size - pad + 9}" y="${toSvgY(0) + 4}" font-size="11" font-weight="700" fill="#990000">x</text>
             <text x="${toSvgX(0) + 6}" y="${pad - 7}" font-size="11" font-weight="700" fill="#990000">y</text>
             ${pointMarkers}
+            ${hoverGuide}
+            ${interactiveOverlay}
           </svg>
+          ${statusBadge}
         </div>
       `;
+    }
+
+    function snapSvgClientToGrid(evt, svgEl) {
+      const rect = svgEl.getBoundingClientRect();
+      const size = 260;
+      const pad = 26;
+      const step = (size - 2 * pad) / 10;
+      const svgX = ((evt.clientX - rect.left) / rect.width) * size;
+      const svgY = ((evt.clientY - rect.top) / rect.height) * size;
+      const gx = Math.max(-5, Math.min(5, Math.round((svgX - pad) / step - 5)));
+      const gy = Math.max(-5, Math.min(5, Math.round(5 - (svgY - pad) / step)));
+      return {
+        gx,
+        gy,
+        cx: pad + (gx + 5) * step,
+        cy: pad + (5 - gy) * step
+      };
+    }
+
+    function handleGridPlotHover(evt, plotId) {
+      const svgEl = document.getElementById(`plot-svg-${plotId}`);
+      const hoverEl = document.getElementById(`plot-hover-${plotId}`);
+      if (!svgEl || !hoverEl) return;
+      const { cx, cy } = snapSvgClientToGrid(evt, svgEl);
+      hoverEl.setAttribute('cx', cx);
+      hoverEl.setAttribute('cy', cy);
+      hoverEl.classList.remove('hidden');
+    }
+
+    function handleGridPlotLeave(plotId) {
+      const hoverEl = document.getElementById(`plot-hover-${plotId}`);
+      if (hoverEl) hoverEl.classList.add('hidden');
+    }
+
+    function handleGridPlotClick(evt, plotId) {
+      const svgEl = document.getElementById(`plot-svg-${plotId}`);
+      if (!svgEl) return;
+      const { gx, gy, cx, cy } = snapSvgClientToGrid(evt, svgEl);
+
+      const markerGroup = document.getElementById(`plot-user-marker-${plotId}`);
+      const circleEl = document.getElementById(`plot-user-circle-${plotId}`);
+      const labelEl = document.getElementById(`plot-user-label-${plotId}`);
+      if (markerGroup && circleEl && labelEl) {
+        circleEl.setAttribute('cx', cx);
+        circleEl.setAttribute('cy', cy);
+        labelEl.setAttribute('x', gx >= 4 ? cx - 10 : cx + 9);
+        labelEl.setAttribute('y', gy >= 4 ? cy + 14 : cy - 8);
+        markerGroup.classList.remove('hidden');
+      }
+
+      const coordStr = `(${gx}, ${gy})`;
+      const readoutEl = document.getElementById(`plot-readout-${plotId}`);
+      if (readoutEl) {
+        readoutEl.textContent = coordStr;
+      }
+
+      // Sync with any matching practice, drill, or test input field
+      ['input-', 'tinput-'].forEach(prefix => {
+        const inp = document.getElementById(`${prefix}${plotId}`);
+        if (inp) inp.value = coordStr;
+      });
+      if (state.drillQuestion && state.drillQuestion.plotId === plotId) {
+        const drillInp = document.getElementById('drillInput');
+        if (drillInp) drillInp.value = coordStr;
+      }
+    }
+
+    function revealPlottedTarget(plotId) {
+      const correctEl = document.getElementById(`plot-correct-marker-${plotId}`);
+      if (correctEl) correctEl.classList.remove('hidden');
     }
 
     // =========================================================================
@@ -737,8 +840,9 @@
 
       const qData = buildQuestionBySubtopic(topicObj.id, subObj.id, bge);
 
+      const uid = qData.plotId || ('q_' + Math.random().toString(36).slice(2, 10));
       return {
-        uid: 'q_' + Math.random().toString(36).slice(2, 10),
+        uid,
         topicId: topicObj.id,
         topicName: topicObj.name,
         subtopicId: subObj.id,
@@ -1117,6 +1221,28 @@
       if (subId === 'coord_read_plot') {
         const x = bge === 'Second Level' ? randInt(1, 5) : pick([-4, -3, -2, -1, 1, 2, 3, 4]);
         const y = bge === 'Second Level' ? randInt(1, 5) : pick([-4, -3, -2, -1, 1, 2, 3, 4]);
+        const isPlotting = Math.random() < 0.5;
+
+        if (isPlotting) {
+          const plotId = 'plot_' + Math.random().toString(36).slice(2, 10);
+          const svg = buildCoordinateSVG([], {
+            interactiveId: plotId,
+            pointLabel: 'P',
+            targetX: x,
+            targetY: y
+          });
+          return {
+            isPlotQuestion: true,
+            plotId,
+            prompt: `Click directly on the grid to plot point <strong>P(${x}, ${y})</strong>:<br>${svg}`,
+            answer: `(${x}, ${y})`,
+            acceptable: [`(${x}, ${y})`, `(${x},${y})`, `${x}, ${y}`, `${x},${y}`],
+            placeholder: 'Click on the grid above',
+            hint: `Start at (0, 0). Move ${Math.abs(x)} unit${Math.abs(x) === 1 ? '' : 's'} ${x >= 0 ? 'right' : 'left'} along the x-axis, then ${Math.abs(y)} unit${Math.abs(y) === 1 ? '' : 's'} ${y >= 0 ? 'up' : 'down'}.`,
+            worked: `From the origin (0, 0), move to <strong>x = ${x}</strong> and <strong>y = ${y}</strong>, then click the grid intersection to plot <strong>P(${x}, ${y})</strong>.`
+          };
+        }
+
         const svg = buildCoordinateSVG([{ x, y, label: 'P' }]);
         return {
           prompt: `Write down the coordinates of point <strong>P</strong> shown on the grid:<br>${svg}`,
@@ -1128,24 +1254,27 @@
         };
       }
 
-      if (subId === 'coord_midpoint_shape') {
-        const x1 = randInt(-4, 0);
-        const x2 = x1 + pick([2, 4, 6]);
-        const y1 = randInt(-4, 0);
-        const y2 = y1 + pick([2, 4, 6]);
-        const mx = (x1 + x2) / 2;
-        const my = (y1 + y2) / 2;
+      if (subId === 'coord_shape_vertices') {
+        const x1 = bge === 'Second Level' ? randInt(1, 2) : randInt(-4, -1);
+        const y1 = bge === 'Second Level' ? randInt(1, 2) : randInt(-4, -1);
+        const w = randInt(2, 4);
+        const h = randInt(2, 4);
+        const x2 = x1 + w;
+        const y2 = y1 + h;
+
         const svg = buildCoordinateSVG([
           { x: x1, y: y1, label: 'A' },
-          { x: x2, y: y2, label: 'B' }
+          { x: x2, y: y1, label: 'B' },
+          { x: x2, y: y2, label: 'C' }
         ]);
+
         return {
-          prompt: `Find the coordinates of the <strong>midpoint</strong> of the line segment joining <strong>A(${x1}, ${y1})</strong> and <strong>B(${x2}, ${y2})</strong>:<br>${svg}`,
-          answer: `(${mx}, ${my})`,
-          acceptable: [`(${mx}, ${my})`, `(${mx},${my})`, `${mx}, ${my}`, `${mx},${my}`],
-          placeholder: 'e.g. (1, 2)',
-          hint: 'Find the average (halfway value) of the x-coordinates, and the average of the y-coordinates.',
-          worked: `Midpoint x = (${x1} + ${x2}) ÷ 2 = ${mx}, and y = (${y1} + ${y2}) ÷ 2 = ${my}, giving <strong>(${mx}, ${my})</strong>.`
+          prompt: `Points <strong>A(${x1}, ${y1})</strong>, <strong>B(${x2}, ${y1})</strong>, and <strong>C(${x2}, ${y2})</strong> are three corners of a rectangle <strong>ABCD</strong>. Write down the coordinates of the fourth corner <strong>D</strong>:<br>${svg}`,
+          answer: `(${x1}, ${y2})`,
+          acceptable: [`(${x1}, ${y2})`, `(${x1},${y2})`, `${x1}, ${y2}`, `${x1},${y2}`],
+          placeholder: 'e.g. (-2, 3)',
+          hint: 'A rectangle has horizontal and vertical sides, so D shares its x-coordinate with A and its y-coordinate with C.',
+          worked: `Point D lines up vertically above A (x = ${x1}) and horizontally across from C (y = ${y2}), giving <strong>(${x1}, ${y2})</strong>.`
         };
       }
 
@@ -1849,16 +1978,16 @@
 
           <!-- Interactive Answer Bar -->
           <div class="flex flex-wrap items-center gap-2 no-print">
-            <input type="text" id="input-${q.uid}" placeholder="${q.placeholder}"
+            <input type="text" id="input-${q.uid}" placeholder="${q.placeholder}" ${q.isPlotQuestion ? 'readonly' : ''}
               onkeydown="if(event.key==='Enter') handlePracticeCheck('${q.uid}')"
-              class="px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15 font-mono text-sm w-48 sm:w-56" />
+              class="px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15 font-mono text-sm w-48 sm:w-56 ${q.isPlotQuestion ? 'bg-slate-50 text-crimson font-bold cursor-pointer' : ''}" />
             <button onclick="handlePracticeCheck('${q.uid}')" class="px-4 py-2 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm transition">
               Check
             </button>
             <button onclick="togglePanel('hint-${q.uid}')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold text-xs transition">
               Hint
             </button>
-            <button onclick="togglePanel('sol-${q.uid}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
+            <button onclick="togglePanel('sol-${q.uid}'); ${q.isPlotQuestion ? `revealPlottedTarget('${q.plotId}')` : ''}" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
               Show Solution
             </button>
           </div>
@@ -1900,13 +2029,16 @@
         fbEl.innerHTML = `✅ Correct! Well done.`;
         cardEl.classList.remove('border-slate-200', 'border-rose-300');
         cardEl.classList.add('border-emerald-400', 'bg-emerald-50/15');
+        if (q.isPlotQuestion) revealPlottedTarget(q.plotId);
         if (!q._scored) { q._scored = true; recordAttempt(true); }
       } else {
         fbEl.className = 'mt-3 text-sm font-bold text-crimson flex items-center gap-1.5';
-        fbEl.innerHTML = `❌ Not quite — check the Hint or Worked Solution and try again.`;
+        fbEl.innerHTML = q.isPlotQuestion && !inputEl.value
+          ? `⚠️ Click directly on a grid intersection above before checking.`
+          : `❌ Not quite — check the Hint or Worked Solution and try again.`;
         cardEl.classList.remove('border-slate-200', 'border-emerald-400');
         cardEl.classList.add('border-rose-300');
-        if (!q._scored) { q._scored = true; recordAttempt(false); }
+        if (!q._scored && inputEl.value) { q._scored = true; recordAttempt(false); }
       }
     }
 
@@ -1930,9 +2062,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <input type="text" id="drillInput" placeholder="${q.placeholder}" autofocus
+            <input type="text" id="drillInput" placeholder="${q.placeholder}" ${q.isPlotQuestion ? 'readonly' : 'autofocus'}
               onkeydown="if(event.key==='Enter') submitDrillAnswer()"
-              class="px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:outline-none focus:border-crimson font-mono text-base w-56" />
+              class="px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:outline-none focus:border-crimson font-mono text-base w-56 ${q.isPlotQuestion ? 'bg-slate-50 text-crimson font-bold cursor-pointer' : ''}" />
             <button onclick="submitDrillAnswer()" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm transition">
               Check Answer
             </button>
@@ -1951,6 +2083,8 @@
       const input = document.getElementById('drillInput');
       const fb = document.getElementById('drillFeedback');
       const isCorrect = checkUserAnswer(q, input.value);
+
+      if (q.isPlotQuestion) revealPlottedTarget(q.plotId);
 
       if (!q._scored) {
         q._scored = true;
@@ -2002,8 +2136,8 @@
           </div>
           <div class="text-base text-slate-800 mb-3">${q.prompt}</div>
           <div class="flex items-center gap-3 no-print">
-            <input type="text" id="tinput-${q.uid}" placeholder="${q.placeholder}"
-              class="px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-crimson font-mono text-sm w-56" />
+            <input type="text" id="tinput-${q.uid}" placeholder="${q.placeholder}" ${q.isPlotQuestion ? 'readonly' : ''}
+              class="px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-crimson font-mono text-sm w-56 ${q.isPlotQuestion ? 'bg-slate-50 text-crimson font-bold cursor-pointer' : ''}" />
             <span id="tmark-${q.uid}" class="text-xs font-extrabold"></span>
           </div>
           <div class="hidden print:block mt-4 pt-3 border-b border-dashed border-slate-400 text-xs text-slate-400">
@@ -2024,6 +2158,7 @@
         const markEl = document.getElementById(`tmark-${q.uid}`);
         const cardEl = document.getElementById(`tcard-${q.uid}`);
         document.getElementById(`tsol-${q.uid}`).classList.remove('hidden');
+        if (q.isPlotQuestion) revealPlottedTarget(q.plotId);
 
         if (ok) {
           totalMarks += 2;

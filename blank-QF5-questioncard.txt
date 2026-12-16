@@ -1,0 +1,26 @@
+Create a JSON object for a 5-question multiple-choice maths starter on [Topic, e.g., National 5 Surds & Indices]. 
+Use ONLY \frac{a}{b}, ^2, ^{n}, \sqrt{x}, \times, \div, \deg, \pi, and \pm for maths notation (no $ signs, no Unicode symbols like ² or √). 
+Return valid raw JSON only (no markdown backticks or extra commentary) matching this exact structure:
+
+{
+  "title": "[Insert Title]",
+  "subtitle": "quick-fire looping starter",
+  "badge": "Calculator NOT Allowed",
+  "secondsPerQuestion": 15,
+  "loopQuestions": true,
+  "hideQuestionsBeforeStart": true,
+  "questions": [
+    {
+      "topic": "Topic Name",
+      "q": "Question text using shorthand like 4x^3 \\times 3x^5",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct": 0,
+      "explanation": "One-sentence worked solution."
+    }
+  ]
+}

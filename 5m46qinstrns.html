@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6-Question Starter Builder — Teacher Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            crimson: {
+              DEFAULT: '#990000',
+              dark: '#720000',
+              light: '#B91C1C',
+              50: '#FEF2F2'
+            },
+            gold: {
+              DEFAULT: '#EAB932',
+              dark: '#C99A18',
+              light: '#FEF9C3',
+              text: '#785600'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #F8FAFC; color: #1E293B; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="bg-crimson text-white shadow-md sticky top-0 z-30 border-b-4 border-gold">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-base sm:text-lg font-bold tracking-tight">6-Question Starter Builder &mdash; User Guide</h1>
+        <p class="text-xs text-amber-200 font-medium">How to create, edit, and export classroom starters</p>
+      </div>
+      <a href="builder.html" class="px-4 py-2 rounded-xl bg-gold hover:bg-gold-dark text-crimson-dark font-extrabold text-xs sm:text-sm shadow-sm border border-white/60 transition">
+        &larr; Back to Builder
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6">
+
+    <!-- SECTION 1 HEADING -->
+    <div class="flex items-center gap-3 pt-1">
+      <span class="px-3 py-1 rounded-full bg-crimson text-white font-extrabold text-xs uppercase tracking-wider">Section 1</span>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Creating a Set of Questions Manually</h2>
+    </div>
+
+    <!-- Step 1a: Starter Settings -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-4 border-t-crimson">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-7 rounded-lg bg-crimson text-white font-extrabold text-xs flex items-center justify-center">1a</span>
+        <h3 class="text-base font-extrabold text-slate-900">Configure Starter Details &amp; Timer</h3>
+      </div>
+      <ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5">
+        <li><strong>Starter Title / Code:</strong> Displayed in the top header of the classroom grid (e.g. <code>Y10-Algebra-1</code>) and used automatically when exporting your file.</li>
+        <li><strong>Calculator Badge:</strong> Choose between <em>Calculator NOT allowed</em> or <em>Calculator allowed</em>.</li>
+        <li><strong>Countdown Minutes:</strong> Sets the whole-class starter timer (e.g. <code>5</code> minutes) displayed at the top of the screen.</li>
+        <li><strong>Footer Note:</strong> Short reminder message displayed along the bottom banner (default: <code>Do your best!</code>).</li>
+      </ul>
+    </section>
+
+    <!-- Step 1b: Writing & Formatting Questions -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-4 border-t-gold">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-7 rounded-lg bg-crimson text-white font-extrabold text-xs flex items-center justify-center">1b</span>
+        <h3 class="text-base font-extrabold text-slate-900">Writing Questions &amp; Formatting</h3>
+      </div>
+      <p class="text-sm text-slate-700 mb-4">
+        Enter 6 short questions and their corresponding answers. Highlight the key mathematical term or instruction in each question using <code>&lt;strong&gt;...&lt;/strong&gt;</code> tags so students can scan each box quickly on the board.
+      </p>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 text-slate-700 text-xs uppercase font-extrabold">
+            <tr>
+              <th class="px-4 py-2.5">Feature</th>
+              <th class="px-4 py-2.5">Format</th>
+              <th class="px-4 py-2.5">Example Usage</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 font-medium text-slate-700">
+            <tr>
+              <td class="px-4 py-2.5 font-bold">Key Term Emphasis</td>
+              <td class="px-4 py-2.5 font-mono text-xs">&lt;strong&gt;word&lt;/strong&gt;</td>
+              <td class="px-4 py-2.5 font-mono text-xs">&lt;strong&gt;Factorise&lt;/strong&gt; x&sup2; + 5x + 6</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2.5 font-bold">Powers &amp; Symbols</td>
+              <td class="px-4 py-2.5 font-mono text-xs">&sup2;, &sup3;, &times;, &divide;, &radic;, &pi;, &deg;</td>
+              <td class="px-4 py-2.5 font-mono text-xs">Find 2&pi;r when r = 7 cm</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2.5 font-bold">Concise Answers</td>
+              <td class="px-4 py-2.5 font-mono text-xs">Short display string</td>
+              <td class="px-4 py-2.5 font-mono text-xs">(x + 2)(x + 3)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Step 1c: Exporting & Re-editing -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-4 border-t-crimson">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-7 rounded-lg bg-crimson text-white font-extrabold text-xs flex items-center justify-center">1c</span>
+        <h3 class="text-base font-extrabold text-slate-900">Exporting &amp; Re-editing Existing Starters</h3>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-amber-50 border border-gold/60">
+          <h4 class="font-extrabold text-crimson mb-1">&#11015; Download Starter HTML</h4>
+          <p class="text-slate-700">Generates a standalone 6-box classroom starter file with countdown timer, show/hide questions toggle, and instant answer reveal.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <h4 class="font-extrabold text-slate-900 mb-1">&#128203; Export / Copy JSON</h4>
+          <p class="text-slate-700">Saves or copies the clean starter JSON data without any styling clutter so you can archive or share question sets easily.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <h4 class="font-extrabold text-slate-900 mb-1">&#128194; Load Existing HTML / JSON</h4>
+          <p class="text-slate-700">Import any previously saved starter HTML file or AI-generated <code>.json</code> file back into the builder to edit or adapt for another class.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 HEADING -->
+    <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+      <span class="px-3 py-1 rounded-full bg-gold text-crimson-dark font-extrabold text-xs uppercase tracking-wider">Section 2</span>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Using AI to Create Starters</h2>
+    </div>
+
+    <!-- Step 2a: Generate from Specification -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-4 border-t-crimson flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-7 rounded-lg bg-crimson text-white font-extrabold text-xs flex items-center justify-center">2a</span>
+          <h3 class="text-base font-extrabold text-slate-900">Generate a Ready-to-Load JSON Starter with AI</h3>
+        </div>
+        <button type="button" onclick="downloadBlankTemplate()" class="px-3.5 py-1.5 rounded-xl bg-gold hover:bg-gold-dark text-crimson-dark font-extrabold text-xs shadow-xs border border-gold-dark/30 transition cursor-pointer">
+          &#11015; Download blank-6Q-starter.txt
+        </button>
+      </div>
+
+      <p class="text-sm text-slate-700 leading-relaxed">
+        Generate a full 6-question starter in seconds by attaching the streamlined <code>blank-6Q-starter.txt</code> template file to an AI assistant along with the prompt below. Once the AI outputs the <code>.json</code> file, load it into your starter page or builder.
+      </p>
+
+      <div class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
+        <div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">
+            Use This Prompt &amp; Attach <code>blank-6Q-starter.txt</code>
+          </span>
+          <button type="button" onclick="copyPrompt('aiSpecPrompt', this)" class="px-3 py-1 rounded-lg bg-white hover:bg-crimson hover:text-white border border-slate-300 text-xs font-bold text-slate-700 transition cursor-pointer">
+            &#128203; Copy Prompt
+          </button>
+        </div>
+        <pre id="aiSpecPrompt" class="p-4 text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed">Generate 6 classroom starter questions for the below specification following the exact JSON structure and formatting rules in the attached blank-6Q-starter.txt file. Output ONLY valid JSON (or a downloadable .json file):
+Topic: XXX
+Level: XXX
+Calculator: YES/NO
+Further details: XXX</pre>
+      </div>
+    </section>
+
+    <!-- Step 2b: Convert Existing Worksheets or Past Papers -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-4 border-t-gold flex flex-col gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-7 rounded-lg bg-crimson text-white font-extrabold text-xs flex items-center justify-center">2b</span>
+        <h3 class="text-base font-extrabold text-slate-900">Convert Existing Worksheets or Past Papers</h3>
+      </div>
+
+      <p class="text-sm text-slate-700 leading-relaxed">
+        Alternatively, attach a photo, PDF, or Word document of an existing worksheet or past paper alongside <code>blank-6Q-starter.txt</code> and use this prompt:
+      </p>
+
+      <div class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
+        <div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">
+            Use This Prompt &amp; Attach <code>blank-6Q-starter.txt</code>
+          </span>
+          <button type="button" onclick="copyPrompt('aiWorksheetPrompt', this)" class="px-3 py-1 rounded-lg bg-white hover:bg-crimson hover:text-white border border-slate-300 text-xs font-bold text-slate-700 transition cursor-pointer">
+            &#128203; Copy Prompt
+          </button>
+        </div>
+        <pre id="aiWorksheetPrompt" class="p-4 text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed">Generate 6 classroom starter questions from the attached source following the exact JSON structure and formatting rules in the attached blank-6Q-starter.txt file. Output ONLY valid JSON (or a downloadable .json file):</pre>
+      </div>
+
+      <p class="text-sm text-slate-700 leading-relaxed">
+        The AI will extract 6 crisp questions, highlight the key instruction in <code>&lt;strong&gt;...&lt;/strong&gt;</code> tags, compute concise answers, and output a clean <code>.json</code> file without any extra styling fields.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t-2 border-gold mt-auto py-3 px-4 sm:px-6">
+    <div class="w-full grid grid-cols-1 sm:grid-cols-3 items-center gap-3">
+      <div class="hidden sm:block"></div>
+      <div class="text-center text-xs sm:text-sm font-semibold text-[#5A5A5A]">
+        PHS | acamapps 2026 | v1.3
+      </div>
+      <div class="flex items-center justify-center sm:justify-end gap-2">
+        <a href="builder.html" class="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs border border-slate-300 transition">
+          Teacher Resources
+        </a>
+        <a href="index.html" class="px-3.5 py-1.5 rounded-lg bg-crimson hover:bg-crimson-dark text-white font-bold text-xs transition">
+          Student Portal
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyPrompt(elementId, btn) {
+      var text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        var original = btn.innerHTML;
+        btn.innerHTML = '&#10003; Copied!';
+        btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+        setTimeout(function () {
+          btn.innerHTML = original;
+          btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+        }, 2000);
+      });
+    }
+
+    function downloadBlankTemplate() {
+      var templateContent = [
+        '6-QUESTION STARTER JSON TEMPLATE & FORMATTING RULES',
+        '====================================================',
+        'Output ONLY valid JSON matching the exact schema below (no markdown fences, no extra fields).',
+        '',
+        'RULES:',
+        '- Include exactly 6 objects in the "questions" array.',
+        '- Set "badge" to either "Calculator NOT allowed" or "Calculator allowed".',
+        '- Wrap the main keyword or command word of each question in <strong>...</strong> tags.',
+        '- Keep answers concise and clear for classroom board display.',
+        '- Do NOT include colors, themes, or UI toggle flags.',
+        '',
+        'JSON STRUCTURE:',
+        JSON.stringify({
+          title: 'Starter Title or Code',
+          badge: 'Calculator NOT allowed',
+          minutes: 5,
+          note: 'Do your best!',
+          questions: [
+            {
+              q: '<strong>Calculate</strong> 15% of 240',
+              a: '36'
+            },
+            {
+              q: '<strong>Simplify</strong> 4a + 3b - a + 5b',
+              a: '3a + 8b'
+            },
+            {
+              q: '<strong>Solve</strong> 3x - 7 = 14',
+              a: 'x = 7'
+            },
+            {
+              q: '<strong>Expand</strong> 5(2y - 3)',
+              a: '10y - 15'
+            },
+            {
+              q: '<strong>Round</strong> 4.786 to 1 decimal place',
+              a: '4.8'
+            },
+            {
+              q: '<strong>Find</strong> the area of a triangle with base 8 cm and height 5 cm',
+              a: '20 cm²'
+            }
+          ]
+        }, null, 2)
+      ].join('\n');
+
+      var blob = new Blob([templateContent], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'blank-6Q-starter.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+  </script>
+
+</body>
+</html>

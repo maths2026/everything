@@ -242,23 +242,31 @@
   </main>
 
   <footer id="phsPortalFooter" class="app-footer no-print">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div id="portalFooterSlot" class="text-slate-600">
-        PHS Mathematics Department • Self-Study &amp; Revision Portal
-      </div>
-      <div class="flex items-center gap-3">
-        <div id="visitor-counter" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-600">
-          <span>Visits:</span>
-          <span id="visitor-count-value" class="font-mono font-bold text-slate-800">—</span>
+      <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 items-center gap-3">
+        <!-- Left spacer to keep centre column true-centred on desktop -->
+        <div class="hidden sm:block" aria-hidden="true"></div>
+
+        <!-- Centre column: Version + Portal Views Pill -->
+        <div class="flex flex-col items-center justify-center gap-2 text-center">
+          <div id="portalFooterSlot" class="font-mono text-sm font-medium text-slate-600">
+            PHS | acamapps 2026 | v1.3
+          </div>
+          <div id="visitor-counter" class="hidden items-center gap-1.5 px-4 py-1 rounded-full bg-crimson-50 border border-gold-dark text-sm text-crimson">
+            <span class="font-sans font-bold">Total Portal Views:</span>
+            <span id="visitor-count-value" class="font-mono font-medium">—</span>
+          </div>
         </div>
-        <a href="teacher-resources.html"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-crimson hover:bg-crimson-dark text-white font-bold text-xs shadow-xs border border-gold/70 transition">
-          <span>🔐</span>
-          <span>Teacher login</span>
-        </a>
+
+        <!-- Right column: Teacher login -->
+        <div class="flex justify-center sm:justify-end">
+          <a href="teacher-resources.html"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-crimson hover:bg-crimson-dark text-white font-bold text-xs shadow-xs border border-gold/70 transition">
+            <span>🔐</span>
+            <span>Teacher login</span>
+          </a>
+        </div>
       </div>
-    </div>
-  </footer>
+    </footer>
 
   <script src="portal-shared.js?v=1.12" data-version="v1.3"></script>
 

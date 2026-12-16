@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick-Fire-5 Builder — Teacher Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            crimson: {
+              DEFAULT: '#990000',
+              dark: '#720000',
+              light: '#B91C1C',
+              50: '#FEF2F2'
+            },
+            gold: {
+              DEFAULT: '#EAB932',
+              dark: '#C99A18',
+              light: '#FEF9C3',
+              text: '#785600'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #F8FAFC; color: #1E293B; }
+    .app-footer {
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #5A5A5A;
+      background: #FFFFFF;
+      border-top: 2px solid #EAB932;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="bg-crimson text-white shadow-md sticky top-0 z-30 border-b-4 border-gold">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-base sm:text-lg font-bold tracking-tight">Quick-Fire-5 Builder &mdash; User Guide</h1>
+        <p class="text-xs text-amber-200 font-medium">How to create, edit, and export classroom starters</p>
+      </div>
+      <a href="qf5bu1lder-v2.html" class="px-4 py-2 rounded-xl bg-gold hover:bg-gold-dark text-crimson-dark font-extrabold text-xs sm:text-sm shadow-sm border border-white/60 transition">
+        &larr; Back to Builder
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6">
+
+    <!-- Step 1: Starter Settings -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-4 border-t-crimson">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-7 h-7 rounded-lg bg-crimson text-white font-extrabold text-xs flex items-center justify-center">1</span>
+        <h2 class="text-base font-extrabold text-slate-900">Configure Starter Details &amp; Settings</h2>
+      </div>
+      <ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5">
+        <li><strong>Starter Title &amp; Subtitle:</strong> Displayed at the top of the student presentation screen. The Starter Title is also used automatically as the downloaded filename (e.g. <code>Year-9-Indices-Starter.html</code>).</li>
+        <li><strong>Calculator Badge:</strong> Choose between <em>Calculator NOT Allowed</em>, <em>Calculator Allowed</em>, or <em>No Badge</em>.</li>
+        <li><strong>Default Time / Q:</strong> Sets the countdown timer per question (5s to 60s) when running in automatic looping mode.</li>
+        <li><strong>Hide Q1 at Start?:</strong> When set to <em>Yes</em>, Question 1 stays hidden behind a start overlay until you are ready to launch the timer with the class.</li>
+      </ul>
+    </section>
+
+    <!-- Step 2: Writing & Formatting Maths -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-4 border-t-gold">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-7 h-7 rounded-lg bg-crimson text-white font-extrabold text-xs flex items-center justify-center">2</span>
+        <h2 class="text-base font-extrabold text-slate-900">Writing &amp; Formatting Maths Notation</h2>
+      </div>
+      <p class="text-sm text-slate-700 mb-4">
+        Click into any text box (Question Prompt, Options A&ndash;D, or Worked Solution), then click a button on the <strong>Maths Shorthand Toolbar</strong> to insert notation at your cursor. Single-letter algebraic variables (such as <code>x</code>, <code>y</code>, <code>n</code>) italicise automatically in the live preview.
+      </p>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 text-slate-700 text-xs uppercase font-extrabold">
+            <tr>
+              <th class="px-4 py-2.5">Feature</th>
+              <th class="px-4 py-2.5">Type This</th>
+              <th class="px-4 py-2.5">Example Usage</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 font-medium text-slate-700">
+            <tr>
+              <td class="px-4 py-2.5 font-bold">Powers / Indices</td>
+              <td class="px-4 py-2.5 font-mono text-xs">^2 &nbsp;or&nbsp; ^{n}</td>
+              <td class="px-4 py-2.5 font-mono text-xs">4x^3 \times 3x^{-2}</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2.5 font-bold">Subscripts</td>
+              <td class="px-4 py-2.5 font-mono text-xs">_1 &nbsp;or&nbsp; _{n}</td>
+              <td class="px-4 py-2.5 font-mono text-xs">u_{n+1} = 2u_n + 1</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2.5 font-bold">Fractions</td>
+              <td class="px-4 py-2.5 font-mono text-xs">\frac{num}{den}</td>
+              <td class="px-4 py-2.5 font-mono text-xs">\frac{18y^7}{6y^2}</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2.5 font-bold">Square &amp; nth Roots</td>
+              <td class="px-4 py-2.5 font-mono text-xs">\sqrt{x} &nbsp;or&nbsp; \sqrt[3]{x}</td>
+              <td class="px-4 py-2.5 font-mono text-xs">\sqrt{48} = 4\sqrt{3}</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2.5 font-bold">Symbols &amp; Inequalities</td>
+              <td class="px-4 py-2.5 font-mono text-xs">\times, \div, \deg, \pi, \pm, \leq, \geq, \neq</td>
+              <td class="px-4 py-2.5 font-mono text-xs">2\pi r \geq 180\deg</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Step 3: Managing Questions & Live Preview -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-4 border-t-crimson">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-7 h-7 rounded-lg bg-crimson text-white font-extrabold text-xs flex items-center justify-center">3</span>
+        <h2 class="text-base font-extrabold text-slate-900">Managing Questions &amp; Checking the Live Preview</h2>
+      </div>
+      <ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5">
+        <li><strong>Switch Questions:</strong> Click <code>Q1</code>, <code>Q2</code>, etc. in the question tab bar to edit each card.</li>
+        <li><strong>Add, Duplicate, Reorder, or Remove:</strong> Use <code>+ Add Q</code> for a blank question, <code>Duplicate Q</code> to clone the current question structure, <code>&larr;</code> / <code>&rarr;</code> to change question order, or <code>Remove Q</code> to delete one.</li>
+        <li><strong>Correct Answer &amp; Worked Solution:</strong> Select the winning option (A&ndash;D) from the dropdown. The live preview highlights the correct choice in green and renders your worked solution immediately below the card.</li>
+      </ul>
+    </section>
+
+    <!-- Step 4: Exporting & Re-editing -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 border-t-4 border-t-gold">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-7 h-7 rounded-lg bg-crimson text-white font-extrabold text-xs flex items-center justify-center">4</span>
+        <h2 class="text-base font-extrabold text-slate-900">Exporting &amp; Re-editing Existing Starters</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-amber-50 border border-gold/60">
+          <h3 class="font-extrabold text-crimson mb-1">&#11015; Download Starter HTML</h3>
+          <p class="text-slate-700">Generates a complete, standalone HTML classroom file with timers, looping mode, and answer reveals ready to open in any browser.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="font-extrabold text-slate-900 mb-1">&#128203; Copy QUIZ Block</h3>
+          <p class="text-slate-700">Copies just the formatted <code>var QUIZ = { ... };</code> JavaScript block to your clipboard if you are updating an existing template manually.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="font-extrabold text-slate-900 mb-1">&#128194; Load Existing HTML / JSON</h3>
+          <p class="text-slate-700">Import any previously downloaded Quick-Fire-5 HTML file (or raw JSON deck) back into the builder to tweak questions for another class.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    PHS | acamapps 2026
+  </footer>
+
+</body>
+</html>

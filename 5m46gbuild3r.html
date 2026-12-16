@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5M46Q Builder | Portree High School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23990000'/%3E%3Cpath d='M12 32h40M32 12v40' stroke='%23FFFFFF' stroke-opacity='0.45' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='5.5' fill='%23EAB932' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ctext x='15' y='52' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --crimson: #990000;
+    --crimson-dark: #720000;
+    --gold: #EAB932;
+    --gold-soft: #FEF9C3;
+    --bg: #FAFAFA;
+    --card: #FFFFFF;
+    --ink: #1E293B;
+    --ink-soft: #64748B;
+    --line: #E2E8F0;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+  }
+
+  /* Top Portal Header */
+  .topbar {
+    background: var(--crimson);
+    color: #FFFFFF;
+    border-bottom: 4px solid var(--gold);
+    padding: 16px 24px;
+    box-shadow: 0 4px 12px rgba(153, 0, 0, 0.15);
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--crimson-dark);
+    border: 2px solid var(--gold);
+    display: grid;
+    place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--gold);
+  }
+  .brand h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.45rem;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #FDE68A;
+    font-weight: 500;
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--crimson-dark);
+    border-color: #FFFFFF;
+  }
+  .btn-gold:hover { background: #FACC15; }
+  .btn-outline-light {
+    background: var(--crimson-dark);
+    color: #FFFFFF;
+    border-color: rgba(255,255,255,0.65);
+  }
+  .btn-outline-light:hover {
+    background: #FFFFFF;
+    color: var(--crimson-dark);
+  }
+  .btn-crimson {
+    background: var(--crimson);
+    color: #FFFFFF;
+  }
+  .btn-crimson:hover { background: var(--crimson-dark); }
+  .btn-soft {
+    background: #F1F5F9;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-soft:hover { background: #E2E8F0; }
+  .btn-sm {
+    font-size: 0.8rem;
+    padding: 5px 11px;
+  }
+
+  /* Main Workspace Layout */
+  .workspace {
+    max-width: 1320px;
+    margin: 24px auto 48px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 1024px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--crimson);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    margin-bottom: 20px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.12rem;
+    color: var(--crimson);
+    margin: 0;
+  }
+
+  /* Form Elements */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 600px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .field {
+    margin-bottom: 14px;
+  }
+  .field:last-child { margin-bottom: 0; }
+  label.field-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+  .hint {
+    font-weight: 400;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+  input[type="text"],
+  input[type="number"],
+  textarea {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.94rem;
+    padding: 9px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: var(--ink);
+    transition: border-color 0.15s ease;
+  }
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--crimson);
+    box-shadow: 0 0 0 3px rgba(153, 0, 0, 0.08);
+  }
+
+  /* Quick Chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .chip {
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--gold-soft);
+    color: var(--crimson-dark);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 3px 10px;
+    cursor: pointer;
+  }
+  .chip:hover { background: var(--gold); }
+
+  /* Toggles */
+  .toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 4px;
+  }
+  .toggle-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toggle-item input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--crimson);
+    cursor: pointer;
+  }
+
+  /* Question Editor Items */
+  .q-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .q-item {
+    background: #F8FAFC;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--crimson);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .q-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .q-badge {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--crimson);
+  }
+  .q-tools {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .fmt-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .fmt-btn:hover {
+    border-color: var(--crimson);
+    color: var(--crimson);
+  }
+  .del-btn {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid #FECACA;
+    background: #FEF2F2;
+    color: #B91C1C;
+    cursor: pointer;
+    margin-left: 4px;
+  }
+  .del-btn:hover { background: #FEE2E2; }
+  .q-inputs {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .q-inputs { grid-template-columns: 1fr; }
+  }
+
+  /* Collapsible Colour Customiser */
+  details.color-panel {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: #F8FAFC;
+  }
+  details.color-panel summary {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--crimson);
+    cursor: pointer;
+    user-select: none;
+  }
+  .color-grid {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 10px;
+  }
+  .color-item {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .color-item label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+  .color-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .color-row input[type="color"] {
+    width: 32px;
+    height: 30px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px;
+    background: none;
+    cursor: pointer;
+  }
+  .color-row input[type="text"] {
+    padding: 5px 8px;
+    font-size: 0.8rem;
+    font-family: monospace;
+  }
+
+  /* Preview Pane */
+  .preview-sticky {
+    position: sticky;
+    top: 20px;
+  }
+  .preview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .preview-tabs {
+    display: flex;
+    gap: 6px;
+  }
+  .tab-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--crimson);
+    background: transparent;
+    color: var(--crimson);
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--crimson);
+    color: #FFFFFF;
+  }
+  .preview-frame-wrap {
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #FFFFFF;
+    height: 640px;
+  }
+  iframe#previewFrame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+  pre#codeOutput {
+    display: none;
+    margin: 0;
+    height: 640px;
+    overflow: auto;
+    padding: 16px;
+    background: #0F172A;
+    color: #F8FAFC;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    border-radius: 12px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--crimson-dark);
+    color: #FFFFFF;
+    border: 2px solid var(--gold);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 999;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  footer {
+    text-align: center;
+    padding: 16px;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    border-top: 2px solid var(--gold);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-icon">5M</div>
+      <div>
+        <h1>5M46Q Starter Builder</h1>
+        <p>Portree High School Mathematics Portal • Standalone HTML Generator</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <input type="file" id="importInput" accept=".html,.htm" style="display:none">
+      <button class="btn btn-outline-light" id="importBtn" title="Load an existing 5M46Q HTML file to edit">📂 Load Existing HTML</button>
+      <button class="btn btn-outline-light" id="copyBtn">📋 Copy HTML</button>
+      <button class="btn btn-gold" id="downloadBtn">⬇ Download HTML File</button>
+    </div>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- LEFT COLUMN: FORM CONTROLS -->
+  <div>
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">1. Starter Settings &amp; Controls</h2>
+        <button class="btn btn-soft btn-sm" id="clearDemoBtn">Clear Questions</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="inpTitle">Title <span class="hint">(Page &amp; Header)</span></label>
+          <input type="text" id="inpTitle" value="5M46Q">
+        </div>
+        <div class="field">
+          <label class="field-label" for="inpMinutes">Timer Duration <span class="hint">(Minutes)</span></label>
+          <input type="number" id="inpMinutes" min="1" max="120" value="5">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="inpBadge">Badge Text <span class="hint">(Leave blank to hide badge)</span></label>
+        <input type="text" id="inpBadge" value="Calculator NOT allowed">
+        <div class="chips">
+          <span class="chip" data-badge="Calculator NOT allowed">Calculator NOT allowed</span>
+          <span class="chip" data-badge="Calculator allowed">Calculator allowed</span>
+          <span class="chip" data-badge="Non-Calculator">Non-Calculator</span>
+          <span class="chip" data-badge="">Hide Badge</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="inpNote">Note Banner <span class="hint">(HTML allowed, e.g. &lt;strong&gt;; leave blank to hide)</span></label>
+        <input type="text" id="inpNote" value="Do your best!">
+      </div>
+
+      <div class="toggles">
+        <label class="toggle-item">
+          <input type="checkbox" id="chkReveal" checked>
+          Show "Reveal answers" button
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="chkQuestions" checked>
+          Show "Hide questions" button
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">2. Questions &amp; Answers (<span id="qCount">6</span>)</h2>
+        <button class="btn btn-crimson btn-sm" id="addQBtn">+ Add Question</button>
+      </div>
+
+      <div class="q-list" id="qList"></div>
+    </section>
+
+    <section class="card">
+      <details class="color-panel">
+        <summary>3. Optional Custom Colours (Defaults to Crimson &amp; Gold)</summary>
+        <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+          <button class="btn btn-soft btn-sm" id="resetColorsBtn">Reset to Crimson &amp; Gold Defaults</button>
+        </div>
+        <div class="color-grid" id="colorGrid"></div>
+      </details>
+    </section>
+  </div>
+
+  <!-- RIGHT COLUMN: LIVE PREVIEW & CODE -->
+  <div class="preview-sticky">
+    <section class="card" style="margin-bottom:0;">
+      <div class="preview-bar">
+        <div class="preview-tabs">
+          <button class="tab-btn active" id="tabPreview">Live Preview</button>
+          <button class="tab-btn" id="tabCode">Generated HTML</button>
+        </div>
+        <span class="hint" id="fileNamePreview">5m46q.html</span>
+      </div>
+
+      <div class="preview-frame-wrap" id="previewWrap">
+        <iframe id="previewFrame" title="5M46Q Live Preview"></iframe>
+      </div>
+      <pre id="codeOutput"></pre>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<footer>Portree High School | acamapps 2026 | 5M46Q Builder</footer>
+
+<script>
+(function () {
+  // Default state matching the template's EDIT THIS BLOCK
+  var state = {
+    title: '5M46Q',
+    badge: 'Calculator NOT allowed',
+    minutes: 5,
+    showRevealButton: true,
+    showQuestionsButton: true,
+    note: 'Do your best!',
+    colors: {
+      page: '',
+      text: '',
+      timerBackground: '',
+      timerText: '',
+      accent: '',
+      noteBackground: '',
+      noteText: '',
+      answerBackground: '',
+      answerText: ''
+    },
+    questions: [
+      { q: 'Capital city of <strong>Canada</strong>', a: 'Ottawa' },
+      { q: 'Red Orange <strong>--?--</strong> Green Blue Indigo Violet', a: 'Yellow' },
+      { q: 'Most common collective noun for <strong>hedgehogs</strong>', a: 'Prickle' },
+      { q: 'Host city for <strong>2028 Summer Olympics</strong>', a: 'Los Angeles' },
+      { q: 'Main ingredient in <strong>chocolate</strong>', a: 'Cocoa' },
+      { q: 'Gaelic for <strong>Scotland</strong>', a: 'Alba' }
+    ]
+  };
+
+  var COLOR_META = [
+    { key: 'page', label: 'Page Background', fallback: '#FAFAFA' },
+    { key: 'text', label: 'Main Text', fallback: '#1E293B' },
+    { key: 'timerBackground', label: 'Timer Background', fallback: '#990000' },
+    { key: 'timerText', label: 'Timer Digits', fallback: '#FFFFFF' },
+    { key: 'accent', label: 'Accent (Badge/Start)', fallback: '#EAB932' },
+    { key: 'noteBackground', label: 'Note Background', fallback: '#FEF9C3' },
+    { key: 'noteText', label: 'Note Text', fallback: '#720000' },
+    { key: 'answerBackground', label: 'Answer Background', fallback: '#FEF9C3' },
+    { key: 'answerText', label: 'Answer Text', fallback: '#720000' }
+  ];
+
+  // DOM refs
+  var inpTitle = document.getElementById('inpTitle');
+  var inpMinutes = document.getElementById('inpMinutes');
+  var inpBadge = document.getElementById('inpBadge');
+  var inpNote = document.getElementById('inpNote');
+  var chkReveal = document.getElementById('chkReveal');
+  var chkQuestions = document.getElementById('chkQuestions');
+  var qList = document.getElementById('qList');
+  var qCount = document.getElementById('qCount');
+  var colorGrid = document.getElementById('colorGrid');
+  var previewFrame = document.getElementById('previewFrame');
+  var codeOutput = document.getElementById('codeOutput');
+  var fileNamePreview = document.getElementById('fileNamePreview');
+  var toastEl = document.getElementById('toast');
+
+  var activeInput = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2400);
+  }
+
+  function escapeJsString(str) {
+    return String(str)
+      .replace(/\\/g, '\\\\')
+      .replace(/'/g, "\\'")
+      .replace(/\r?\n/g, ' ');
+  }
+
+  function slugifyFilename(title) {
+    var clean = (title || '5m46q').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return (clean || '5m46q') + '.html';
+  }
+
+  // Build the standalone 5M46Q HTML output
+  function generateStandaloneHTML() {
+    var questionsLines = state.questions.map(function (item, idx) {
+      var comma = idx < state.questions.length - 1 ? ',' : '';
+      return "      { q: '" + escapeJsString(item.q) + "', a: '" + escapeJsString(item.a) + "' }" + comma;
+    }).join('\n');
+
+    var c = state.colors;
+    var starterBlock = [
+      "  var STARTER = {",
+      "    title: '" + escapeJsString(state.title) + "',",
+      "    badge: '" + escapeJsString(state.badge) + "',   // any text; leave as '' to hide the badge",
+      "    minutes: " + (parseInt(state.minutes, 10) || 5) + ",",
+      "    showRevealButton: " + Boolean(state.showRevealButton) + ",   // false = hide the Reveal answers button",
+      "    showQuestionsButton: " + Boolean(state.showQuestionsButton) + ",   // false = hide the Hide/Show questions button",
+      "    note: '" + escapeJsString(state.note) + "',   // leave as '' for no note",
+      "",
+      "    // COLOURS - use any hex code, e.g. '#CFE3EA'. Leave as '' to use the Crimson/Gold defaults.",
+      "    colors: {",
+      "      page:             '" + escapeJsString(c.page) + "',     // page background        (default #FAFAFA)",
+      "      text:             '" + escapeJsString(c.text) + "',     // main text colour       (default #1E293B)",
+      "      timerBackground:  '" + escapeJsString(c.timerBackground) + "',     // timer panel background (default #990000)",
+      "      timerText:        '" + escapeJsString(c.timerText) + "',     // timer digits           (default #FFFFFF)",
+      "      accent:           '" + escapeJsString(c.accent) + "',     // badge, Start button, finished timer (default #EAB932)",
+      "      noteBackground:   '" + escapeJsString(c.noteBackground) + "',     // note box background    (default #FEF9C3)",
+      "      noteText:         '" + escapeJsString(c.noteText) + "',     // note box text          (default #720000)",
+      "      answerBackground: '" + escapeJsString(c.answerBackground) + "',     // revealed answer box    (default #FEF9C3)",
+      "      answerText:       '" + escapeJsString(c.answerText) + "'      // revealed answer text   (default #720000)",
+      "    },",
+      "",
+      "    questions: [",
+      questionsLines,
+      "    ]",
+      "  };"
+    ].join('\n');
+
+    return '<!DOCTYPE html>\n' +
+'<html lang="en">\n' +
+'<head>\n' +
+'<meta charset="UTF-8">\n' +
+'<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
+'<title>' + (state.title || '5M46Q').replace(/</g, '&lt;') + '</title>\n' +
+'<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
+'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+'<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n' +
+'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 64\'%3E%3Crect width=\'64\' height=\'64\' rx=\'14\' fill=\'%23990000\'/%3E%3Cpath d=\'M12 32h40M32 12v40\' stroke=\'%23FFFFFF\' stroke-opacity=\'0.45\' stroke-width=\'2.5\' stroke-linecap=\'round\'/%3E%3Ccircle cx=\'44\' cy=\'20\' r=\'5.5\' fill=\'%23EAB932\' stroke=\'%23FFFFFF\' stroke-width=\'2\'/%3E%3Ctext x=\'15\' y=\'52\' font-family=\'sans-serif\' font-weight=\'800\' font-size=\'18\' fill=\'%23FFFFFF\'%3E%CF%80%3C/text%3E%3C/svg%3E">\n' +
+'<style>\n' +
+'  :root {\n' +
+'    --paper: #FAFAFA;\n' +
+'    --card: #FFFFFF;\n' +
+'    --ink: #1E293B;\n' +
+'    --ink-soft: #64748B;\n' +
+'    --line: #E2E8F0;\n' +
+'    --board: #990000;\n' +
+'    --board-dark: #720000;\n' +
+'    --chalk: #FFFFFF;\n' +
+'    --accent: #EAB932;\n' +
+'    --accent-soft: #FEF9C3;\n' +
+'    --accent-text: #785600;\n' +
+'    --radius: 14px;\n' +
+'    box-sizing: border-box;\n' +
+'    padding-top: env(safe-area-inset-top, 0px);\n' +
+'    padding-bottom: env(safe-area-inset-bottom, 0px);\n' +
+'  }\n' +
+'  @media (prefers-color-scheme: dark) {\n' +
+'    :root:not([data-theme="light"]) {\n' +
+'      --paper: #121417;\n' +
+'      --card: #1C1F24;\n' +
+'      --ink: #F8FAFC;\n' +
+'      --ink-soft: #94A3B8;\n' +
+'      --line: #2E343D;\n' +
+'      --board: #720000;\n' +
+'      --board-dark: #520000;\n' +
+'      --chalk: #FFFFFF;\n' +
+'    }\n' +
+'  }\n' +
+'  :root[data-theme="dark"] {\n' +
+'    --paper: #121417;\n' +
+'    --card: #1C1F24;\n' +
+'    --ink: #F8FAFC;\n' +
+'    --ink-soft: #94A3B8;\n' +
+'    --line: #2E343D;\n' +
+'    --board: #720000;\n' +
+'    --board-dark: #520000;\n' +
+'    --chalk: #FFFFFF;\n' +
+'  }\n' +
+'  * { box-sizing: border-box; }\n' +
+'  html { scroll-padding-top: env(safe-area-inset-top, 0px); }\n' +
+'  html, body { height: 100%; }\n' +
+'  body {\n' +
+'    margin: 0;\n' +
+'    background: var(--paper);\n' +
+'    color: var(--ink);\n' +
+'    font-family: \'Inter\', system-ui, sans-serif;\n' +
+'    min-height: 100%;\n' +
+'    display: flex;\n' +
+'    flex-direction: column;\n' +
+'    align-items: center;\n' +
+'    padding: 32px 20px 56px;\n' +
+'  }\n' +
+'  body::selection {\n' +
+'    background: var(--accent);\n' +
+'    color: var(--board-dark);\n' +
+'  }\n' +
+'  .wrap { width: 100%; max-width: 900px; }\n' +
+'  header {\n' +
+'    display: flex;\n' +
+'    align-items: center;\n' +
+'    justify-content: space-between;\n' +
+'    flex-wrap: wrap;\n' +
+'    gap: 10px;\n' +
+'    margin-bottom: 20px;\n' +
+'    border-bottom: 3px solid var(--board);\n' +
+'    padding-bottom: 14px;\n' +
+'  }\n' +
+'  h1 {\n' +
+'    font-family: \'Space Grotesk\', sans-serif;\n' +
+'    font-weight: 700;\n' +
+'    font-size: clamp(1.6rem, 4vw, 2.3rem);\n' +
+'    margin: 0;\n' +
+'    letter-spacing: -0.02em;\n' +
+'    color: var(--board);\n' +
+'  }\n' +
+'  .badge {\n' +
+'    font-family: \'Space Grotesk\', sans-serif;\n' +
+'    font-weight: 700;\n' +
+'    font-size: 0.9rem;\n' +
+'    background: var(--accent);\n' +
+'    color: var(--board-dark);\n' +
+'    padding: 6px 14px;\n' +
+'    border-radius: 999px;\n' +
+'    border: 1.5px solid var(--board);\n' +
+'    box-shadow: 0 1px 2px rgba(0,0,0,0.06);\n' +
+'  }\n' +
+'  .timer-panel {\n' +
+'    background: var(--timer-bg, var(--board));\n' +
+'    color: var(--chalk);\n' +
+'    border-radius: 16px;\n' +
+'    border-bottom: 4px solid var(--accent);\n' +
+'    padding: 16px 24px 12px;\n' +
+'    margin-bottom: 14px;\n' +
+'    text-align: center;\n' +
+'    box-shadow: 0 4px 12px rgba(153, 0, 0, 0.16);\n' +
+'  }\n' +
+'  .timer-label {\n' +
+'    font-size: 0.85rem;\n' +
+'    font-weight: 600;\n' +
+'    text-transform: uppercase;\n' +
+'    letter-spacing: 0.06em;\n' +
+'    color: #FDE68A;\n' +
+'    margin-bottom: 2px;\n' +
+'    font-family: \'Inter\', sans-serif;\n' +
+'  }\n' +
+'  .timer-display {\n' +
+'    font-family: \'Space Grotesk\', sans-serif;\n' +
+'    font-weight: 700;\n' +
+'    font-size: clamp(3.2rem, 14vw, 5.8rem);\n' +
+'    line-height: 1.05;\n' +
+'    letter-spacing: 0.02em;\n' +
+'    font-variant-numeric: tabular-nums;\n' +
+'    color: var(--timer-text, var(--chalk));\n' +
+'  }\n' +
+'  .timer-display.done { color: var(--accent); }\n' +
+'  .timer-controls {\n' +
+'    margin-bottom: 12px;\n' +
+'    display: flex;\n' +
+'    gap: 10px;\n' +
+'    justify-content: center;\n' +
+'    flex-wrap: wrap;\n' +
+'  }\n' +
+'  button {\n' +
+'    font-family: \'Space Grotesk\', sans-serif;\n' +
+'    font-weight: 700;\n' +
+'    font-size: 0.92rem;\n' +
+'    border: 1.5px solid rgba(255, 255, 255, 0.75);\n' +
+'    background: var(--board-dark);\n' +
+'    color: var(--chalk);\n' +
+'    padding: 8px 18px;\n' +
+'    border-radius: 999px;\n' +
+'    cursor: pointer;\n' +
+'    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;\n' +
+'  }\n' +
+'  button:hover { background: var(--chalk); color: var(--board-dark); }\n' +
+'  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }\n' +
+'  button.primary {\n' +
+'    background: var(--accent);\n' +
+'    color: var(--board-dark);\n' +
+'    border-color: var(--chalk);\n' +
+'  }\n' +
+'  button.primary:hover {\n' +
+'    background: #FACC15;\n' +
+'    border-color: var(--chalk);\n' +
+'  }\n' +
+'  .note {\n' +
+'    background: var(--note-bg, var(--accent-soft));\n' +
+'    color: var(--note-text, var(--board-dark));\n' +
+'    border: 1.5px solid var(--accent);\n' +
+'    font-weight: 700;\n' +
+'    padding: 10px 16px;\n' +
+'    border-radius: 12px;\n' +
+'    text-align: center;\n' +
+'    margin: 12px 0 14px;\n' +
+'  }\n' +
+'  .note:empty { display: none; }\n' +
+'  .questions {\n' +
+'    display: grid;\n' +
+'    grid-template-columns: 1fr 1fr;\n' +
+'    gap: 0;\n' +
+'    background: var(--card);\n' +
+'    border: 1px solid var(--line);\n' +
+'    border-top: 4px solid var(--board);\n' +
+'    border-radius: var(--radius);\n' +
+'    overflow: hidden;\n' +
+'    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);\n' +
+'  }\n' +
+'  @media (max-width: 640px) {\n' +
+'    .questions { grid-template-columns: 1fr; }\n' +
+'  }\n' +
+'  .q {\n' +
+'    padding: 18px 20px;\n' +
+'    border-bottom: 1px solid var(--line);\n' +
+'  }\n' +
+'  .questions > .q:nth-child(odd) { border-right: 1px solid var(--line); }\n' +
+'  .questions > .q:nth-last-child(-n+2) { border-bottom: none; }\n' +
+'  @media (max-width: 640px) {\n' +
+'    .questions > .q:nth-child(odd) { border-right: none; }\n' +
+'    .questions > .q:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }\n' +
+'    .questions > .q:last-child { border-bottom: none; }\n' +
+'  }\n' +
+'  .q-num {\n' +
+'    font-family: \'Space Grotesk\', sans-serif;\n' +
+'    font-weight: 700;\n' +
+'    color: var(--board);\n' +
+'    font-size: 0.95rem;\n' +
+'    display: inline-block;\n' +
+'    margin-right: 6px;\n' +
+'  }\n' +
+'  .q-text { font-size: 1.05rem; line-height: 1.5; }\n' +
+'  .q-answer {\n' +
+'    display: none;\n' +
+'    margin-top: 9px;\n' +
+'    font-family: \'Space Grotesk\', sans-serif;\n' +
+'    font-weight: 700;\n' +
+'    color: var(--answer-text, var(--board-dark));\n' +
+'    background: var(--answer-bg, var(--accent-soft));\n' +
+'    border-left: 4px solid var(--accent);\n' +
+'    padding: 6px 12px;\n' +
+'    border-radius: 6px;\n' +
+'    font-size: 0.98rem;\n' +
+'  }\n' +
+'  .q-answer.show { display: block; width: fit-content; }\n' +
+'  .bottom-bar {\n' +
+'    margin-top: 22px;\n' +
+'    display: flex;\n' +
+'    justify-content: space-between;\n' +
+'    align-items: center;\n' +
+'    flex-wrap: wrap;\n' +
+'    gap: 10px;\n' +
+'    background: var(--card);\n' +
+'    padding: 12px 18px;\n' +
+'    border-radius: 12px;\n' +
+'    border: 1px solid var(--line);\n' +
+'  }\n' +
+'  .date-display {\n' +
+'    font-family: \'Space Grotesk\', sans-serif;\n' +
+'    font-weight: 700;\n' +
+'    font-size: 1.05rem;\n' +
+'    color: var(--board);\n' +
+'  }\n' +
+'  .bottom-actions {\n' +
+'    display: flex;\n' +
+'    gap: 10px;\n' +
+'    flex-wrap: wrap;\n' +
+'  }\n' +
+'  .bottom-bar button {\n' +
+'    border-color: var(--board);\n' +
+'    background: transparent;\n' +
+'    color: var(--board);\n' +
+'  }\n' +
+'  .bottom-bar button:hover {\n' +
+'    background: var(--board);\n' +
+'    color: var(--chalk);\n' +
+'  }\n' +
+'  footer {\n' +
+'    margin-top: 26px;\n' +
+'    padding-top: 12px;\n' +
+'    border-top: 2px solid var(--accent);\n' +
+'    text-align: center;\n' +
+'    color: var(--ink-soft);\n' +
+'    font-size: 0.78rem;\n' +
+'    font-weight: 600;\n' +
+'    letter-spacing: 0.02em;\n' +
+'  }\n' +
+'  @media (prefers-reduced-motion: reduce) {\n' +
+'    * { transition: none !important; }\n' +
+'  }\n' +
+'</style>\n' +
+'</head>\n' +
+'<body>\n' +
+'<div class="wrap">\n\n' +
+'  <header>\n' +
+'    <h1 id="starterTitle"></h1>\n' +
+'    <span class="badge" id="calcBadge"></span>\n' +
+'  </header>\n\n' +
+'  <div class="timer-panel">\n' +
+'    <div class="timer-controls">\n' +
+'      <button class="primary" id="startBtn">Start</button>\n' +
+'      <button id="pauseBtn">Pause</button>\n' +
+'      <button id="resetBtn">Reset</button>\n' +
+'    </div>\n' +
+'    <div class="timer-label">Time remaining</div>\n' +
+'    <div class="timer-display" id="timerDisplay">00:00</div>\n' +
+'  </div>\n\n' +
+'  <div class="note" id="note"></div>\n\n' +
+'  <div class="questions" id="questions"></div>\n\n' +
+'  <div class="bottom-bar">\n' +
+'    <span class="date-display" id="dateDisplay"></span>\n' +
+'    <div class="bottom-actions">\n' +
+'      <button id="questionsBtn">Hide questions</button>\n' +
+'      <button id="revealBtn">Reveal answers</button>\n' +
+'    </div>\n' +
+'  </div>\n\n' +
+'  <footer>Portree High School | acamapps 2026 | 5M46Q v1.4</footer>\n' +
+'</div>\n\n' +
+'<script>\n' +
+'  // =====================================================\n' +
+'  // ===== EDIT THIS BLOCK FOR EACH NEW VERSION ==========\n' +
+'  // =====================================================\n' +
+starterBlock + '\n' +
+'  // =====================================================\n' +
+'  // ===== END OF EDIT BLOCK - NOTHING BELOW NEEDS EDITING\n' +
+'  // =====================================================\n\n' +
+'  (function () {\n' +
+'    document.title = STARTER.title;\n' +
+'    document.getElementById(\'starterTitle\').textContent = STARTER.title;\n' +
+'    document.getElementById(\'note\').innerHTML = STARTER.note || \'\';\n\n' +
+'    var COLOR_VARS = {\n' +
+'      page: \'--paper\', text: \'--ink\',\n' +
+'      timerBackground: \'--timer-bg\', timerText: \'--timer-text\',\n' +
+'      accent: \'--accent\',\n' +
+'      noteBackground: \'--note-bg\', noteText: \'--note-text\',\n' +
+'      answerBackground: \'--answer-bg\', answerText: \'--answer-text\'\n' +
+'    };\n' +
+'    Object.keys(COLOR_VARS).forEach(function (key) {\n' +
+'      if (STARTER.colors && STARTER.colors[key]) {\n' +
+'        document.documentElement.style.setProperty(COLOR_VARS[key], STARTER.colors[key]);\n' +
+'      }\n' +
+'    });\n\n' +
+'    var badgeEl = document.getElementById(\'calcBadge\');\n' +
+'    badgeEl.textContent = STARTER.badge || \'\';\n' +
+'    if (!STARTER.badge) badgeEl.style.display = \'none\';\n\n' +
+'    if (STARTER.showRevealButton === false) {\n' +
+'      document.getElementById(\'revealBtn\').style.display = \'none\';\n' +
+'    }\n\n' +
+'    if (STARTER.showQuestionsButton === false) {\n' +
+'      document.getElementById(\'questionsBtn\').style.display = \'none\';\n' +
+'    }\n\n' +
+'    var qContainer = document.getElementById(\'questions\');\n' +
+'    STARTER.questions.forEach(function (item, i) {\n' +
+'      var div = document.createElement(\'div\');\n' +
+'      div.className = \'q\';\n' +
+'      div.innerHTML =\n' +
+'        \'<span class="q-num">\' + (i + 1) + \']</span>\' +\n' +
+'        \'<span class="q-text">\' + item.q + \'</span>\' +\n' +
+'        \'<div class="q-answer">\' + item.a + \'</div>\';\n' +
+'      qContainer.appendChild(div);\n' +
+'    });\n\n' +
+'    var totalSeconds = STARTER.minutes * 60;\n' +
+'    var remaining = totalSeconds;\n' +
+'    var timerId = null;\n' +
+'    var display = document.getElementById(\'timerDisplay\');\n' +
+'    var startBtn = document.getElementById(\'startBtn\');\n' +
+'    var pauseBtn = document.getElementById(\'pauseBtn\');\n' +
+'    var resetBtn = document.getElementById(\'resetBtn\');\n' +
+'    var revealBtn = document.getElementById(\'revealBtn\');\n\n' +
+'    function format(s) {\n' +
+'      var m = Math.floor(s / 60);\n' +
+'      var sec = s % 60;\n' +
+'      return (m < 10 ? \'0\' : \'\') + m + \':\' + (sec < 10 ? \'0\' : \'\') + sec;\n' +
+'    }\n\n' +
+'    function render() {\n' +
+'      display.textContent = format(remaining);\n' +
+'      display.classList.toggle(\'done\', remaining === 0);\n' +
+'    }\n\n' +
+'    function tick() {\n' +
+'      if (remaining > 0) {\n' +
+'        remaining -= 1;\n' +
+'        render();\n' +
+'        if (remaining === 0) {\n' +
+'          clearInterval(timerId);\n' +
+'          timerId = null;\n' +
+'        }\n' +
+'      }\n' +
+'    }\n\n' +
+'    startBtn.addEventListener(\'click\', function () {\n' +
+'      if (timerId || remaining === 0) return;\n' +
+'      timerId = setInterval(tick, 1000);\n' +
+'    });\n\n' +
+'    pauseBtn.addEventListener(\'click\', function () {\n' +
+'      if (timerId) {\n' +
+'        clearInterval(timerId);\n' +
+'        timerId = null;\n' +
+'      }\n' +
+'    });\n\n' +
+'    resetBtn.addEventListener(\'click\', function () {\n' +
+'      if (timerId) {\n' +
+'        clearInterval(timerId);\n' +
+'        timerId = null;\n' +
+'      }\n' +
+'      remaining = totalSeconds;\n' +
+'      render();\n' +
+'    });\n\n' +
+'    var revealed = false;\n' +
+'    revealBtn.addEventListener(\'click\', function () {\n' +
+'      revealed = !revealed;\n' +
+'      document.querySelectorAll(\'.q-answer\').forEach(function (el) {\n' +
+'        el.classList.toggle(\'show\', revealed);\n' +
+'      });\n' +
+'      revealBtn.textContent = revealed ? \'Hide answers\' : \'Reveal answers\';\n' +
+'    });\n\n' +
+'    var questionsBtn = document.getElementById(\'questionsBtn\');\n' +
+'    var questionsEl = document.getElementById(\'questions\');\n' +
+'    var questionsHidden = false;\n' +
+'    questionsBtn.addEventListener(\'click\', function () {\n' +
+'      questionsHidden = !questionsHidden;\n' +
+'      questionsEl.style.display = questionsHidden ? \'none\' : \'\';\n' +
+'      questionsBtn.textContent = questionsHidden ? \'Show questions\' : \'Hide questions\';\n' +
+'    });\n\n' +
+'    var dateDisplay = document.getElementById(\'dateDisplay\');\n' +
+'    var days = [\'Sun\',\'Mon\',\'Tue\',\'Wed\',\'Thu\',\'Fri\',\'Sat\'];\n' +
+'    var months = [\'Jan\',\'Feb\',\'Mar\',\'Apr\',\'May\',\'Jun\',\'Jul\',\'Aug\',\'Sep\',\'Oct\',\'Nov\',\'Dec\'];\n\n' +
+'    function renderDate() {\n' +
+'      var d = new Date();\n' +
+'      var dd = (d.getDate() < 10 ? \'0\' : \'\') + d.getDate();\n' +
+'      dateDisplay.textContent = days[d.getDay()] + \' \' + dd + \' \' + months[d.getMonth()];\n' +
+'    }\n\n' +
+'    renderDate();\n' +
+'    setInterval(renderDate, 60000);\n\n' +
+'    render();\n' +
+'  })();\n' +
+'<\/script>\n' +
+'</body>\n' +
+'</html>';
+  }
+
+  function updatePreview() {
+    var html = generateStandaloneHTML();
+    previewFrame.srcdoc = html;
+    codeOutput.textContent = html;
+    fileNamePreview.textContent = slugifyFilename(state.title);
+  }
+
+  // Render Question Inputs
+  function renderQuestions() {
+    qCount.textContent = state.questions.length;
+    qList.innerHTML = '';
+
+    state.questions.forEach(function (item, index) {
+      var card = document.createElement('div');
+      card.className = 'q-item';
+
+      var top = document.createElement('div');
+      top.className = 'q-item-top';
+
+      var badge = document.createElement('span');
+      badge.className = 'q-badge';
+      badge.textContent = 'Question ' + (index + 1);
+
+      var tools = document.createElement('div');
+      tools.className = 'q-tools';
+
+      var snippets = [
+        { label: 'B', wrap: ['<strong>', '</strong>'], title: 'Bold selection' },
+        { label: 'I', wrap: ['<em>', '</em>'], title: 'Italic selection' },
+        { label: 'x²', insert: '<sup>2</sup>', title: 'Superscript 2' },
+        { label: '×', insert: '×', title: 'Multiply sign' },
+        { label: '÷', insert: '÷', title: 'Divide sign' },
+        { label: '−', insert: '−', title: 'Minus sign' },
+        { label: 'π', insert: 'π', title: 'Pi' },
+        { label: '√', insert: '√', title: 'Square root' }
+      ];
+
+      snippets.forEach(function (snip) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fmt-btn';
+        btn.textContent = snip.label;
+        btn.title = snip.title;
+        btn.addEventListener('mousedown', function (e) {
+          e.preventDefault(); // preserve selection in active input
+          var target = (activeInput && card.contains(activeInput)) ? activeInput : qInput;
+          applySnippet(target, snip);
+          if (target === qInput) state.questions[index].q = target.value;
+          else state.questions[index].a = target.value;
+          updatePreview();
+        });
+        tools.appendChild(btn);
+      });
+
+      if (state.questions.length > 1) {
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'del-btn';
+        del.textContent = '✕';
+        del.title = 'Remove question';
+        del.addEventListener('click', function () {
+          state.questions.splice(index, 1);
+          renderQuestions();
+          updatePreview();
+        });
+        tools.appendChild(del);
+      }
+
+      top.appendChild(badge);
+      top.appendChild(tools);
+
+      var inputs = document.createElement('div');
+      inputs.className = 'q-inputs';
+
+      var qInput = document.createElement('input');
+      qInput.type = 'text';
+      qInput.placeholder = 'Enter question (HTML formatting allowed)...';
+      qInput.value = item.q;
+      qInput.addEventListener('focus', function () { activeInput = qInput; });
+      qInput.addEventListener('input', function () {
+        state.questions[index].q = qInput.value;
+        updatePreview();
+      });
+
+      var aInput = document.createElement('input');
+      aInput.type = 'text';
+      aInput.placeholder = 'Enter answer...';
+      aInput.value = item.a;
+      aInput.addEventListener('focus', function () { activeInput = aInput; });
+      aInput.addEventListener('input', function () {
+        state.questions[index].a = aInput.value;
+        updatePreview();
+      });
+
+      inputs.appendChild(qInput);
+      inputs.appendChild(aInput);
+
+      card.appendChild(top);
+      card.appendChild(inputs);
+      qList.appendChild(card);
+    });
+  }
+
+  function applySnippet(input, snip) {
+    var start = input.selectionStart || 0;
+    var end = input.selectionEnd || 0;
+    var val = input.value;
+    var selected = val.slice(start, end);
+    var replacement = snip.wrap
+      ? snip.wrap[0] + (selected || 'text') + snip.wrap[1]
+      : snip.insert;
+    input.value = val.slice(0, start) + replacement + val.slice(end);
+    input.focus();
+    var cursor = start + replacement.length;
+    input.setSelectionRange(cursor, cursor);
+  }
+
+  // Render Colour Pickers
+  function renderColors() {
+    colorGrid.innerHTML = '';
+    COLOR_META.forEach(function (meta) {
+      var item = document.createElement('div');
+      item.className = 'color-item';
+
+      var lbl = document.createElement('label');
+      lbl.textContent = meta.label;
+
+      var row = document.createElement('div');
+      row.className = 'color-row';
+
+      var picker = document.createElement('input');
+      picker.type = 'color';
+      picker.value = state.colors[meta.key] || meta.fallback;
+
+      var text = document.createElement('input');
+      text.type = 'text';
+      text.placeholder = 'Default';
+      text.value = state.colors[meta.key] || '';
+
+      picker.addEventListener('input', function () {
+        state.colors[meta.key] = picker.value.toUpperCase();
+        text.value = state.colors[meta.key];
+        updatePreview();
+      });
+
+      text.addEventListener('input', function () {
+        var v = text.value.trim();
+        state.colors[meta.key] = v;
+        if (/^#[0-9A-Fa-f]{6}$/.test(v)) {
+          picker.value = v;
+        }
+        updatePreview();
+      });
+
+      row.appendChild(picker);
+      row.appendChild(text);
+      item.appendChild(lbl);
+      item.appendChild(row);
+      colorGrid.appendChild(item);
+    });
+  }
+
+  function syncFormFromState() {
+    inpTitle.value = state.title;
+    inpMinutes.value = state.minutes;
+    inpBadge.value = state.badge;
+    inpNote.value = state.note;
+    chkReveal.checked = state.showRevealButton !== false;
+    chkQuestions.checked = state.showQuestionsButton !== false;
+    renderQuestions();
+    renderColors();
+    updatePreview();
+  }
+
+  // Bind Top Form Inputs
+  inpTitle.addEventListener('input', function () {
+    state.title = inpTitle.value;
+    updatePreview();
+  });
+  inpMinutes.addEventListener('input', function () {
+    state.minutes = Math.max(1, parseInt(inpMinutes.value, 10) || 1);
+    updatePreview();
+  });
+  inpBadge.addEventListener('input', function () {
+    state.badge = inpBadge.value;
+    updatePreview();
+  });
+  inpNote.addEventListener('input', function () {
+    state.note = inpNote.value;
+    updatePreview();
+  });
+  chkReveal.addEventListener('change', function () {
+    state.showRevealButton = chkReveal.checked;
+    updatePreview();
+  });
+  chkQuestions.addEventListener('change', function () {
+    state.showQuestionsButton = chkQuestions.checked;
+    updatePreview();
+  });
+
+  document.querySelectorAll('.chip[data-badge]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      state.badge = chip.getAttribute('data-badge');
+      inpBadge.value = state.badge;
+      updatePreview();
+    });
+  });
+
+  document.getElementById('addQBtn').addEventListener('click', function () {
+    state.questions.push({ q: '', a: '' });
+    renderQuestions();
+    updatePreview();
+  });
+
+  document.getElementById('clearDemoBtn').addEventListener('click', function () {
+    state.questions = [
+      { q: '', a: '' },
+      { q: '', a: '' },
+      { q: '', a: '' },
+      { q: '', a: '' },
+      { q: '', a: '' },
+      { q: '', a: '' }
+    ];
+    renderQuestions();
+    updatePreview();
+    showToast('Cleared to 6 blank questions');
+  });
+
+  document.getElementById('resetColorsBtn').addEventListener('click', function () {
+    Object.keys(state.colors).forEach(function (k) { state.colors[k] = ''; });
+    renderColors();
+    updatePreview();
+    showToast('Colours reset to Crimson & Gold defaults');
+  });
+
+  // Preview / Code Tabs
+  var tabPreview = document.getElementById('tabPreview');
+  var tabCode = document.getElementById('tabCode');
+  var previewWrap = document.getElementById('previewWrap');
+
+  tabPreview.addEventListener('click', function () {
+    tabPreview.classList.add('active');
+    tabCode.classList.remove('active');
+    previewWrap.style.display = 'block';
+    codeOutput.style.display = 'none';
+  });
+
+  tabCode.addEventListener('click', function () {
+    tabCode.classList.add('active');
+    tabPreview.classList.remove('active');
+    previewWrap.style.display = 'none';
+    codeOutput.style.display = 'block';
+  });
+
+  // Download HTML File
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    var html = generateStandaloneHTML();
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = slugifyFilename(state.title);
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Downloaded ' + slugifyFilename(state.title));
+  });
+
+  // Copy HTML to Clipboard
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var html = generateStandaloneHTML();
+    navigator.clipboard.writeText(html).then(function () {
+      showToast('HTML copied to clipboard');
+    });
+  });
+
+  // Import existing 5M46Q HTML file
+  var importBtn = document.getElementById('importBtn');
+  var importInput = document.getElementById('importInput');
+
+  importBtn.addEventListener('click', function () {
+    importInput.click();
+  });
+
+  importInput.addEventListener('change', function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var text = ev.target.result;
+      var match = text.match(/var\s+STARTER\s*=\s*(\{[\s\S]*?\});\s*\/\/\s*=+/);
+      if (!match) {
+        showToast('Could not find STARTER block in file');
+        return;
+      }
+      try {
+        var parsed = (new Function('return ' + match[1]))();
+        state.title = parsed.title || '5M46Q';
+        state.badge = parsed.badge !== undefined ? parsed.badge : '';
+        state.minutes = parsed.minutes || 5;
+        state.showRevealButton = parsed.showRevealButton !== false;
+        state.showQuestionsButton = parsed.showQuestionsButton !== false;
+        state.note = parsed.note !== undefined ? parsed.note : '';
+        if (parsed.colors) {
+          Object.keys(state.colors).forEach(function (k) {
+            state.colors[k] = parsed.colors[k] || '';
+          });
+        }
+        if (Array.isArray(parsed.questions) && parsed.questions.length) {
+          state.questions = parsed.questions.map(function (item) {
+            return { q: item.q || '', a: item.a || '' };
+          });
+        }
+        syncFormFromState();
+        showToast('Loaded "' + state.title + '" successfully');
+      } catch (err) {
+        showToast('Error parsing STARTER block');
+      }
+      importInput.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  // Initial render
+  syncFormFromState();
+})();
+</script>
+</body>
+</html>

@@ -86,15 +86,10 @@
     sup { top: -0.48em; }
     sub { bottom: -0.22em; }
 
-    .app-footer {
-      text-align: center;
-      padding: 14px 16px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #5A5A5A;
-      background: #FFFFFF;
-      border-top: 2px solid #EAB932;
-      margin-top: auto;
+    /* Hide any duplicate footer injected by portal-shared.js after our primary footer */
+    #phsPortalFooter ~ footer,
+    #phsPortalFooter ~ .app-footer {
+      display: none !important;
     }
   </style>
 </head>
@@ -296,53 +291,11 @@
 
   </main>
 
-  <style>
-    .phs-portal-footer {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      padding: 14px 24px;
-      box-sizing: border-box;
-      border-top: 2px solid #eab308;
-      background: #ffffff;
-      font-size: 0.85rem;
-      color: #475569;
-    }
-
-    .phs-footer-center {
-      grid-column: 2;
-      text-align: center;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-
-    .phs-footer-actions {
-      grid-column: 3;
-      justify-self: end;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    @media (max-width: 640px) {
-      .phs-portal-footer {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-      }
-      .phs-footer-center,
-      .phs-footer-actions {
-        grid-column: 1;
-        justify-self: center;
-      }
-    }
-  </style>
-
-  <footer id="phsPortalFooter" class="phs-portal-footer">
-    <div class="phs-footer-actions">
+  <!-- FOOTER -->
+  <footer id="phsPortalFooter" class="mt-auto grid grid-cols-1 sm:grid-cols-3 items-center gap-3 w-full px-6 py-3.5 bg-white border-t-2 border-gold text-sm text-slate-600">
+    <div class="hidden sm:block"></div>
+    <div class="text-center font-semibold tracking-wide whitespace-nowrap">PHS | acamapps 2026 | v1.3</div>
+    <div class="flex items-center justify-center sm:justify-end gap-2">
       <a href="teacher-resources.html" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
         Teacher Resources
       </a>
@@ -645,23 +598,22 @@
     });
 
     document.getElementById('downloadHtmlBtn').addEventListener('click', function () {
-          // Remove any existing PHS footer block (whether <footer> or <div>) from TPL_AFTER
-          var cleanAfter = TPL_AFTER
-            .replace(/<footer[\s\S]*?<\/footer>/gi, '')
-            .replace(/<div[^>]*>\s*PHS\s*\|\s*acamapps\s*2026[\s\S]*?<\/div>/gi, '');
+      var cleanAfter = TPL_AFTER
+        .replace(/<footer[\s\S]*?<\/footer>/gi, '')
+        .replace(/<div[^>]*>\s*PHS\s*\|\s*acamapps\s*2026[\s\S]*?<\/div>/gi, '');
 
-          var fullHtml = TPL_BEFORE + generateQuizJsString() + cleanAfter;
-          var slug = (state.title || 'PHS-QuickFire-5')
-            .replace(/[^a-zA-Z0-9]+/g, '-')
-            .replace(/^-|-$/g, '') || 'PHS-QuickFire-5';
-          var blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-          var a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = slug + '.html';
-          a.click();
-          URL.revokeObjectURL(a.href);
-          showToast('Downloaded ' + slug + '.html!');
-        });
+      var fullHtml = TPL_BEFORE + generateQuizJsString() + cleanAfter;
+      var slug = (state.title || 'PHS-QuickFire-5')
+        .replace(/[^a-zA-Z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'PHS-QuickFire-5';
+      var blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = slug + '.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Downloaded ' + slug + '.html!');
+    });
 
     document.getElementById('importFileInput').addEventListener('change', function (e) {
       var file = e.target.files[0];

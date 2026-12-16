@@ -297,24 +297,30 @@
   </main>
 
   <footer id="phsPortalFooter" class="app-footer no-print">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div id="portalFooterSlot" class="text-slate-600">
-        Mathematics Self-Study &amp; Revision Portal
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        
+        <!-- LEFT SIDE: Buttons + Portal Text -->
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+          <div class="flex items-center gap-2">
+            <a href="teacher-resources.html"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-crimson-dark font-bold text-xs shadow-2xs border border-gold/60 transition">
+              <span>🧰</span>
+              <span>Teacher Resources</span>
+            </a>
+            <a href="index.html"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white hover:bg-slate-50 text-crimson font-bold text-xs shadow-2xs border border-slate-300 transition">
+              <span>🏠</span>
+              <span>Student Portal</span>
+            </a>
+          </div>
+          <span class="text-slate-600">Mathematics Self-Study &amp; Revision Portal</span>
+        </div>
+
+        <!-- RIGHT SIDE: Target slot for portal-shared.js -->
+        <div id="portalFooterSlot" class="text-xs text-slate-500"></div>
+        
       </div>
-      <div class="flex items-center gap-2.5">
-        <a href="teacher-resources.html"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-crimson-dark font-bold text-xs shadow-2xs border border-gold/60 transition">
-          <span>🧰</span>
-          <span>Teacher Resources</span>
-        </a>
-        <a href="index.html"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-crimson font-bold text-xs shadow-2xs border border-slate-300 transition">
-          <span>🏠</span>
-          <span>Student Portal</span>
-        </a>
-      </div>
-    </div>
-  </footer>
+    </footer>
 
   <script src="portal-shared.js?v=1.1" data-version="v1.3"></script>
 

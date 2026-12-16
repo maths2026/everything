@@ -305,7 +305,7 @@
       width: 100%;
       padding: 14px 24px;
       box-sizing: border-box;
-      border-top: 1px solid #e2e8f0;
+      border-top: 2px solid #eab308;
       background: #ffffff;
       font-size: 0.85rem;
       color: #475569;
@@ -342,7 +342,6 @@
   </style>
 
   <footer id="phsPortalFooter" class="phs-portal-footer">
-    <div class="phs-footer-center">PHS | acamapps 2026 | v1.3</div>
     <div class="phs-footer-actions">
       <a href="teacher-resources.html" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
         Teacher Resources
@@ -646,14 +645,10 @@
     });
 
     document.getElementById('downloadHtmlBtn').addEventListener('click', function () {
-          // Remove any duplicate <footer> blocks if more than one exists in TPL_AFTER
-          var cleanAfter = TPL_AFTER;
-          var footers = cleanAfter.match(/<footer[\s\S]*?<\/footer>/gi);
-          if (footers && footers.length > 1) {
-            for (var i = 1; i < footers.length; i++) {
-              cleanAfter = cleanAfter.replace(footers[i], '');
-            }
-          }
+          // Remove any existing PHS footer block (whether <footer> or <div>) from TPL_AFTER
+          var cleanAfter = TPL_AFTER
+            .replace(/<footer[\s\S]*?<\/footer>/gi, '')
+            .replace(/<div[^>]*>\s*PHS\s*\|\s*acamapps\s*2026[\s\S]*?<\/div>/gi, '');
 
           var fullHtml = TPL_BEFORE + generateQuizJsString() + cleanAfter;
           var slug = (state.title || 'PHS-QuickFire-5')

@@ -32,7 +32,81 @@
     line-height: 1.5;
   }
 
-  /* Top Portal Header */
+  /* FIRST-TIER PORTAL HEADER */
+  .portal-header {
+    background: var(--crimson-dark);
+    color: #FFFFFF;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 10px 24px;
+  }
+  .portal-header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .portal-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #FFFFFF;
+  }
+  .portal-crest {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--crimson);
+    border: 1.5px solid var(--gold);
+    display: grid;
+    place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--gold);
+  }
+  .portal-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: -0.01em;
+  }
+  .portal-sub {
+    color: #FDE68A;
+    font-weight: 500;
+    font-size: 0.85rem;
+    margin-left: 6px;
+  }
+  .portal-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .portal-nav a {
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .portal-nav a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+  }
+  .portal-nav a.active {
+    background: var(--gold);
+    color: var(--crimson-dark);
+    font-weight: 700;
+  }
+
+  /* SECOND-TIER TOOL HEADER */
   .topbar {
     background: var(--crimson);
     color: #FFFFFF;
@@ -64,7 +138,7 @@
     place-items: center;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     color: var(--gold);
   }
   .brand h1 {
@@ -79,10 +153,9 @@
     color: #FDE68A;
     font-weight: 500;
   }
-
   .topbar-actions {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
   }
 
@@ -90,14 +163,14 @@
   .btn {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    font-size: 0.9rem;
-    padding: 9px 16px;
+    font-size: 0.88rem;
+    padding: 8px 15px;
     border-radius: 999px;
     border: 1.5px solid transparent;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     transition: all 0.15s ease;
   }
   .btn:active { transform: translateY(1px); }
@@ -182,9 +255,7 @@
   @media (max-width: 600px) {
     .grid-2 { grid-template-columns: 1fr; }
   }
-  .field {
-    margin-bottom: 14px;
-  }
+  .field { margin-bottom: 14px; }
   .field:last-child { margin-bottom: 0; }
   label.field-label {
     display: block;
@@ -438,6 +509,54 @@
     border-radius: 12px;
   }
 
+  /* AI / JSON Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 900;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #FFFFFF;
+    border-top: 5px solid var(--crimson);
+    border-radius: 16px;
+    max-width: 680px;
+    width: 100%;
+    padding: 22px 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .modal-head h3 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--crimson);
+    font-size: 1.2rem;
+  }
+  .modal textarea {
+    font-family: monospace;
+    font-size: 0.84rem;
+    min-height: 220px;
+    resize: vertical;
+  }
+  .modal-actions {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
   .toast {
     position: fixed;
     bottom: 22px;
@@ -474,23 +593,45 @@
 </head>
 <body>
 
-<header class="topbar">
+<!-- FIRST-TIER PORTAL NAVIGATION HEADER -->
+<header class="portal-header">
+  <div class="portal-header-inner">
+    <a href="index.html" class="portal-brand">
+      <div class="portal-crest">π</div>
+      <div>
+        <span class="portal-name">Portree High School</span>
+        <span class="portal-sub">Mathematics Portal</span>
+      </div>
+    </a>
+    <nav class="portal-nav" aria-label="Portal navigation">
+      <a href="index.html">Home</a>
+      <a href="quick-fire-5.html">Quick-Fire-5</a>
+      <a href="5m46q-builder.html" class="active">5M46Q Builder</a>
+      <a href="worksheets.html">Worksheets</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<!-- SECOND-TIER BUILDER HEADER -->
+<div class="topbar">
   <div class="topbar-inner">
     <div class="brand">
       <div class="brand-icon">5M</div>
       <div>
         <h1>5M46Q Starter Builder</h1>
-        <p>Portree High School Mathematics Portal • Standalone HTML Generator</p>
+        <p>Create, preview &amp; export standalone classroom starter HTML files</p>
       </div>
     </div>
     <div class="topbar-actions">
-      <input type="file" id="importInput" accept=".html,.htm" style="display:none">
-      <button class="btn btn-outline-light" id="importBtn" title="Load an existing 5M46Q HTML file to edit">📂 Load Existing HTML</button>
+      <input type="file" id="importInput" accept=".html,.htm,.json" style="display:none">
+      <button class="btn btn-outline-light" id="aiJsonBtn" title="Paste JSON from AI or download JSON template">✨ AI / JSON</button>
+      <button class="btn btn-outline-light" id="importBtn" title="Load an existing 5M46Q .html or .json file">📂 Load File</button>
       <button class="btn btn-outline-light" id="copyBtn">📋 Copy HTML</button>
-      <button class="btn btn-gold" id="downloadBtn">⬇ Download HTML File</button>
+      <button class="btn btn-gold" id="downloadBtn">⬇ Download HTML</button>
     </div>
   </div>
-</header>
+</div>
 
 <main class="workspace">
   <!-- LEFT COLUMN: FORM CONTROLS -->
@@ -579,13 +720,34 @@
   </div>
 </main>
 
+<!-- AI / JSON MODAL -->
+<div class="modal-backdrop" id="jsonModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle">
+    <div class="modal-head">
+      <h3 id="jsonModalTitle">AI &amp; JSON Automation</h3>
+      <button class="btn btn-soft btn-sm" id="closeModalBtn">✕ Close</button>
+    </div>
+    <p class="hint" style="margin-top:0; margin-bottom:10px; font-size:0.86rem;">
+      Copy the AI prompt below, ask any AI to generate questions for your topic, and paste the returned JSON here to populate the starter automatically.
+    </p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+      <button class="btn btn-soft btn-sm" id="copyAiPromptBtn">📋 Copy AI Prompt</button>
+      <button class="btn btn-soft btn-sm" id="downloadJsonBtn">⬇ Export Current as .json</button>
+    </div>
+    <textarea id="jsonTextarea" spellcheck="false" placeholder="Paste STARTER JSON here..."></textarea>
+    <div class="modal-actions">
+      <span class="hint">Supports full STARTER JSON or just <code>{"questions": [...]}</code></span>
+      <button class="btn btn-crimson" id="applyJsonBtn">Apply JSON to Builder</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
-<footer>Portree High School | acamapps 2026 | 5M46Q Builder</footer>
+<footer>PHS | acamapps 2026 | 5M46Q Builder</footer>
 
 <script>
 (function () {
-  // Default state matching the template's EDIT THIS BLOCK
   var state = {
     title: '5M46Q',
     badge: 'Calculator NOT allowed',
@@ -626,7 +788,6 @@
     { key: 'answerText', label: 'Answer Text', fallback: '#720000' }
   ];
 
-  // DOM refs
   var inpTitle = document.getElementById('inpTitle');
   var inpMinutes = document.getElementById('inpMinutes');
   var inpBadge = document.getElementById('inpBadge');
@@ -640,7 +801,6 @@
   var codeOutput = document.getElementById('codeOutput');
   var fileNamePreview = document.getElementById('fileNamePreview');
   var toastEl = document.getElementById('toast');
-
   var activeInput = null;
 
   function showToast(msg) {
@@ -649,7 +809,7 @@
     clearTimeout(showToast._t);
     showToast._t = setTimeout(function () {
       toastEl.classList.remove('show');
-    }, 2400);
+    }, 2500);
   }
 
   function escapeJsString(str) {
@@ -659,12 +819,11 @@
       .replace(/\r?\n/g, ' ');
   }
 
-  function slugifyFilename(title) {
+  function slugifyFilename(title, ext) {
     var clean = (title || '5m46q').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    return (clean || '5m46q') + '.html';
+    return (clean || '5m46q') + '.' + (ext || 'html');
   }
 
-  // Build the standalone 5M46Q HTML output
   function generateStandaloneHTML() {
     var questionsLines = state.questions.map(function (item, idx) {
       var comma = idx < state.questions.length - 1 ? ',' : '';
@@ -986,7 +1145,7 @@
 '      <button id="revealBtn">Reveal answers</button>\n' +
 '    </div>\n' +
 '  </div>\n\n' +
-'  <footer>Portree High School | acamapps 2026 | 5M46Q v1.4</footer>\n' +
+'  <footer>PHS | acamapps 2026 | 5M46Q v1.4</footer>\n' +
 '</div>\n\n' +
 '<script>\n' +
 '  // =====================================================\n' +
@@ -1113,10 +1272,9 @@ starterBlock + '\n' +
     var html = generateStandaloneHTML();
     previewFrame.srcdoc = html;
     codeOutput.textContent = html;
-    fileNamePreview.textContent = slugifyFilename(state.title);
+    fileNamePreview.textContent = slugifyFilename(state.title, 'html');
   }
 
-  // Render Question Inputs
   function renderQuestions() {
     qCount.textContent = state.questions.length;
     qList.innerHTML = '';
@@ -1153,7 +1311,7 @@ starterBlock + '\n' +
         btn.textContent = snip.label;
         btn.title = snip.title;
         btn.addEventListener('mousedown', function (e) {
-          e.preventDefault(); // preserve selection in active input
+          e.preventDefault();
           var target = (activeInput && card.contains(activeInput)) ? activeInput : qInput;
           applySnippet(target, snip);
           if (target === qInput) state.questions[index].q = target.value;
@@ -1226,7 +1384,6 @@ starterBlock + '\n' +
     input.setSelectionRange(cursor, cursor);
   }
 
-  // Render Colour Pickers
   function renderColors() {
     colorGrid.innerHTML = '';
     COLOR_META.forEach(function (meta) {
@@ -1271,6 +1428,27 @@ starterBlock + '\n' +
     });
   }
 
+  function applyParsedStarter(parsed) {
+    if (parsed.title !== undefined) state.title = String(parsed.title);
+    if (parsed.badge !== undefined) state.badge = String(parsed.badge);
+    if (parsed.minutes !== undefined) state.minutes = Math.max(1, parseInt(parsed.minutes, 10) || 5);
+    if (parsed.showRevealButton !== undefined) state.showRevealButton = parsed.showRevealButton !== false;
+    if (parsed.showQuestionsButton !== undefined) state.showQuestionsButton = parsed.showQuestionsButton !== false;
+    if (parsed.note !== undefined) state.note = String(parsed.note);
+
+    if (parsed.colors && typeof parsed.colors === 'object') {
+      Object.keys(state.colors).forEach(function (k) {
+        if (parsed.colors[k] !== undefined) state.colors[k] = String(parsed.colors[k] || '');
+      });
+    }
+    if (Array.isArray(parsed.questions) && parsed.questions.length) {
+      state.questions = parsed.questions.map(function (item) {
+        return { q: String(item.q || ''), a: String(item.a || '') };
+      });
+    }
+    syncFormFromState();
+  }
+
   function syncFormFromState() {
     inpTitle.value = state.title;
     inpMinutes.value = state.minutes;
@@ -1283,31 +1461,13 @@ starterBlock + '\n' +
     updatePreview();
   }
 
-  // Bind Top Form Inputs
-  inpTitle.addEventListener('input', function () {
-    state.title = inpTitle.value;
-    updatePreview();
-  });
-  inpMinutes.addEventListener('input', function () {
-    state.minutes = Math.max(1, parseInt(inpMinutes.value, 10) || 1);
-    updatePreview();
-  });
-  inpBadge.addEventListener('input', function () {
-    state.badge = inpBadge.value;
-    updatePreview();
-  });
-  inpNote.addEventListener('input', function () {
-    state.note = inpNote.value;
-    updatePreview();
-  });
-  chkReveal.addEventListener('change', function () {
-    state.showRevealButton = chkReveal.checked;
-    updatePreview();
-  });
-  chkQuestions.addEventListener('change', function () {
-    state.showQuestionsButton = chkQuestions.checked;
-    updatePreview();
-  });
+  // Form bindings
+  inpTitle.addEventListener('input', function () { state.title = inpTitle.value; updatePreview(); });
+  inpMinutes.addEventListener('input', function () { state.minutes = Math.max(1, parseInt(inpMinutes.value, 10) || 1); updatePreview(); });
+  inpBadge.addEventListener('input', function () { state.badge = inpBadge.value; updatePreview(); });
+  inpNote.addEventListener('input', function () { state.note = inpNote.value; updatePreview(); });
+  chkReveal.addEventListener('change', function () { state.showRevealButton = chkReveal.checked; updatePreview(); });
+  chkQuestions.addEventListener('change', function () { state.showQuestionsButton = chkQuestions.checked; updatePreview(); });
 
   document.querySelectorAll('.chip[data-badge]').forEach(function (chip) {
     chip.addEventListener('click', function () {
@@ -1324,14 +1484,7 @@ starterBlock + '\n' +
   });
 
   document.getElementById('clearDemoBtn').addEventListener('click', function () {
-    state.questions = [
-      { q: '', a: '' },
-      { q: '', a: '' },
-      { q: '', a: '' },
-      { q: '', a: '' },
-      { q: '', a: '' },
-      { q: '', a: '' }
-    ];
+    state.questions = Array.from({ length: 6 }, function () { return { q: '', a: '' }; });
     renderQuestions();
     updatePreview();
     showToast('Cleared to 6 blank questions');
@@ -1363,36 +1516,31 @@ starterBlock + '\n' +
     codeOutput.style.display = 'block';
   });
 
-  // Download HTML File
+  // Download HTML
   document.getElementById('downloadBtn').addEventListener('click', function () {
     var html = generateStandaloneHTML();
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = slugifyFilename(state.title);
+    a.download = slugifyFilename(state.title, 'html');
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast('Downloaded ' + slugifyFilename(state.title));
+    showToast('Downloaded ' + slugifyFilename(state.title, 'html'));
   });
 
-  // Copy HTML to Clipboard
+  // Copy HTML
   document.getElementById('copyBtn').addEventListener('click', function () {
-    var html = generateStandaloneHTML();
-    navigator.clipboard.writeText(html).then(function () {
+    navigator.clipboard.writeText(generateStandaloneHTML()).then(function () {
       showToast('HTML copied to clipboard');
     });
   });
 
-  // Import existing 5M46Q HTML file
-  var importBtn = document.getElementById('importBtn');
+  // Import existing .html or .json file
   var importInput = document.getElementById('importInput');
-
-  importBtn.addEventListener('click', function () {
-    importInput.click();
-  });
+  document.getElementById('importBtn').addEventListener('click', function () { importInput.click(); });
 
   importInput.addEventListener('change', function (e) {
     var file = e.target.files[0];
@@ -1400,40 +1548,91 @@ starterBlock + '\n' +
     var reader = new FileReader();
     reader.onload = function (ev) {
       var text = ev.target.result;
-      var match = text.match(/var\s+STARTER\s*=\s*(\{[\s\S]*?\});\s*\/\/\s*=+/);
-      if (!match) {
-        showToast('Could not find STARTER block in file');
-        return;
-      }
       try {
-        var parsed = (new Function('return ' + match[1]))();
-        state.title = parsed.title || '5M46Q';
-        state.badge = parsed.badge !== undefined ? parsed.badge : '';
-        state.minutes = parsed.minutes || 5;
-        state.showRevealButton = parsed.showRevealButton !== false;
-        state.showQuestionsButton = parsed.showQuestionsButton !== false;
-        state.note = parsed.note !== undefined ? parsed.note : '';
-        if (parsed.colors) {
-          Object.keys(state.colors).forEach(function (k) {
-            state.colors[k] = parsed.colors[k] || '';
-          });
+        if (file.name.toLowerCase().endsWith('.json')) {
+          applyParsedStarter(JSON.parse(text));
+          showToast('Loaded JSON "' + state.title + '"');
+        } else {
+          var match = text.match(/var\s+STARTER\s*=\s*(\{[\s\S]*?\});\s*\/\/\s*=+/);
+          if (!match) {
+            showToast('Could not find STARTER block in HTML');
+            return;
+          }
+          var parsed = (new Function('return ' + match[1]))();
+          applyParsedStarter(parsed);
+          showToast('Loaded HTML "' + state.title + '"');
         }
-        if (Array.isArray(parsed.questions) && parsed.questions.length) {
-          state.questions = parsed.questions.map(function (item) {
-            return { q: item.q || '', a: item.a || '' };
-          });
-        }
-        syncFormFromState();
-        showToast('Loaded "' + state.title + '" successfully');
       } catch (err) {
-        showToast('Error parsing STARTER block');
+        showToast('Error reading file format');
       }
       importInput.value = '';
     };
     reader.readAsText(file);
   });
 
-  // Initial render
+  // AI / JSON Modal Logic
+  var jsonModal = document.getElementById('jsonModal');
+  var jsonTextarea = document.getElementById('jsonTextarea');
+
+  document.getElementById('aiJsonBtn').addEventListener('click', function () {
+    jsonTextarea.value = JSON.stringify(state, null, 2);
+    jsonModal.classList.add('open');
+  });
+
+  document.getElementById('closeModalBtn').addEventListener('click', function () {
+    jsonModal.classList.remove('open');
+  });
+
+  jsonModal.addEventListener('click', function (e) {
+    if (e.target === jsonModal) jsonModal.classList.remove('open');
+  });
+
+  document.getElementById('copyAiPromptBtn').addEventListener('click', function () {
+    var aiPrompt = [
+      'Generate a 6-question classroom maths starter in valid JSON only (no markdown code fences or extra text) matching this exact schema:',
+      '{',
+      '  "title": "5M46Q - [Topic Name]",',
+      '  "badge": "Calculator NOT allowed",',
+      '  "minutes": 5,',
+      '  "note": "Show clear working in your jotter.",',
+      '  "questions": [',
+      '    { "q": "Question 1 text (use <strong> for key terms, <sup> for powers, ×, ÷, −, π, √)", "a": "Short answer" }',
+      '  ]',
+      '}',
+      'Topic & Level: [INSERT TOPIC & LEVEL HERE, e.g., National 5 Fractions & Percentages]'
+    ].join('\n');
+
+    navigator.clipboard.writeText(aiPrompt).then(function () {
+      showToast('AI prompt copied to clipboard');
+    });
+  });
+
+  document.getElementById('downloadJsonBtn').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = slugifyFilename(state.title, 'json');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Downloaded ' + slugifyFilename(state.title, 'json'));
+  });
+
+  document.getElementById('applyJsonBtn').addEventListener('click', function () {
+    try {
+      var raw = jsonTextarea.value.trim();
+      raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '');
+      var parsed = JSON.parse(raw);
+      applyParsedStarter(parsed);
+      jsonModal.classList.remove('open');
+      showToast('Applied JSON to builder');
+    } catch (err) {
+      showToast('Invalid JSON — check brackets and quotes');
+    }
+  });
+
   syncFormFromState();
 })();
 </script>

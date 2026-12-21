@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>PHS Mathematics | Student Result Viewer</title>
+    <!-- Custom PHS Crimson, Gold & White Coordinate/Maths SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23990000'/%3E%3Cpath d='M12 32h40M32 12v40' stroke='%23FFFFFF' stroke-opacity='0.45' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='5.5' fill='%23EAB932' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ctext x='15' y='52' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3E%CF%80%3C/text%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- SheetJS for local client-side Excel (.xlsx / .xls) parsing -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        crimson: {
+                            DEFAULT: '#990000',
+                            dark: '#720000',
+                            light: '#B91C1C',
+                            50: '#FEF2F2'
+                        },
+                        gold: {
+                            DEFAULT: '#EAB932',
+                            dark: '#C99A18',
+                            light: '#FEF9C3',
+                            text: '#785600'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #1e293b;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Smooth transitions for student card & privacy curtain */
+        .fade-transition {
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+        .card-enter {
+            opacity: 0;
+            transform: translateY(8px) scale(0.99);
+        }
+        .curtain-overlay {
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        /* Drag active highlight */
+        .dropzone-active {
+            border-color: #990000 !important;
+            background-color: #FEF2F2 !important;
+        }
+        /* Drag-and-drop card reordering */
+        .metric-card-draggable {
+            cursor: grab;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+        }
+        .metric-card-draggable:active {
+            cursor: grabbing;
+        }
+        /* Hide any duplicate footer injected by portal-shared.js after our primary footer */
+        #phsPortalFooter ~ footer,
+        #phsPortalFooter ~ .app-footer {
+            display: none !important;
+        }
+        @media print {
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-[#FAFAFA] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== TOP HEADER BAR (Matching Quick-Fire-5 Builder) ==================== -->
+    <header class="bg-crimson text-white shadow-md sticky top-0 z-30 border-b-4 border-gold no-print">
+        <!-- Shared Portal Top Strip -->
+        <div class="bg-crimson-dark border-b border-white/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-amber-200 tracking-wide">Mathematics Portal</span>
+                <nav class="flex flex-wrap items-center gap-1 font-semibold">
+                    <a href="index.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Home</a>
+                    <a href="bge.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">BGE (S1–S3)</a>
+                    <a href="senior.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Senior (S4–S6)</a>
+                    <a href="resources.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Resources</a>
+                    <a href="teacher-resources.html" class="px-2.5 py-1 rounded-md bg-gold text-crimson-dark font-extrabold shadow-sm hover:bg-gold-dark transition">Teacher Resources</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Results Viewer Header -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- PHS Emblem & Title -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-xl shadow-inner border-2 border-white shrink-0">
+                    π
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight truncate">Individual Results Viewer</h1>
+                    <p class="text-xs text-amber-200 font-semibold truncate">Teacher Resources &amp; Classroom Tools</p>
+                </div>
+            </div>
+
+            <!-- Right Navigation Pill & Clear Data -->
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <nav class="flex items-center bg-crimson-dark p-1 rounded-xl border border-gold/50 text-xs sm:text-sm font-semibold gap-1">
+                    <button id="nav-setup" type="button" class="px-3 py-1.5 rounded-lg bg-gold text-crimson-dark font-bold shadow transition">
+                        Setup
+                    </button>
+                    <button id="nav-presenter" type="button" class="px-3 py-1.5 rounded-lg text-white/90 hover:text-white transition disabled:opacity-40 disabled:pointer-events-none" disabled>
+                        Presenter
+                    </button>
+                </nav>
+
+                <button id="btn-clear-data" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-crimson-dark hover:bg-black/30 border border-gold/50 shadow-sm transition">
+                    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                    <span>Clear Data</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+
+        <!-- Toast / Notification Container -->
+        <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+        <!-- ==================== VIEW 1: SETUP / IMPORT ==================== -->
+        <section id="view-setup" class="space-y-6">
+            <!-- Hero Card (PHS border-t-4 crimson) -->
+            <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-crimson shadow-sm p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2.5 max-w-2xl">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wider">
+                            Local-Only &middot; Zero Uploads
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-crimson-50 text-crimson border border-crimson/20 font-bold text-xs">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            Processed in your browser
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Share assessment results privately, one pupil at a time.
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Paste directly from Excel or Google Sheets, or drop a spreadsheet file below. Raw <strong class="text-slate-800">Rank</strong> is automatically replaced with a calculated <strong class="text-slate-800">Quartile</strong> band (Q1–Q4), and you can hide or reveal any field during feedback.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+                    <button id="btn-load-sample" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gold hover:bg-gold-dark text-crimson-dark font-extrabold text-sm border border-gold-dark/30 shadow-sm transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        Load Sample Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Input Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Paste Textarea -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 border-l-4 border-l-gold shadow-sm p-5 sm:p-6 flex flex-col">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <label for="paste-input" class="text-sm font-extrabold text-slate-900">1. Paste from Excel / Google Sheets / CSV</label>
+                        <button id="btn-clear-paste" type="button" class="text-xs font-semibold text-crimson hover:text-crimson-dark">Clear box</button>
+                    </div>
+                    <textarea id="paste-input" rows="8"
+                        class="w-full flex-1 rounded-xl border border-slate-300 focus:border-crimson focus:ring-2 focus:ring-crimson/15 p-3.5 text-sm font-mono text-slate-800 placeholder:text-slate-400 outline-none transition resize-y"
+                        placeholder="Name	Mark	Out Of	Percentage	Rank	Class Average	Grade&#10;Amelia Clarke	46	50	92%	1	74%	A*&#10;Benjamin Patel	41	50	82%	3	74%	A"></textarea>
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs text-slate-500 font-medium">First row is automatically used as column headers.</span>
+                        <button id="btn-parse-paste" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-sm font-bold shadow-sm transition">
+                            Parse Pasted Data
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: File Upload Dropzone & Persistence -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex-1 flex flex-col">
+                        <h3 class="text-sm font-extrabold text-slate-900 mb-3">2. Or Upload a Spreadsheet File</h3>
+                        <label id="dropzone" for="file-input" class="flex-1 flex flex-col items-center justify-center text-center p-6 rounded-xl border-2 border-dashed border-slate-300 hover:border-crimson bg-slate-50 hover:bg-crimson-50/50 cursor-pointer transition">
+                            <div class="w-12 h-12 rounded-xl bg-crimson text-gold border-2 border-gold shadow-sm flex items-center justify-center mb-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800">Click to browse or drag &amp; drop</p>
+                            <p class="text-xs text-slate-500 mt-1">Supports <span class="font-mono font-semibold text-crimson">.xlsx, .xls, .csv, .tsv, .txt</span></p>
+                            <input id="file-input" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" class="sr-only">
+                        </label>
+                    </div>
+
+                    <!-- Remember on Device Toggle -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex items-center justify-between gap-4">
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Remember on this device</p>
+                            <p class="text-xs text-slate-500">Save to browser <span class="font-mono">localStorage</span> so refreshing keeps your data.</p>
+                        </div>
+                        <button id="toggle-persist" type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-300 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2">
+                            <span id="toggle-persist-knob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Column Mapping & Ready Confirmation (Appears once data is parsed) -->
+            <div id="setup-confirm-panel" class="hidden bg-white rounded-2xl border-2 border-gold shadow-sm p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-crimson-50 text-crimson border border-crimson/20 font-extrabold text-[11px] uppercase tracking-wider">
+                            Ready to Present
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+                            Loaded <span id="confirm-row-count" class="font-mono text-crimson">0</span> pupils &amp; <span id="confirm-col-count" class="font-mono text-crimson">0</span> columns
+                        </h3>
+                    </div>
+                    <button id="btn-start-presenting" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-extrabold text-sm border border-gold/60 shadow-sm transition">
+                        Start Presenting
+                        <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-slate-100">
+                    <!-- Student Name Column Picker -->
+                    <div>
+                        <label for="select-name-column" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Student Name Column</label>
+                        <select id="select-name-column" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-crimson focus:ring-2 focus:ring-crimson/15 outline-none"></select>
+                    </div>
+                    <!-- Quartile Basis Column Picker -->
+                    <div>
+                        <label for="select-quartile-column" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Calculate Quartile From</label>
+                        <select id="select-quartile-column" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-crimson focus:ring-2 focus:ring-crimson/15 outline-none"></select>
+                    </div>
+                    <!-- Detected Columns Preview -->
+                    <div>
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Detected Columns</p>
+                        <div id="setup-columns-preview" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: PRIVACY-FIRST PRESENTATION VIEW ==================== -->
+        <section id="view-present" class="hidden space-y-6">
+
+            <!-- Top Presentation Control Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Navigation: Prev / Record X of Y / Next -->
+                <div class="inline-flex items-center bg-white border border-slate-200 rounded-xl shadow-sm p-1 gap-1">
+                    <button id="btn-prev" type="button" title="Previous pupil (Left Arrow)" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-crimson-50 hover:text-crimson disabled:opacity-40 disabled:pointer-events-none transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                        <span class="hidden sm:inline">Prev</span>
+                    </button>
+                    <div class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-600 border-x border-slate-200 select-none">
+                        Pupil <span id="record-current" class="font-mono font-bold text-crimson">1</span> of <span id="record-total" class="font-mono font-bold text-slate-900">1</span>
+                    </div>
+                    <button id="btn-next" type="button" title="Next pupil (Right Arrow)" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-crimson-50 hover:text-crimson disabled:opacity-40 disabled:pointer-events-none transition">
+                        <span class="hidden sm:inline">Next</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Right Actions: Example, Privacy Curtain & Teacher Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="exampleBtn" type="button" aria-pressed="false" title="Toggle example pupil record (Harry Potter)" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-gold hover:bg-gold-dark text-crimson-dark text-sm font-bold border border-gold-dark/40 shadow-sm transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        <span id="example-btn-text">Example</span>
+                    </button>
+
+                    <button id="hideScreenBtn" type="button" title="Hide screen (Shortcut: H or Space)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white text-sm font-bold border border-gold/60 shadow-sm transition">
+                        <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                        </svg>
+                        <span id="curtain-btn-text">Hide Screen</span>
+                        <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-black/25 text-amber-200 rounded">H</kbd>
+                    </button>
+
+                    <button id="toggleControlsBtn" type="button" aria-expanded="true" aria-controls="teacherControlsPanel" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-sm font-bold shadow-sm transition">
+                        <svg class="w-4 h-4 text-crimson" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                        </svg>
+                        <span id="teacher-panel-btn-text">Hide Controls</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MAIN STUDENT CARD STAGE -->
+            <div class="relative min-h-[380px]">
+                <!-- Student Result Card -->
+                <div id="student-card" class="fade-transition bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden">
+                    <!-- Card Header (Student Name) -->
+                    <div id="student-card-header" class="bg-crimson border-b-4 border-gold px-6 sm:px-10 py-8 sm:py-10 text-white">
+                        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold text-crimson-dark font-extrabold text-[11px] uppercase tracking-wider">
+                                Individual Assessment Result
+                            </span>
+                            <span id="example-mode-badge" class="hidden inline-block px-2.5 py-0.5 rounded-full bg-white/15 border border-gold/70 text-amber-100 font-extrabold text-[11px] uppercase tracking-wider">
+                                Example Mode
+                            </span>
+                        </div>
+                        <h2 id="student-name-display" class="text-3xl sm:text-5xl font-extrabold tracking-tight break-words">Student Name</h2>
+                    </div>
+
+                    <!-- Card Body (Dynamic Metrics & Quartile Card — NO Teacher Comment Box) -->
+                    <div class="p-6 sm:p-10 space-y-6">
+                        <div id="student-metrics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+
+                        <!-- Empty state when all columns are hidden -->
+                        <div id="all-hidden-notice" class="hidden text-center py-10">
+                            <p class="text-slate-600 font-bold text-base">All result fields are currently hidden.</p>
+                            <p class="text-slate-400 text-sm mt-1">Open Teacher Controls below to toggle fields back on.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRIVACY CURTAIN OVERLAY (PHS Crimson & Gold) -->
+                <div id="privacy-curtain" class="curtain-overlay opacity-0 invisible absolute inset-0 z-20 rounded-3xl bg-crimson border-4 border-gold text-white flex flex-col items-center justify-center p-8 text-center shadow-xl">
+                    <div class="w-20 h-20 rounded-2xl bg-gold text-crimson-dark border-4 border-white flex items-center justify-center font-extrabold text-4xl shadow-lg mb-5">
+                        π
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Ready for next pupil</h3>
+                    <p class="text-amber-100 text-sm sm:text-base mt-2 max-w-md font-medium">
+                        Screen is hidden so you can invite the next student up privately.
+                    </p>
+                    <button id="btn-reveal-curtain" type="button" class="mt-7 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gold hover:bg-gold-dark text-crimson-dark font-extrabold text-sm shadow-md border-2 border-white transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        Show Results
+                        <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-crimson-dark/15 rounded">Space</kbd>
+                    </button>
+                </div>
+            </div>
+
+            <!-- COLLAPSIBLE TEACHER CONTROLS PANEL -->
+            <div id="teacherControlsPanel" class="bg-white rounded-2xl border border-slate-200 border-l-4 border-l-gold shadow-sm p-5 sm:p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Teacher Controls</h3>
+                        <p class="text-xs text-slate-500">Collapse this panel when a pupil is looking at the screen to prevent browsing other names or changing visible fields.</p>
+                    </div>
+                    <button id="btn-collapse-controls" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-crimson hover:text-crimson-dark shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        Lock / Hide Panel
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Direct Name Search / Jump -->
+                    <div class="lg:col-span-5 relative">
+                        <label for="search-student-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Jump to Pupil</label>
+                        <div class="relative">
+                            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            <input id="search-student-input" type="text" autocomplete="off"
+                                class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-300 focus:border-crimson focus:ring-2 focus:ring-crimson/15 text-sm text-slate-800 outline-none"
+                                placeholder="Type a pupil's name...">
+                            <button id="btn-clear-search" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <ul id="search-results-dropdown" class="hidden absolute z-30 left-0 right-0 mt-1.5 max-h-56 overflow-y-auto bg-white rounded-xl border border-slate-200 shadow-lg divide-y divide-slate-100"></ul>
+                    </div>
+
+                    <!-- Dynamic Column Visibility Toggles -->
+                    <div class="lg:col-span-7">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Show / Hide Fields</span>
+                            <div class="flex items-center gap-2">
+                                <button id="btn-show-all-cols" type="button" class="text-xs font-bold text-crimson hover:text-crimson-dark">Show All</button>
+                                <span class="text-slate-300">&middot;</span>
+                                <button id="btn-hide-all-cols" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-700">Hide All</button>
+                            </div>
+                        </div>
+                        <div id="column-toggles-container" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER (Matching Quick-Fire-5 Builder) ==================== -->
+    <footer id="phsPortalFooter" class="mt-auto grid grid-cols-1 sm:grid-cols-3 items-center gap-3 w-full px-6 py-3.5 bg-white border-t-2 border-gold text-sm text-slate-600 no-print">
+        <div class="hidden sm:block"></div>
+        <div class="text-center font-semibold tracking-wide whitespace-nowrap">PHS | acamapps 2026 | v1.3</div>
+        <div class="flex items-center justify-center sm:justify-end gap-2">
+            <a href="teacher-resources.html" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+                Teacher Resources
+            </a>
+            <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-crimson text-white hover:opacity-90 transition">
+                Student Portal
+            </a>
+        </div>
+    </footer>
+
+    <script src="portal-shared.js?v=1.1" data-version="v1.3"></script>
+
+    <!-- Custom Confirmation Modal (replaces native confirm()) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl border-t-4 border-t-crimson border border-slate-200 shadow-xl max-w-sm w-full p-6 space-y-4">
+            <div class="w-11 h-11 rounded-xl bg-crimson-50 text-crimson border border-crimson/20 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+            </div>
+            <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Clear all stored data?</h3>
+                <p class="text-sm text-slate-600 mt-1">This will immediately wipe all pupil results from memory and from this device's <span class="font-mono">localStorage</span>.</p>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button id="modal-cancel" type="button" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
+                <button id="modal-confirm-clear" type="button" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-crimson hover:bg-crimson-dark transition">Yes, Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const STORAGE_KEY = 'phs_maths_result_viewer_v1';
+            const QUARTILE_FIELD = 'Quartile';
+
+            // Application State (strictly client-side)
+            const state = {
+                headers: [],
+                rows: [],
+                nameColumn: '',
+                quartileColumn: '',
+                hiddenColumns: {},
+                cardOrder: [],
+                currentIndex: 0,
+                curtainActive: false,
+                persistEnabled: false, // Default off for maximum privacy unless toggled on
+                controlsVisible: true,
+                activeView: 'setup',
+                exampleMode: false,
+                exampleHiddenCols: { 'Rank': true },
+                exampleCardOrder: [],
+            };
+
+            // Built-in Example record (Harry Potter) - non-destructive overlay
+            const EXAMPLE_STUDENT = {
+                headers: ['Name', 'Mark', 'Percentage', 'Grade', 'Rank', 'Class Average'],
+                nameColumn: 'Name',
+                row: {
+                    'Name': 'Harry Potter',
+                    'Mark': '29 / 50',
+                    'Percentage': '58%',
+                    'Grade': 'C',
+                    'Rank': '12 of 22',
+                    'Class Average': '61%'
+                },
+                quartile: {
+                    label: 'Third Quarter (Q3)',
+                    sub: '3rd of 4 quarters',
+                    badgeClass: 'bg-amber-50 border-amber-300 text-amber-900',
+                    pillClass: 'bg-amber-600 text-white',
+                    short: 'Q3'
+                }
+            };
+
+            // Sample realistic Scottish/UK maths dataset (NO Teacher Comment column)
+            const SAMPLE_DATA_TSV = [
+                'Name\tMark\tOut Of\tPercentage\tRank\tClass Average\tGrade',
+                'Amelia Clarke\t46\t50\t92%\t1\t74%\tA*',
+                'Benjamin Patel\t41\t50\t82%\t3\t74%\tA',
+                'Chloe Bennett\t35\t50\t70%\t5\t74%\tB',
+                'Daniel Okafor\t43\t50\t86%\t2\t74%\tA',
+                'Freya Lindqvist\t30\t50\t60%\t7\t74%\tC',
+                'George Harrison\t38\t50\t76%\t4\t74%\tB',
+                'Hannah Al-Mansoor\t33\t50\t66%\t6\t74%\tC+',
+                'Isaac Gallagher\t27\t50\t54%\t8\t74%\tD'
+            ].join('\n');
+
+            const $ = (id) => document.getElementById(id);
+
+            const els = {
+                navSetup: $('nav-setup'),
+                navPresenter: $('nav-presenter'),
+                btnClearData: $('btn-clear-data'),
+                viewSetup: $('view-setup'),
+                viewPresent: $('view-present'),
+                btnLoadSample: $('btn-load-sample'),
+                pasteInput: $('paste-input'),
+                btnClearPaste: $('btn-clear-paste'),
+                btnParsePaste: $('btn-parse-paste'),
+                dropzone: $('dropzone'),
+                fileInput: $('file-input'),
+                togglePersist: $('toggle-persist'),
+                togglePersistKnob: $('toggle-persist-knob'),
+                setupConfirmPanel: $('setup-confirm-panel'),
+                confirmRowCount: $('confirm-row-count'),
+                confirmColCount: $('confirm-col-count'),
+                selectNameColumn: $('select-name-column'),
+                selectQuartileColumn: $('select-quartile-column'),
+                setupColumnsPreview: $('setup-columns-preview'),
+                btnStartPresenting: $('btn-start-presenting'),
+                // Presentation view
+                btnPrev: $('btn-prev'),
+                btnNext: $('btn-next'),
+                recordCurrent: $('record-current'),
+                recordTotal: $('record-total'),
+                exampleBtn: $('exampleBtn'),
+                exampleBtnText: $('example-btn-text'),
+                exampleModeBadge: $('example-mode-badge'),
+                hideScreenBtn: $('hideScreenBtn'),
+                curtainBtnText: $('curtain-btn-text'),
+                toggleControlsBtn: $('toggleControlsBtn'),
+                teacherPanelBtnText: $('teacher-panel-btn-text'),
+                studentCard: $('student-card'),
+                studentCardHeader: $('student-card-header'),
+                studentNameDisplay: $('student-name-display'),
+                studentMetricsGrid: $('student-metrics-grid'),
+                allHiddenNotice: $('all-hidden-notice'),
+                privacyCurtain: $('privacy-curtain'),
+                btnRevealCurtain: $('btn-reveal-curtain'),
+                teacherControlsPanel: $('teacherControlsPanel'),
+                btnCollapseControls: $('btn-collapse-controls'),
+                searchStudentInput: $('search-student-input'),
+                btnClearSearch: $('btn-clear-search'),
+                searchResultsDropdown: $('search-results-dropdown'),
+                columnTogglesContainer: $('column-toggles-container'),
+                btnShowAllCols: $('btn-show-all-cols'),
+                btnHideAllCols: $('btn-hide-all-cols'),
+                // Modal & Toast
+                confirmModal: $('confirm-modal'),
+                modalCancel: $('modal-cancel'),
+                modalConfirmClear: $('modal-confirm-clear'),
+                toastContainer: $('toast-container'),
+            };
+
+            // ==================== UTILITIES ====================
+            function showToast(message, type = 'info') {
+                const colors = {
+                    info: 'bg-slate-900 text-white',
+                    success: 'bg-emerald-700 text-white',
+                    error: 'bg-crimson text-white',
+                };
+                const toast = document.createElement('div');
+                toast.className = `px-4 py-2.5 rounded-xl text-sm font-semibold shadow-lg pointer-events-auto transition-all duration-300 ${colors[type] || colors.info}`;
+                toast.textContent = message;
+                els.toastContainer.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateY(6px)';
+                    setTimeout(() => toast.remove(), 300);
+                }, 2800);
+            }
+
+            function detectDelimiter(text) {
+                const firstLine = text.split(/\r?\n/)[0] || '';
+                const tabs = (firstLine.match(/\t/g) || []).length;
+                const commas = (firstLine.match(/,/g) || []).length;
+                const semis = (firstLine.match(/;/g) || []).length;
+                if (tabs >= commas && tabs >= semis && tabs > 0) return '\t';
+                if (semis > commas) return ';';
+                return ',';
+            }
+
+            function parseDelimitedText(rawText) {
+                const trimmed = rawText.trim();
+                if (!trimmed) return { headers: [], rows: [] };
+                const delimiter = detectDelimiter(trimmed);
+                const lines = [];
+                let row = [];
+                let current = '';
+                let inQuotes = false;
+
+                for (let i = 0; i < trimmed.length; i++) {
+                    const char = trimmed[i];
+                    const next = trimmed[i + 1];
+
+                    if (char === '"') {
+                        if (inQuotes && next === '"') {
+                            current += '"';
+                            i++;
+                        } else {
+                            inQuotes = !inQuotes;
+                        }
+                    } else if (char === delimiter && !inQuotes) {
+                        row.push(current.trim());
+                        current = '';
+                    } else if ((char === '\n' || char === '\r') && !inQuotes) {
+                        if (char === '\r' && next === '\n') i++;
+                        row.push(current.trim());
+                        if (row.some((cell) => cell !== '')) lines.push(row);
+                        row = [];
+                        current = '';
+                    } else {
+                        current += char;
+                    }
+                }
+                row.push(current.trim());
+                if (row.some((cell) => cell !== '')) lines.push(row);
+
+                if (lines.length < 2) return { headers: [], rows: [] };
+
+                const headers = lines[0].map((h, idx) => h || `Column ${idx + 1}`);
+                const rows = lines.slice(1).map((vals) => {
+                    const obj = {};
+                    headers.forEach((h, idx) => {
+                        obj[h] = vals[idx] !== undefined ? String(vals[idx]) : '';
+                    });
+                    return obj;
+                });
+                return { headers, rows };
+            }
+
+            function guessNameColumn(headers) {
+                const lower = headers.map((h) => h.toLowerCase());
+                const preferred = ['student name', 'pupil name', 'full name', 'name', 'pupil', 'student'];
+                for (const key of preferred) {
+                    const idx = lower.findIndex((h) => h === key || h.includes(key));
+                    if (idx !== -1) return headers[idx];
+                }
+                return headers[0] || '';
+            }
+
+            function isRankColumn(header) {
+                return /\brank\b/i.test(header);
+            }
+
+            function isCommentColumn(header) {
+                return /teacher comment|comment|feedback/i.test(header);
+            }
+
+            function parseNumericValue(raw) {
+                if (raw === null || raw === undefined) return NaN;
+                const cleaned = String(raw).replace(/[%£$,\s]/g, '');
+                const num = parseFloat(cleaned);
+                return Number.isFinite(num) ? num : NaN;
+            }
+
+            function guessQuartileColumn(headers) {
+                const lower = headers.map((h) => h.toLowerCase());
+                const scorePrefs = ['percentage', 'percent', '%', 'mark', 'score', 'total'];
+                for (const key of scorePrefs) {
+                    const idx = lower.findIndex((h) => h.includes(key));
+                    if (idx !== -1) return headers[idx];
+                }
+                const rankIdx = lower.findIndex((h) => isRankColumn(h));
+                if (rankIdx !== -1) return headers[rankIdx];
+                return '';
+            }
+
+            // Calculate Quartile (Q1 Top Quarter ... Q4 Fourth Quarter) across all rows
+            function computeQuartiles() {
+                const n = state.rows.length;
+                const result = new Array(n).fill(null);
+                const col = state.quartileColumn;
+                if (!n || !col) return result;
+
+                const ascendingIsBetter = isRankColumn(col);
+                const scored = [];
+                state.rows.forEach((row, idx) => {
+                    const val = parseNumericValue(row[col]);
+                    if (Number.isFinite(val)) scored.push({ idx, val });
+                });
+                if (!scored.length) return result;
+
+                scored.sort((a, b) => (ascendingIsBetter ? a.val - b.val : b.val - a.val));
+
+                const total = scored.length;
+                let i = 0;
+                while (i < total) {
+                    let j = i;
+                    while (j + 1 < total && scored[j + 1].val === scored[i].val) {
+                        j++;
+                    }
+                    const avgPos = (i + j) / 2;
+                    const pctFromTop = (avgPos / total) * 100;
+
+                    let meta;
+                    if (pctFromTop < 25) {
+                        meta = {
+                            label: 'Top Quarter (Q1)',
+                            sub: '1st of 4 quarters',
+                            badgeClass: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+                            pillClass: 'bg-emerald-600 text-white',
+                            short: 'Q1'
+                        };
+                    } else if (pctFromTop < 50) {
+                        meta = {
+                            label: 'Second Quarter (Q2)',
+                            sub: '2nd of 4 quarters',
+                            badgeClass: 'bg-sky-50 border-sky-200 text-sky-900',
+                            pillClass: 'bg-sky-600 text-white',
+                            short: 'Q2'
+                        };
+                    } else if (pctFromTop < 75) {
+                        meta = {
+                            label: 'Third Quarter (Q3)',
+                            sub: '3rd of 4 quarters',
+                            badgeClass: 'bg-amber-50 border-amber-300 text-amber-900',
+                            pillClass: 'bg-amber-600 text-white',
+                            short: 'Q3'
+                        };
+                    } else {
+                        meta = {
+                            label: 'Fourth Quarter (Q4)',
+                            sub: '4th of 4 quarters',
+                            badgeClass: 'bg-crimson-50 border-crimson/30 text-crimson',
+                            pillClass: 'bg-crimson text-white',
+                            short: 'Q4'
+                        };
+                    }
+
+                    for (let k = i; k <= j; k++) {
+                        result[scored[k].idx] = meta;
+                    }
+                    i = j + 1;
+                }
+                return result;
+            }
+
+            // Detect numeric-like values so we apply JetBrains Mono cleanly
+            function isNumericDisplay(val) {
+                if (!val || val === '—') return false;
+                return /^[-+]?[\d.,]+(\s*%|\/\d+)?$/.test(String(val).trim());
+            }
+
+            // ==================== PERSISTENCE ====================
+            function saveToLocalStorage() {
+                if (!state.persistEnabled) {
+                    localStorage.removeItem(STORAGE_KEY);
+                    return;
+                }
+                try {
+                    const payload = {
+                        headers: state.headers,
+                        rows: state.rows,
+                        nameColumn: state.nameColumn,
+                        quartileColumn: state.quartileColumn,
+                        hiddenColumns: state.hiddenColumns,
+                        cardOrder: state.cardOrder,
+                        currentIndex: state.currentIndex,
+                    };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                } catch (err) {
+                    showToast('Could not save to localStorage (storage may be full).', 'error');
+                }
+            }
+
+            function loadFromLocalStorage() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return false;
+                    const data = JSON.parse(raw);
+                    if (data && Array.isArray(data.headers) && Array.isArray(data.rows) && data.rows.length > 0) {
+                        state.headers = data.headers;
+                        state.rows = data.rows;
+                        state.nameColumn = data.nameColumn || guessNameColumn(data.headers);
+                        state.quartileColumn = data.quartileColumn !== undefined ? data.quartileColumn : guessQuartileColumn(data.headers);
+                        state.hiddenColumns = data.hiddenColumns || {};
+                        state.cardOrder = Array.isArray(data.cardOrder) ? data.cardOrder : [];
+                        state.currentIndex = Math.min(Math.max(0, data.currentIndex || 0), data.rows.length - 1);
+                        state.persistEnabled = true;
+                        return true;
+                    }
+                } catch (err) {
+                    localStorage.removeItem(STORAGE_KEY);
+                }
+                return false;
+            }
+
+            function updatePersistToggleUI() {
+                els.togglePersist.setAttribute('aria-checked', String(state.persistEnabled));
+                if (state.persistEnabled) {
+                    els.togglePersist.classList.remove('bg-slate-300');
+                    els.togglePersist.classList.add('bg-crimson');
+                    els.togglePersistKnob.classList.remove('translate-x-0');
+                    els.togglePersistKnob.classList.add('translate-x-5');
+                } else {
+                    els.togglePersist.classList.remove('bg-crimson');
+                    els.togglePersist.classList.add('bg-slate-300');
+                    els.togglePersistKnob.classList.remove('translate-x-5');
+                    els.togglePersistKnob.classList.add('translate-x-0');
+                }
+            }
+
+            // ==================== DATA INGESTION ====================
+            function applyDataset(headers, rows, sourceLabel = 'data') {
+                if (!headers.length || !rows.length) {
+                    showToast('No valid rows found. Include a header row and at least one pupil.', 'error');
+                    return;
+                }
+                state.headers = headers;
+                state.rows = rows;
+                state.nameColumn = guessNameColumn(headers);
+                state.quartileColumn = guessQuartileColumn(headers);
+                state.hiddenColumns = {};
+                state.cardOrder = [];
+                // Automatically hide any raw Rank or Teacher Comment column in favour of Quartile
+                headers.forEach((h) => {
+                    if (isRankColumn(h) || isCommentColumn(h)) {
+                        state.hiddenColumns[h] = true;
+                    }
+                });
+                state.currentIndex = 0;
+
+                els.navPresenter.disabled = false;
+                saveToLocalStorage();
+                renderSetupConfirmPanel();
+                showToast(`Loaded ${rows.length} pupils from ${sourceLabel}.`, 'success');
+            }
+
+            function handleFileUpload(file) {
+                if (!file) return;
+                const ext = file.name.split('.').pop().toLowerCase();
+
+                if (ext === 'xlsx' || ext === 'xls') {
+                    if (typeof XLSX === 'undefined') {
+                        showToast('Excel parser unavailable offline. Please export as CSV/TSV and upload.', 'error');
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        try {
+                            const data = new Uint8Array(e.target.result);
+                            const workbook = XLSX.read(data, { type: 'array' });
+                            const firstSheetName = workbook.SheetNames[0];
+                            const worksheet = workbook.Sheets[firstSheetName];
+                            const csvText = XLSX.utils.sheet_to_csv(worksheet);
+                            const { headers, rows } = parseDelimitedText(csvText);
+                            applyDataset(headers, rows, file.name);
+                        } catch (err) {
+                            showToast('Could not read Excel file. Try saving as CSV.', 'error');
+                        }
+                    };
+                    reader.readAsArrayBuffer(file);
+                } else {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const text = String(e.target.result || '');
+                        const { headers, rows } = parseDelimitedText(text);
+                        applyDataset(headers, rows, file.name);
+                    };
+                    reader.onerror = () => showToast('Error reading file.', 'error');
+                    reader.readAsText(file);
+                }
+            }
+
+            // ==================== VIEW SWITCHING ====================
+            function updateHeaderNavUI() {
+                const activeClasses = ['bg-gold', 'text-crimson-dark', 'font-bold', 'shadow'];
+                const inactiveClasses = ['text-white/90', 'hover:text-white'];
+
+                if (state.activeView === 'setup') {
+                    els.navSetup.classList.add(...activeClasses);
+                    els.navSetup.classList.remove(...inactiveClasses);
+                    els.navPresenter.classList.remove(...activeClasses);
+                    els.navPresenter.classList.add(...inactiveClasses);
+                } else {
+                    els.navPresenter.classList.add(...activeClasses);
+                    els.navPresenter.classList.remove(...inactiveClasses);
+                    els.navSetup.classList.remove(...activeClasses);
+                    els.navSetup.classList.add(...inactiveClasses);
+                }
+                els.navPresenter.disabled = state.rows.length === 0;
+            }
+
+            function switchView(view) {
+                if (view === 'present' && state.rows.length === 0) return;
+                state.activeView = view;
+                updateHeaderNavUI();
+                if (view === 'present') {
+                    els.viewSetup.classList.add('hidden');
+                    els.viewPresent.classList.remove('hidden');
+                    renderColumnToggles();
+                    renderCurrentStudent(false);
+                    updateTeacherPanelUI();
+                } else {
+                    els.viewPresent.classList.add('hidden');
+                    els.viewSetup.classList.remove('hidden');
+                    renderSetupConfirmPanel();
+                }
+            }
+
+            // ==================== SETUP RENDERING ====================
+            function renderSetupConfirmPanel() {
+                if (!state.rows.length) {
+                    els.setupConfirmPanel.classList.add('hidden');
+                    return;
+                }
+                els.setupConfirmPanel.classList.remove('hidden');
+                els.confirmRowCount.textContent = state.rows.length;
+                els.confirmColCount.textContent = state.headers.length;
+
+                els.selectNameColumn.innerHTML = '';
+                state.headers.forEach((h) => {
+                    const opt = document.createElement('option');
+                    opt.value = h;
+                    opt.textContent = h;
+                    if (h === state.nameColumn) opt.selected = true;
+                    els.selectNameColumn.appendChild(opt);
+                });
+
+                els.selectQuartileColumn.innerHTML = '';
+                const noneOpt = document.createElement('option');
+                noneOpt.value = '';
+                noneOpt.textContent = 'None (disable Quartile)';
+                if (!state.quartileColumn) noneOpt.selected = true;
+                els.selectQuartileColumn.appendChild(noneOpt);
+                state.headers.forEach((h) => {
+                    if (h === state.nameColumn) return;
+                    if (isCommentColumn(h)) return;
+                    const opt = document.createElement('option');
+                    opt.value = h;
+                    opt.textContent = isRankColumn(h) ? `${h} (lower = better)` : h;
+                    if (h === state.quartileColumn) opt.selected = true;
+                    els.selectQuartileColumn.appendChild(opt);
+                });
+
+                els.setupColumnsPreview.innerHTML = '';
+                state.headers.forEach((h) => {
+                    if (isCommentColumn(h)) return;
+                    const chip = document.createElement('span');
+                    const isName = h === state.nameColumn;
+                    const isRank = isRankColumn(h);
+                    chip.className = isName
+                        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-crimson-50 text-crimson border border-crimson/20'
+                        : isRank
+                        ? 'px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-400 border border-slate-200 line-through'
+                        : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200';
+                    chip.textContent = isName ? `${h} (Name)` : isRank ? `${h} → hidden` : h;
+                    els.setupColumnsPreview.appendChild(chip);
+                });
+            }
+
+            // ==================== PRESENTATION RENDERING ====================
+            function setCurtain(active) {
+                state.curtainActive = active;
+                if (active) {
+                    els.privacyCurtain.classList.remove('opacity-0', 'invisible');
+                    els.curtainBtnText.textContent = 'Show Screen';
+                } else {
+                    els.privacyCurtain.classList.add('opacity-0', 'invisible');
+                    els.curtainBtnText.textContent = 'Hide Screen';
+                }
+            }
+            function updateExampleButtonUI() {
+                if (!els.exampleBtn) return;
+                els.exampleBtn.setAttribute('aria-pressed', String(state.exampleMode));
+                if (state.exampleMode) {
+                    els.exampleBtn.classList.remove('bg-gold', 'hover:bg-gold-dark', 'text-crimson-dark', 'border-gold-dark/40');
+                    els.exampleBtn.classList.add('bg-crimson-dark', 'hover:bg-red-950', 'text-gold', 'border-gold');
+                    els.exampleBtnText.textContent = 'Exit Example';
+                } else {
+                    els.exampleBtn.classList.remove('bg-crimson-dark', 'hover:bg-red-950', 'text-gold', 'border-gold');
+                    els.exampleBtn.classList.add('bg-gold', 'hover:bg-gold-dark', 'text-crimson-dark', 'border-gold-dark/40');
+                    els.exampleBtnText.textContent = 'Example';
+                }
+            }
+
+            function updateTeacherPanelUI() {
+                if (!els.teacherControlsPanel || !els.toggleControlsBtn || !els.teacherPanelBtnText) return;
+                els.teacherControlsPanel.classList.toggle('hidden', !state.controlsVisible);
+                els.toggleControlsBtn.setAttribute('aria-expanded', String(state.controlsVisible));
+                els.teacherPanelBtnText.textContent = state.controlsVisible ? 'Hide Controls' : 'Show Controls';
+            }
+
+            function getActiveHiddenMap() {
+                return state.exampleMode ? state.exampleHiddenCols : state.hiddenColumns;
+            }
+
+            function getActiveCardOrder() {
+                return state.exampleMode ? state.exampleCardOrder : state.cardOrder;
+            }
+
+            function setActiveCardOrder(newOrder) {
+                if (state.exampleMode) {
+                    state.exampleCardOrder = newOrder;
+                } else {
+                    state.cardOrder = newOrder;
+                    saveToLocalStorage();
+                }
+            }
+
+            let draggedCardKey = null;
+
+            function attachCardDragHandlers(cardEl, key, orderedKeys) {
+                cardEl.setAttribute('draggable', 'true');
+                cardEl.dataset.cardKey = key;
+                cardEl.title = 'Drag to reorder';
+                cardEl.classList.add('metric-card-draggable');
+
+                cardEl.addEventListener('dragstart', (e) => {
+                    draggedCardKey = key;
+                    cardEl.classList.add('metric-card-dragging');
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', key);
+                });
+
+                cardEl.addEventListener('dragend', () => {
+                    draggedCardKey = null;
+                    cardEl.classList.remove('metric-card-dragging');
+                    els.studentMetricsGrid.querySelectorAll('.metric-card-drag-over').forEach((el) => {
+                        el.classList.remove('metric-card-drag-over');
+                    });
+                });
+
+                cardEl.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    if (!draggedCardKey || draggedCardKey === key) return;
+                    e.dataTransfer.dropEffect = 'move';
+                    cardEl.classList.add('metric-card-drag-over');
+                });
+
+                cardEl.addEventListener('dragleave', () => {
+                    cardEl.classList.remove('metric-card-drag-over');
+                });
+
+                cardEl.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    cardEl.classList.remove('metric-card-drag-over');
+                    const sourceKey = draggedCardKey || e.dataTransfer.getData('text/plain');
+                    if (!sourceKey || sourceKey === key) return;
+
+                    const nextOrder = orderedKeys.slice();
+                    const fromIdx = nextOrder.indexOf(sourceKey);
+                    const toIdx = nextOrder.indexOf(key);
+                    if (fromIdx === -1 || toIdx === -1) return;
+
+                    const [moved] = nextOrder.splice(fromIdx, 1);
+                    nextOrder.splice(toIdx, 0, moved);
+                    setActiveCardOrder(nextOrder);
+                    renderCurrentStudent(false);
+                });
+            }
+
+            function renderColumnToggles() {
+                if (!els.columnTogglesContainer) return;
+                const activeHeaders = state.exampleMode ? EXAMPLE_STUDENT.headers : state.headers;
+                const activeNameCol = state.exampleMode ? EXAMPLE_STUDENT.nameColumn : state.nameColumn;
+                const hiddenMap = getActiveHiddenMap();
+                const showQuartileToggle = state.exampleMode || !!state.quartileColumn;
+
+                els.columnTogglesContainer.innerHTML = '';
+
+                const fieldsToToggle = activeHeaders.filter((h) => !isCommentColumn(h));
+                if (showQuartileToggle && !fieldsToToggle.includes(QUARTILE_FIELD)) {
+                    fieldsToToggle.push(QUARTILE_FIELD);
+                }
+
+                fieldsToToggle.forEach((field) => {
+                    const isHidden = !!hiddenMap[field];
+                    const isName = field === activeNameCol;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('aria-pressed', String(!isHidden));
+                    btn.className = isHidden
+                        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-500 border border-slate-300 hover:bg-slate-200 transition'
+                        : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-crimson-50 text-crimson border border-crimson/30 hover:bg-crimson/10 transition';
+                    btn.innerHTML = `
+                        <span class="w-2 h-2 rounded-full ${isHidden ? 'bg-slate-400' : 'bg-crimson'}"></span>
+                        <span>${escapeHtml(isName ? `${field} (Name)` : field)}</span>
+                    `;
+                    btn.addEventListener('click', () => {
+                        if (hiddenMap[field]) {
+                            delete hiddenMap[field];
+                        } else {
+                            hiddenMap[field] = true;
+                        }
+                        if (!state.exampleMode) saveToLocalStorage();
+                        renderColumnToggles();
+                        renderCurrentStudent(false);
+                    });
+                    els.columnTogglesContainer.appendChild(btn);
+                });
+            }
+
+            function renderPresenterView(animate = false) {
+                updateExampleButtonUI();
+                updateTeacherPanelUI();
+                renderColumnToggles();
+                renderCurrentStudent(animate);
+            }
+
+            function renderCurrentStudent(animate = true) {
+                if (!state.exampleMode && !state.rows.length) return;
+                const activeHeaders = state.exampleMode ? EXAMPLE_STUDENT.headers : state.headers;
+                const activeNameCol = state.exampleMode ? EXAMPLE_STUDENT.nameColumn : state.nameColumn;
+                const student = state.exampleMode ? EXAMPLE_STUDENT.row : state.rows[state.currentIndex];
+                const hiddenMap = getActiveHiddenMap();
+                const studentQuartile = state.exampleMode
+                    ? EXAMPLE_STUDENT.quartile
+                    : computeQuartiles()[state.currentIndex];
+
+                const updateDOM = () => {
+                    if (state.exampleMode) {
+                        els.recordCurrent.textContent = '1';
+                        els.recordTotal.textContent = '1';
+                        els.btnPrev.disabled = true;
+                        els.btnNext.disabled = true;
+                    } else {
+                        els.recordCurrent.textContent = state.currentIndex + 1;
+                        els.recordTotal.textContent = state.rows.length;
+                        els.btnPrev.disabled = state.currentIndex === 0;
+                        els.btnNext.disabled = state.currentIndex === state.rows.length - 1;
+                    }
+
+                    if (els.exampleModeBadge) {
+                        els.exampleModeBadge.classList.toggle('hidden', !state.exampleMode);
+                    }
+
+                    const nameHidden = !!hiddenMap[activeNameCol];
+                    if (nameHidden) {
+                        els.studentCardHeader.classList.add('hidden');
+                    } else {
+                        els.studentCardHeader.classList.remove('hidden');
+                        els.studentNameDisplay.textContent = student[activeNameCol] || 'Unnamed Pupil';
+                    }
+
+                    els.studentMetricsGrid.innerHTML = '';
+                    let visibleCount = 0;
+
+                    // Build list of all candidate card keys (columns + Quartile)
+                    const candidateKeys = activeHeaders.filter((h) => h !== activeNameCol && !isCommentColumn(h));
+                    const canShowQuartile = studentQuartile && (state.exampleMode || state.quartileColumn);
+                    if (canShowQuartile && !candidateKeys.includes(QUARTILE_FIELD)) {
+                        candidateKeys.push(QUARTILE_FIELD);
+                    }
+
+                    // Merge saved card order with current candidate keys
+                    const savedOrder = getActiveCardOrder();
+                    const orderedKeys = [
+                        ...savedOrder.filter((k) => candidateKeys.includes(k)),
+                        ...candidateKeys.filter((k) => !savedOrder.includes(k)),
+                    ];
+
+                    orderedKeys.forEach((key) => {
+                        if (hiddenMap[key]) return;
+
+                        if (key === QUARTILE_FIELD) {
+                            if (!canShowQuartile) return;
+                            visibleCount++;
+                            const qCard = document.createElement('div');
+                            qCard.className = `rounded-2xl border-2 shadow-sm p-4 sm:p-5 flex flex-col justify-between sm:col-span-2 ${studentQuartile.badgeClass}`;
+                            qCard.innerHTML = `
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <p class="text-xs font-extrabold uppercase tracking-wider opacity-85 flex items-center gap-1.5">
+                                        <span class="opacity-45 select-none" aria-hidden="true">⋮⋮</span>
+                                        Class Quartile
+                                    </p>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold ${studentQuartile.pillClass}">${escapeHtml(studentQuartile.short)}</span>
+                                </div>
+                                <p class="text-xl sm:text-2xl font-extrabold tracking-tight">${escapeHtml(studentQuartile.label)}</p>
+                                <p class="text-xs font-semibold opacity-75 mt-1">${escapeHtml(studentQuartile.sub)}</p>
+                            `;
+                            attachCardDragHandlers(qCard, key, orderedKeys);
+                            els.studentMetricsGrid.appendChild(qCard);
+                            return;
+                        }
+
+                        visibleCount++;
+                        const value = student[key] !== undefined && student[key] !== '' ? student[key] : '—';
+                        const monoClass = isNumericDisplay(value) ? 'font-mono' : '';
+                        const isAverage = /class\s*average|average/i.test(key);
+                        const card = document.createElement('div');
+                        card.className = isAverage
+                            ? 'rounded-2xl bg-slate-100 border border-slate-300 border-t-4 border-t-slate-400 shadow-sm p-4 sm:p-5 flex flex-col justify-between'
+                            : 'rounded-2xl bg-white border border-slate-200 border-t-4 border-t-crimson shadow-sm p-4 sm:p-5 flex flex-col justify-between';
+                        card.innerHTML = `
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
+                                <span class="opacity-45 select-none" aria-hidden="true">⋮⋮</span>
+                                ${escapeHtml(key)}
+                            </p>
+                            <p class="${monoClass} text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight break-words">${escapeHtml(value)}</p>
+                        `;
+                        attachCardDragHandlers(card, key, orderedKeys);
+                        els.studentMetricsGrid.appendChild(card);
+                    });
+
+                    els.studentMetricsGrid.classList.toggle('hidden', els.studentMetricsGrid.children.length === 0);
+                    els.allHiddenNotice.classList.toggle('hidden', visibleCount > 0);
+                };
+
+                if (animate) {
+                    els.studentCard.classList.add('card-enter');
+                    setTimeout(() => {
+                        updateDOM();
+                        els.studentCard.classList.remove('card-enter');
+                    }, 120);
+                } else {
+                    updateDOM();
+                }
+            }
+
+            function goToIndex(idx) {
+                if (idx < 0 || idx >= state.rows.length) return;
+                if (!state.exampleMode && idx === state.currentIndex) return;
+                state.exampleMode = false;
+                state.currentIndex = idx;
+                saveToLocalStorage();
+                renderPresenterView(true);
+            }
+
+            function renderSearchDropdown(query) {
+                const q = query.trim().toLowerCase();
+                els.btnClearSearch.classList.toggle('hidden', q.length === 0);
+
+                const matches = state.rows
+                    .map((row, idx) => ({ idx, name: String(row[state.nameColumn] || `Pupil ${idx + 1}`) }))
+                    .filter((item) => !q || item.name.toLowerCase().includes(q))
+                    .slice(0, 12);
+
+                els.searchResultsDropdown.innerHTML = '';
+                if (!matches.length) {
+                    const empty = document.createElement('li');
+                    empty.className = 'px-4 py-3 text-sm text-slate-400';
+                    empty.textContent = 'No matching pupils';
+                    els.searchResultsDropdown.appendChild(empty);
+                } else {
+                    matches.forEach((item) => {
+                        const li = document.createElement('li');
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = `w-full text-left px-4 py-2.5 text-sm flex items-center justify-between hover:bg-crimson-50 transition ${
+                            item.idx === state.currentIndex ? 'bg-crimson-50/70 font-bold text-crimson' : 'text-slate-800'
+                        }`;
+                        btn.innerHTML = `
+                            <span>${escapeHtml(item.name)}</span>
+                            <span class="font-mono text-xs text-slate-400">#${item.idx + 1}</span>
+                        `;
+                        btn.addEventListener('click', () => {
+                            goToIndex(item.idx);
+                            els.searchStudentInput.value = '';
+                            els.btnClearSearch.classList.add('hidden');
+                            els.searchResultsDropdown.classList.add('hidden');
+                        });
+                        li.appendChild(btn);
+                        els.searchResultsDropdown.appendChild(li);
+                    });
+                }
+                els.searchResultsDropdown.classList.remove('hidden');
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            // ==================== EVENT LISTENERS ====================
+            els.navSetup.addEventListener('click', () => switchView('setup'));
+            els.navPresenter.addEventListener('click', () => switchView('present'));
+
+            els.btnLoadSample.addEventListener('click', () => {
+                els.pasteInput.value = SAMPLE_DATA_TSV;
+                const { headers, rows } = parseDelimitedText(SAMPLE_DATA_TSV);
+                applyDataset(headers, rows, 'sample data');
+            });
+
+            els.btnClearPaste.addEventListener('click', () => {
+                els.pasteInput.value = '';
+                els.pasteInput.focus();
+            });
+
+            els.btnParsePaste.addEventListener('click', () => {
+                const { headers, rows } = parseDelimitedText(els.pasteInput.value);
+                applyDataset(headers, rows, 'pasted text');
+            });
+
+            els.fileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) {
+                    handleFileUpload(e.target.files[0]);
+                    e.target.value = '';
+                }
+            });
+
+            ['dragenter', 'dragover'].forEach((evtName) => {
+                els.dropzone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    els.dropzone.classList.add('dropzone-active');
+                });
+            });
+            ['dragleave', 'drop'].forEach((evtName) => {
+                els.dropzone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    els.dropzone.classList.remove('dropzone-active');
+                });
+            });
+            els.dropzone.addEventListener('drop', (e) => {
+                const files = e.dataTransfer?.files;
+                if (files && files[0]) handleFileUpload(files[0]);
+            });
+
+            els.togglePersist.addEventListener('click', () => {
+                state.persistEnabled = !state.persistEnabled;
+                updatePersistToggleUI();
+                saveToLocalStorage();
+                showToast(
+                    state.persistEnabled ? 'Results will be saved locally on this device.' : 'Results will stay in memory only until this tab closes.',
+                    'info'
+                );
+            });
+
+            els.selectNameColumn.addEventListener('change', (e) => {
+                state.nameColumn = e.target.value;
+                saveToLocalStorage();
+                renderSetupConfirmPanel();
+            });
+
+            els.selectQuartileColumn.addEventListener('change', (e) => {
+                state.quartileColumn = e.target.value;
+                saveToLocalStorage();
+            });
+
+            els.btnStartPresenting.addEventListener('click', () => switchView('present'));
+
+            // Clear Data Confirmation Modal
+            els.btnClearData.addEventListener('click', () => els.confirmModal.classList.remove('hidden'));
+            els.modalCancel.addEventListener('click', () => els.confirmModal.classList.add('hidden'));
+            els.confirmModal.addEventListener('click', (e) => {
+                if (e.target === els.confirmModal) els.confirmModal.classList.add('hidden');
+            });
+            els.modalConfirmClear.addEventListener('click', () => {
+                localStorage.removeItem(STORAGE_KEY);
+                state.headers = [];
+                state.rows = [];
+                state.nameColumn = '';
+                state.quartileColumn = '';
+                state.hiddenColumns = {};
+                state.cardOrder = [];
+                state.currentIndex = 0;
+                els.pasteInput.value = '';
+                setCurtain(false);
+                els.confirmModal.classList.add('hidden');
+                switchView('setup');
+                showToast('All pupil data has been wiped from this device.', 'success');
+            });
+
+            // Presentation Navigation
+            els.btnPrev.addEventListener('click', () => goToIndex(state.currentIndex - 1));
+            els.btnNext.addEventListener('click', () => goToIndex(state.currentIndex + 1));
+
+            // Example Mode Toggle (Harry Potter)
+            els.exampleBtn.addEventListener('click', () => {
+                state.exampleMode = !state.exampleMode;
+                if (!state.exampleMode && state.rows.length === 0) {
+                    updateExampleButtonUI();
+                    switchView('setup');
+                } else {
+                    renderPresenterView(true);
+                }
+            });
+
+            // Privacy Curtain
+            els.hideScreenBtn.addEventListener('click', () => setCurtain(!state.curtainActive));
+            els.btnRevealCurtain.addEventListener('click', () => setCurtain(false));
+
+            // Teacher Panel Toggle
+            els.toggleControlsBtn.addEventListener('click', () => {
+                state.controlsVisible = !state.controlsVisible;
+                updateTeacherPanelUI();
+            });
+            els.btnCollapseControls.addEventListener('click', () => {
+                state.controlsVisible = false;
+                updateTeacherPanelUI();
+            });
+
+            // Search / Jump
+            els.searchStudentInput.addEventListener('focus', () => renderSearchDropdown(els.searchStudentInput.value));
+            els.searchStudentInput.addEventListener('input', () => renderSearchDropdown(els.searchStudentInput.value));
+            els.btnClearSearch.addEventListener('click', () => {
+                els.searchStudentInput.value = '';
+                renderSearchDropdown('');
+                els.searchStudentInput.focus();
+            });
+            document.addEventListener('click', (e) => {
+                if (!els.searchStudentInput.contains(e.target) && !els.searchResultsDropdown.contains(e.target)) {
+                    els.searchResultsDropdown.classList.add('hidden');
+                }
+            });
+
+            // Show All / Hide All toggles
+            els.btnShowAllCols.addEventListener('click', () => {
+                if (state.exampleMode) {
+                    state.exampleHiddenCols = {};
+                } else {
+                    state.hiddenColumns = {};
+                    saveToLocalStorage();
+                }
+                renderColumnToggles();
+                renderCurrentStudent(false);
+            });
+            els.btnHideAllCols.addEventListener('click', () => {
+                if (state.exampleMode) {
+                    EXAMPLE_STUDENT.headers.forEach((h) => {
+                        if (h !== EXAMPLE_STUDENT.nameColumn) state.exampleHiddenCols[h] = true;
+                    });
+                    state.exampleHiddenCols[QUARTILE_FIELD] = true;
+                } else {
+                    state.headers.forEach((h) => {
+                        if (h !== state.nameColumn) state.hiddenColumns[h] = true;
+                    });
+                    state.hiddenColumns[QUARTILE_FIELD] = true;
+                    saveToLocalStorage();
+                }
+                renderColumnToggles();
+                renderCurrentStudent(false);
+            });
+
+            // Keyboard Shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (state.activeView !== 'present') return;
+                const tag = document.activeElement?.tagName;
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    goToIndex(state.currentIndex - 1);
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    goToIndex(state.currentIndex + 1);
+                } else if (e.key === 'h' || e.key === 'H' || e.code === 'Space') {
+                    e.preventDefault();
+                    setCurtain(!state.curtainActive);
+                }
+            });
+
+            // ==================== INITIALIZE ====================
+            const loaded = loadFromLocalStorage();
+            updatePersistToggleUI();
+            updateHeaderNavUI();
+            if (loaded) {
+                renderSetupConfirmPanel();
+                switchView('present');
+            }
+        });
+    </script>
+</body>
+</html>

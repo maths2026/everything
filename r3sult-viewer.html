@@ -260,6 +260,15 @@
                     </button>
                 </div>
 
+                <!-- Loaded Datasets Tabs (Setup View) -->
+                <div id="setup-datasets-bar" class="hidden pt-3 border-t border-slate-100 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Loaded Result Sets</span>
+                        <span class="text-xs text-slate-400">Paste or upload above to add another set</span>
+                    </div>
+                    <div id="setup-datasets-tabs" class="flex flex-wrap items-center gap-2"></div>
+                </div>
+
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-slate-100">
                     <!-- Student Name Column Picker -->
                     <div>
@@ -282,6 +291,17 @@
 
         <!-- ==================== VIEW 2: PRIVACY-FIRST PRESENTATION VIEW ==================== -->
         <section id="view-present" class="hidden space-y-6">
+
+            <!-- Loaded Datasets Switcher Strip (Visible when 1+ sets loaded) -->
+            <div id="presenter-datasets-bar" class="hidden flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-2xl px-4 py-2.5 shadow-sm">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mr-1">Result Sets:</span>
+                    <div id="presenter-datasets-tabs" class="flex flex-wrap items-center gap-1.5"></div>
+                </div>
+                <button id="btn-add-another-set" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-crimson bg-crimson-50 hover:bg-crimson/10 border border-crimson/20 transition shrink-0">
+                    + Add Set
+                </button>
+            </div>
 
             <!-- Top Presentation Control Strip -->
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -467,6 +487,26 @@
         </div>
     </div>
 
+    <!-- Custom Rename Result Set Modal -->
+    <div id="rename-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl border-t-4 border-t-crimson border border-slate-200 shadow-xl max-w-sm w-full p-6 space-y-4">
+            <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Rename Result Set</h3>
+                <p class="text-sm text-slate-500 mt-0.5">Give this set a clear class or assessment label.</p>
+            </div>
+            <div>
+                <label for="rename-input" class="sr-only">New result set name</label>
+                <input id="rename-input" type="text" maxlength="50"
+                    class="w-full rounded-xl border border-slate-300 focus:border-crimson focus:ring-2 focus:ring-crimson/15 px-3.5 py-2.5 text-sm font-semibold text-slate-800 outline-none"
+                    placeholder="e.g. S3 Maths – Assessment 1">
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button id="rename-cancel" type="button" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
+                <button id="rename-save" type="button" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-crimson hover:bg-crimson-dark transition">Save Name</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const STORAGE_KEY = 'phs_maths_result_viewer_v1';
@@ -474,6 +514,8 @@
 
             // Application State (strictly client-side)
             const state = {
+                datasets: [], // Array of { id, label, headers, rows, nameColumn, quartileColumn, hiddenColumns, cardOrder, currentIndex }
+                activeDatasetId: null,
                 headers: [],
                 rows: [],
                 nameColumn: '',
@@ -546,6 +588,11 @@
                 selectNameColumn: $('select-name-column'),
                 selectQuartileColumn: $('select-quartile-column'),
                 setupColumnsPreview: $('setup-columns-preview'),
+                setupDatasetsBar: $('setup-datasets-bar'),
+                setupDatasetsTabs: $('setup-datasets-tabs'),
+                presenterDatasetsBar: $('presenter-datasets-bar'),
+                presenterDatasetsTabs: $('presenter-datasets-tabs'),
+                btnAddAnotherSet: $('btn-add-another-set'),
                 btnStartPresenting: $('btn-start-presenting'),
                 // Presentation view
                 btnPrev: $('btn-prev'),
@@ -578,6 +625,10 @@
                 confirmModal: $('confirm-modal'),
                 modalCancel: $('modal-cancel'),
                 modalConfirmClear: $('modal-confirm-clear'),
+                renameModal: $('rename-modal'),
+                renameInput: $('rename-input'),
+                renameCancel: $('rename-cancel'),
+                renameSave: $('rename-save'),
                 toastContainer: $('toast-container'),
             };
 
@@ -772,20 +823,41 @@
             }
 
             // ==================== PERSISTENCE ====================
+            function syncActiveDatasetFromState() {
+                const ds = state.datasets.find((d) => d.id === state.activeDatasetId);
+                if (!ds) return;
+                ds.headers = state.headers;
+                ds.rows = state.rows;
+                ds.nameColumn = state.nameColumn;
+                ds.quartileColumn = state.quartileColumn;
+                ds.hiddenColumns = state.hiddenColumns;
+                ds.cardOrder = state.cardOrder;
+                ds.currentIndex = state.currentIndex;
+            }
+
+            function loadActiveDatasetIntoState(id) {
+                const ds = state.datasets.find((d) => d.id === id);
+                if (!ds) return;
+                state.activeDatasetId = ds.id;
+                state.headers = ds.headers || [];
+                state.rows = ds.rows || [];
+                state.nameColumn = ds.nameColumn || guessNameColumn(state.headers);
+                state.quartileColumn = ds.quartileColumn !== undefined ? ds.quartileColumn : guessQuartileColumn(state.headers);
+                state.hiddenColumns = ds.hiddenColumns || {};
+                state.cardOrder = Array.isArray(ds.cardOrder) ? ds.cardOrder : [];
+                state.currentIndex = Math.min(Math.max(0, ds.currentIndex || 0), Math.max(0, state.rows.length - 1));
+            }
+
             function saveToLocalStorage() {
+                syncActiveDatasetFromState();
                 if (!state.persistEnabled) {
                     localStorage.removeItem(STORAGE_KEY);
                     return;
                 }
                 try {
                     const payload = {
-                        headers: state.headers,
-                        rows: state.rows,
-                        nameColumn: state.nameColumn,
-                        quartileColumn: state.quartileColumn,
-                        hiddenColumns: state.hiddenColumns,
-                        cardOrder: state.cardOrder,
-                        currentIndex: state.currentIndex,
+                        datasets: state.datasets,
+                        activeDatasetId: state.activeDatasetId,
                     };
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
                 } catch (err) {
@@ -798,14 +870,31 @@
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (!raw) return false;
                     const data = JSON.parse(raw);
+
+                    // Multi-dataset format
+                    if (data && Array.isArray(data.datasets) && data.datasets.length > 0) {
+                        state.datasets = data.datasets;
+                        const targetId = data.activeDatasetId || data.datasets[0].id;
+                        loadActiveDatasetIntoState(targetId);
+                        state.persistEnabled = true;
+                        return state.rows.length > 0;
+                    }
+
+                    // Backwards compatibility with legacy single-dataset format
                     if (data && Array.isArray(data.headers) && Array.isArray(data.rows) && data.rows.length > 0) {
-                        state.headers = data.headers;
-                        state.rows = data.rows;
-                        state.nameColumn = data.nameColumn || guessNameColumn(data.headers);
-                        state.quartileColumn = data.quartileColumn !== undefined ? data.quartileColumn : guessQuartileColumn(data.headers);
-                        state.hiddenColumns = data.hiddenColumns || {};
-                        state.cardOrder = Array.isArray(data.cardOrder) ? data.cardOrder : [];
-                        state.currentIndex = Math.min(Math.max(0, data.currentIndex || 0), data.rows.length - 1);
+                        const legacyId = 'ds_' + Date.now();
+                        state.datasets = [{
+                            id: legacyId,
+                            label: 'Result Set 1',
+                            headers: data.headers,
+                            rows: data.rows,
+                            nameColumn: data.nameColumn || guessNameColumn(data.headers),
+                            quartileColumn: data.quartileColumn !== undefined ? data.quartileColumn : guessQuartileColumn(data.headers),
+                            hiddenColumns: data.hiddenColumns || {},
+                            cardOrder: Array.isArray(data.cardOrder) ? data.cardOrder : [],
+                            currentIndex: Math.min(Math.max(0, data.currentIndex || 0), data.rows.length - 1),
+                        }];
+                        loadActiveDatasetIntoState(legacyId);
                         state.persistEnabled = true;
                         return true;
                     }
@@ -836,24 +925,176 @@
                     showToast('No valid rows found. Include a header row and at least one pupil.', 'error');
                     return;
                 }
-                state.headers = headers;
-                state.rows = rows;
-                state.nameColumn = guessNameColumn(headers);
-                state.quartileColumn = guessQuartileColumn(headers);
-                state.hiddenColumns = {};
-                state.cardOrder = [];
+                // Save current edits on any previously active dataset
+                syncActiveDatasetFromState();
+
+                const hiddenColumns = {};
                 // Automatically hide any raw Rank or Teacher Comment column in favour of Quartile
                 headers.forEach((h) => {
                     if (isRankColumn(h) || isCommentColumn(h)) {
-                        state.hiddenColumns[h] = true;
+                        hiddenColumns[h] = true;
                     }
                 });
-                state.currentIndex = 0;
+
+                const cleanLabel = sourceLabel && sourceLabel !== 'pasted text' && sourceLabel !== 'data'
+                    ? sourceLabel.replace(/\.(xlsx|xls|csv|tsv|txt)$/i, '')
+                    : `Result Set ${state.datasets.length + 1}`;
+
+                const newDataset = {
+                    id: 'ds_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    label: cleanLabel,
+                    headers,
+                    rows,
+                    nameColumn: guessNameColumn(headers),
+                    quartileColumn: guessQuartileColumn(headers),
+                    hiddenColumns,
+                    cardOrder: [],
+                    currentIndex: 0,
+                };
+
+                state.datasets.push(newDataset);
+                loadActiveDatasetIntoState(newDataset.id);
 
                 els.navPresenter.disabled = false;
                 saveToLocalStorage();
                 renderSetupConfirmPanel();
-                showToast(`Loaded ${rows.length} pupils from ${sourceLabel}.`, 'success');
+                renderDatasetTabs();
+                showToast(`Added "${cleanLabel}" (${rows.length} pupils).`, 'success');
+            }
+
+            function switchDataset(id) {
+                if (id === state.activeDatasetId) return;
+                syncActiveDatasetFromState();
+                state.exampleMode = false;
+                loadActiveDatasetIntoState(id);
+                saveToLocalStorage();
+                renderDatasetTabs();
+                if (state.activeView === 'present') {
+                    renderPresenterView(true);
+                } else {
+                    renderSetupConfirmPanel();
+                }
+            }
+
+            function removeDataset(id) {
+                const idx = state.datasets.findIndex((d) => d.id === id);
+                if (idx === -1) return;
+                const removed = state.datasets.splice(idx, 1)[0];
+
+                if (state.datasets.length === 0) {
+                    state.activeDatasetId = null;
+                    state.headers = [];
+                    state.rows = [];
+                    state.nameColumn = '';
+                    state.quartileColumn = '';
+                    state.hiddenColumns = {};
+                    state.cardOrder = [];
+                    state.currentIndex = 0;
+                    els.navPresenter.disabled = true;
+                    saveToLocalStorage();
+                    renderDatasetTabs();
+                    switchView('setup');
+                    showToast(`Removed "${removed.label}".`, 'info');
+                    return;
+                }
+
+                if (state.activeDatasetId === id) {
+                    const nextDs = state.datasets[Math.max(0, idx - 1)];
+                    loadActiveDatasetIntoState(nextDs.id);
+                }
+                saveToLocalStorage();
+                renderDatasetTabs();
+                if (state.activeView === 'present') {
+                    renderPresenterView(true);
+                } else {
+                    renderSetupConfirmPanel();
+                }
+                showToast(`Removed "${removed.label}".`, 'info');
+            }
+
+            function renderDatasetTabs() {
+                const renderInto = (container, bar) => {
+                    if (!container || !bar) return;
+                    bar.classList.toggle('hidden', state.datasets.length === 0);
+                    container.innerHTML = '';
+
+                    state.datasets.forEach((ds) => {
+                        const isActive = ds.id === state.activeDatasetId;
+                        const pill = document.createElement('div');
+                        pill.className = isActive
+                            ? 'inline-flex items-center gap-1 pl-3 pr-1.5 py-1 rounded-xl text-xs font-extrabold bg-crimson text-white border border-crimson shadow-sm'
+                            : 'inline-flex items-center gap-1 pl-3 pr-1.5 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition';
+
+                        const switchBtn = document.createElement('button');
+                        switchBtn.type = 'button';
+                        switchBtn.textContent = `${ds.label} (${ds.rows.length})`;
+                        switchBtn.addEventListener('click', () => switchDataset(ds.id));
+
+                        const renameBtn = document.createElement('button');
+                        renameBtn.type = 'button';
+                        renameBtn.title = `Rename ${ds.label}`;
+                        renameBtn.className = isActive
+                            ? 'w-5 h-5 rounded-lg flex items-center justify-center text-white/80 hover:text-white hover:bg-black/20 transition'
+                            : 'w-5 h-5 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-300/60 transition';
+                        renameBtn.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>`;
+                        renameBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            openRenameModal(ds.id);
+                        });
+
+                        const removeBtn = document.createElement('button');
+                        removeBtn.type = 'button';
+                        removeBtn.title = `Remove ${ds.label}`;
+                        removeBtn.className = isActive
+                            ? 'w-5 h-5 rounded-lg flex items-center justify-center text-white/80 hover:text-white hover:bg-black/20 transition'
+                            : 'w-5 h-5 rounded-lg flex items-center justify-center text-slate-400 hover:text-crimson hover:bg-slate-300/60 transition';
+                        removeBtn.textContent = '×';
+                        removeBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            removeDataset(ds.id);
+                        });
+
+                        pill.appendChild(switchBtn);
+                        pill.appendChild(renameBtn);
+                        pill.appendChild(removeBtn);
+                        container.appendChild(pill);
+                    });
+                };
+
+                renderInto(els.setupDatasetsTabs, els.setupDatasetsBar);
+                renderInto(els.presenterDatasetsTabs, els.presenterDatasetsBar);
+            }
+
+            let pendingRenameId = null;
+
+            function openRenameModal(id) {
+                const ds = state.datasets.find((d) => d.id === id);
+                if (!ds) return;
+                pendingRenameId = id;
+                els.renameInput.value = ds.label;
+                els.renameModal.classList.remove('hidden');
+                setTimeout(() => {
+                    els.renameInput.focus();
+                    els.renameInput.select();
+                }, 20);
+            }
+
+            function closeRenameModal() {
+                pendingRenameId = null;
+                els.renameModal.classList.add('hidden');
+            }
+
+            function commitRename() {
+                if (!pendingRenameId) return;
+                const ds = state.datasets.find((d) => d.id === pendingRenameId);
+                const newName = els.renameInput.value.trim();
+                if (ds && newName) {
+                    ds.label = newName;
+                    saveToLocalStorage();
+                    renderDatasetTabs();
+                    showToast(`Renamed to "${newName}".`, 'success');
+                }
+                closeRenameModal();
             }
 
             function handleFileUpload(file) {
@@ -915,6 +1156,7 @@
                 if (view === 'present' && state.rows.length === 0) return;
                 state.activeView = view;
                 updateHeaderNavUI();
+                renderDatasetTabs();
                 if (view === 'present') {
                     els.viewSetup.classList.add('hidden');
                     els.viewPresent.classList.remove('hidden');
@@ -1300,6 +1542,16 @@
             els.navSetup.addEventListener('click', () => switchView('setup'));
             els.navPresenter.addEventListener('click', () => switchView('present'));
 
+            els.btnPrev.addEventListener('click', () => goToIndex(state.currentIndex - 1));
+            els.btnNext.addEventListener('click', () => goToIndex(state.currentIndex + 1));
+
+            if (els.exampleBtn) {
+                els.exampleBtn.addEventListener('click', () => {
+                    state.exampleMode = !state.exampleMode;
+                    renderPresenterView(true);
+                });
+            }
+
             els.btnLoadSample.addEventListener('click', () => {
                 els.pasteInput.value = SAMPLE_DATA_TSV;
                 const { headers, rows } = parseDelimitedText(SAMPLE_DATA_TSV);
@@ -1373,6 +1625,8 @@
             });
             els.modalConfirmClear.addEventListener('click', () => {
                 localStorage.removeItem(STORAGE_KEY);
+                state.datasets = [];
+                state.activeDatasetId = null;
                 state.headers = [];
                 state.rows = [];
                 state.nameColumn = '';
@@ -1382,25 +1636,34 @@
                 state.currentIndex = 0;
                 els.pasteInput.value = '';
                 setCurtain(false);
+                renderDatasetTabs();
                 els.confirmModal.classList.add('hidden');
                 switchView('setup');
                 showToast('All pupil data has been wiped from this device.', 'success');
             });
 
-            // Presentation Navigation
-            els.btnPrev.addEventListener('click', () => goToIndex(state.currentIndex - 1));
-            els.btnNext.addEventListener('click', () => goToIndex(state.currentIndex + 1));
-
-            // Example Mode Toggle (Harry Potter)
-            els.exampleBtn.addEventListener('click', () => {
-                state.exampleMode = !state.exampleMode;
-                if (!state.exampleMode && state.rows.length === 0) {
-                    updateExampleButtonUI();
-                    switchView('setup');
-                } else {
-                    renderPresenterView(true);
+            // Rename Dataset Modal
+            els.renameCancel.addEventListener('click', closeRenameModal);
+            els.renameSave.addEventListener('click', commitRename);
+            els.renameModal.addEventListener('click', (e) => {
+                if (e.target === els.renameModal) closeRenameModal();
+            });
+            els.renameInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    commitRename();
+                } else if (e.key === 'Escape') {
+                    closeRenameModal();
                 }
             });
+
+            if (els.btnAddAnotherSet) {
+                els.btnAddAnotherSet.addEventListener('click', () => {
+                    els.pasteInput.value = '';
+                    switchView('setup');
+                    els.pasteInput.focus();
+                });
+            }
 
             // Privacy Curtain
             els.hideScreenBtn.addEventListener('click', () => setCurtain(!state.curtainActive));
@@ -1480,6 +1743,7 @@
             const loaded = loadFromLocalStorage();
             updatePersistToggleUI();
             updateHeaderNavUI();
+            renderDatasetTabs();
             if (loaded) {
                 renderSetupConfirmPanel();
                 switchView('present');

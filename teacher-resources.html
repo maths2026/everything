@@ -1,483 +1,254 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <title>Teacher Resources &amp; Classroom Tools | Mathematics Portal</title>
-  <!-- Custom Crimson, Gold & White Coordinate/Maths SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23990000'/%3E%3Cpath d='M12 32h40M32 12v40' stroke='%23FFFFFF' stroke-opacity='0.45' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='5.5' fill='%23EAB932' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ctext x='15' y='52' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3E%CF%80%3C/text%3E%3C/svg%3E">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            crimson: {
-              DEFAULT: '#990000',
-              dark: '#720000',
-              light: '#B91C1C',
-              50: '#FEF2F2'
-            },
-            gold: {
-              DEFAULT: '#EAB932',
-              dark: '#C99A18',
-              light: '#FEF9C3',
-              text: '#785600'
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PHS Mathematics | Teacher Resources &amp; Classroom Tools</title>
+    <!-- Custom PHS Crimson, Gold & White Coordinate/Maths SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23990000'/%3E%3Cpath d='M12 32h40M32 12v40' stroke='%23FFFFFF' stroke-opacity='0.45' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='5.5' fill='%23EAB932' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ctext x='15' y='52' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3E%CF%80%3C/text%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        crimson: {
+                            DEFAULT: '#990000',
+                            dark: '#720000',
+                            light: '#B91C1C',
+                            50: '#FEF2F2'
+                        },
+                        gold: {
+                            DEFAULT: '#EAB932',
+                            dark: '#C99A18',
+                            light: '#FEF9C3',
+                            text: '#785600'
+                        }
+                    }
+                }
             }
-          }
         }
-      }
-    }
-  </script>
-  <script data-goatcounter="https://acamapps.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <style>
-    .app-footer {
-      text-align: center;
-      padding: 14px 16px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #5A5A5A;
-      background: #FFFFFF;
-      border-top: 2px solid #EAB932;
-      margin-top: auto;
-    }
-
-    .portal-card {
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-    .portal-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 32px -12px rgba(153, 0, 0, 0.16), 0 8px 16px -8px rgba(15, 23, 42, 0.08);
-      border-color: #EAB932;
-    }
-    .portal-card:hover .card-arrow {
-      transform: translateX(4px);
-    }
-    .card-arrow {
-      transition: transform 0.2s ease;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-6px); }
-      40%, 80% { transform: translateX(6px); }
-    }
-    .animate-shake {
-      animation: shake 0.35s ease-in-out;
-    }
-  </style>
+    </script>
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #1e293b;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .portal-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .portal-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(153, 0, 0, 0.14);
+        }
+        .card-arrow {
+            transition: transform 0.2s ease;
+        }
+        .portal-card:hover .card-arrow {
+            transform: translateX(4px);
+        }
+        #phsPortalFooter ~ footer,
+        #phsPortalFooter ~ .app-footer {
+            display: none !important;
+        }
+    </style>
 </head>
 <body class="bg-[#FAFAFA] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- TOP HEADER BAR (Crimson, Gold & Crisp White) -->
-  <header class="bg-crimson text-white shadow-md sticky top-0 z-30 border-b-4 border-gold">
-    <!-- Shared Portal Top Strip -->
-    <div class="bg-crimson-dark border-b border-white/15">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span class="font-bold text-amber-200 tracking-wide">Mathematics Portal</span>
-        <nav class="flex flex-wrap items-center gap-1 font-semibold">
-          <a href="index.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Home</a>
-          <a href="bge.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">BGE (S1–S3)</a>
-          <a href="senior.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Senior (S4–S6)</a>
-          <a href="resources.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Resources</a>
-          <span class="px-2.5 py-1 rounded-md bg-gold text-crimson-dark font-extrabold shadow-sm">Teacher Resources</span>
-        </nav>
-      </div>
-    </div>
-
-    <!-- Main Teacher Resources Header -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-xl shadow-inner border-2 border-white">
-          🧰
-        </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Teacher Resources &amp; Classroom Tools</h1>
-          <p class="text-xs text-amber-200 font-semibold">Resources</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button id="headerLockBtn" onclick="lockTeacherPortal()" class="hidden px-3.5 py-1.5 rounded-xl bg-crimson-dark hover:bg-white/15 border border-white/20 text-xs font-bold text-amber-200 transition">
-          🔒 Lock Session
-        </button>
-        <a href="index.html" class="px-3.5 py-1.5 rounded-xl bg-crimson-dark hover:bg-white/15 border border-white/20 text-xs font-bold text-amber-200 transition">
-          ← Portal Home
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN CONTENT -->
-  <main id="mainContainer" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center">
-
-    <!-- PASSWORD GATE (Shown when locked) -->
-    <section id="teacherAuthGate" class="max-w-md w-full mx-auto my-auto">
-      <div id="authCard" class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200 border-t-4 border-t-crimson">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-12 h-12 rounded-xl bg-crimson text-white font-extrabold text-xl flex items-center justify-center border-2 border-gold shadow-xs shrink-0">
-            🔐
-          </div>
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[11px] uppercase tracking-wider mb-1">
-              Restricted Access
-            </span>
-            <h2 class="text-xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Teacher Resources Login
-            </h2>
-          </div>
-        </div>
-
-        <form id="teacherLoginForm" onsubmit="handleTeacherLogin(event)" class="space-y-4">
-          <div>
-            <label for="teacherPasswordInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
-              Password
-            </label>
-            <div class="relative">
-              <input
-                type="password"
-                id="teacherPasswordInput"
-                autocomplete="current-password"
-                placeholder="Enter password..."
-                required
-                class="w-full px-3.5 py-2.5 pr-16 rounded-xl border-2 border-slate-300 focus:outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/15 font-mono text-sm text-slate-900 transition"
-              />
-              <button
-                type="button"
-                onclick="togglePasswordVisibility()"
-                id="togglePwdBtn"
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded-md text-xs font-bold text-slate-500 hover:text-crimson transition"
-              >
-                Show
-              </button>
+    <!-- ==================== TOP HEADER BAR ==================== -->
+    <header class="bg-crimson text-white shadow-md sticky top-0 z-30 border-b-4 border-gold">
+        <!-- Shared Portal Top Strip -->
+        <div class="bg-crimson-dark border-b border-white/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-amber-200 tracking-wide">Mathematics Portal</span>
+                <nav class="flex flex-wrap items-center gap-1 font-semibold">
+                    <a href="index.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Home</a>
+                    <a href="bge.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">BGE (S1–S3)</a>
+                    <a href="senior.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Senior (S4–S6)</a>
+                    <a href="resources.html" class="px-2.5 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 transition">Resources</a>
+                    <a href="teacher-resources.html" class="px-2.5 py-1 rounded-md bg-gold text-crimson-dark font-extrabold shadow-sm hover:bg-gold-dark transition">Teacher Resources</a>
+                </nav>
             </div>
-          </div>
-
-          <div id="loginErrorMsg" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-crimson flex items-center gap-2">
-            <span>⚠️</span>
-            <span>Incorrect password. Please try again.</span>
-          </div>
-
-          <button
-            type="submit"
-            class="w-full py-2.5 px-4 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-extrabold text-sm shadow-sm border border-gold/60 transition flex items-center justify-center gap-2"
-          >
-            <span>Unlock Teacher Resources</span>
-            <span>→</span>
-          </button>
-        </form>
-
-        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-          <a href="index.html" class="font-bold text-slate-500 hover:text-crimson transition">
-            ← Back to Student Portal
-          </a>
-          <span class="text-slate-400 font-medium">Staff Area</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROTECTED TEACHER RESOURCES CONTENT (Hidden until unlocked) -->
-    <div id="teacherResourcesContent" class="hidden space-y-8">
-
-      <!-- Intro Banner (Matching resources.html) -->
-      <section class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 border-t-4 border-t-crimson">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-2 max-w-3xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-xs uppercase tracking-wider">
-              <span>🎓</span>
-              <span>Classroom Starters &amp; Teaching Tools</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Explore Teacher Resources
-            </h2>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Launch classroom starter generators, daily recall activities, and teaching utilities designed for smartboard display and quick lesson preparation. More tools will be added here over time.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Placeholder Cards Grid (4 Cards) -->
-      <section class="space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500">Classroom Tools &amp; Starters</h3>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-          <!-- CARD 1: Quick-Fire-5 -->
-          <a href="qf5bu1lder.html" class="portal-card group bg-white rounded-2xl p-6 sm:p-7 shadow-sm border-2 border-slate-200 border-l-4 border-l-crimson flex flex-col justify-between relative overflow-hidden">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-2xl shadow-sm border-2 border-crimson group-hover:scale-105 transition">
-                  ⚡
+        <!-- Main Header -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-xl shadow-inner border-2 border-white shrink-0">
+                    π
                 </div>
-                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs uppercase tracking-wider">
-                  ● Live Now
-                </span>
-              </div>
-
-              <div>
-                <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-crimson transition">Quick-Fire-5</h3>
-                <p class="text-xs font-bold text-crimson mt-0.5">5-Question Classroom Starter Generator</p>
-              </div>
-
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Generate five rapid-fire starter questions tailored by stage and topic for smartboard display, complete with one-click worked answers.
-              </p>
-
-              <div class="bg-amber-50/50 rounded-xl p-4 border border-amber-200/80 space-y-1.5 text-xs font-medium text-slate-700">
-                <div class="font-extrabold uppercase tracking-wider text-crimson text-[11px] mb-1">Key Features</div>
-                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span><span>Customisable 5-question board layout for lesson starters</span></div>
-                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span><span>Toggleable step-by-step solutions for class review</span></div>
-                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span><span>Stage &amp; CfE level selectors (BGE &amp; Senior)</span></div>
-              </div>
-            </div>
-
-            <div class="pt-6 mt-6 border-t border-slate-100">
-              <div class="w-full py-3 px-4 rounded-xl bg-crimson group-hover:bg-crimson-dark text-white font-bold text-sm text-center shadow-sm transition flex items-center justify-center gap-2">
-                <span>Launch Quick-Fire-5</span>
-                <span class="card-arrow">→</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- CARD 2: 5M46Q -->
-          <a href="5m46qbuild3r.html" class="portal-card group bg-white rounded-2xl p-6 sm:p-7 shadow-sm border-2 border-slate-200 border-l-4 border-l-crimson flex flex-col justify-between relative overflow-hidden">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-2xl shadow-sm border-2 border-crimson group-hover:scale-105 transition">
-                  🎯
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight truncate">Teacher Resources &amp; Classroom Tools</h1>
+                    <p class="text-xs text-amber-200 font-semibold truncate">PHS Mathematics Department</p>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs uppercase tracking-wider">
-                  ● Live Now
-                </span>
-              </div>
-
-              <div>
-                <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-crimson transition">5M46Q</h3>
-                <p class="text-xs font-bold text-crimson mt-0.5">Structured Classroom Practice &amp; Recall Grid</p>
-              </div>
-
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Targeted classroom question set designed for structured retrieval practice, timed drills, and whole-class diagnostic feedback.
-              </p>
-
-              <div class="bg-amber-50/50 rounded-xl p-4 border border-amber-200/80 space-y-1.5 text-xs font-medium text-slate-700">
-                <div class="font-extrabold uppercase tracking-wider text-crimson text-[11px] mb-1">Key Features</div>
-                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span><span>Clean classroom projection mode with answer reveal</span></div>
-                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span><span>Instant regeneration of fresh parallel numbers</span></div>
-                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span><span>Printable worksheet &amp; answer key export</span></div>
-              </div>
             </div>
-
-            <div class="pt-6 mt-6 border-t border-slate-100">
-              <div class="w-full py-3 px-4 rounded-xl bg-crimson group-hover:bg-crimson-dark text-white font-bold text-sm text-center shadow-sm transition flex items-center justify-center gap-2">
-                <span>Launch 5M46Q</span>
-                <span class="card-arrow">→</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- CARD 3: Placeholder Tool 3 -->
-          <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border-2 border-dashed border-slate-300 flex flex-col justify-between relative overflow-hidden">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center font-extrabold text-2xl border border-slate-200">
-                  📐
-                </div>
-                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-xs uppercase tracking-wider">
-                  🚧 Placeholder
-                </span>
-              </div>
-
-              <div>
-                <h3 class="text-xl font-extrabold text-slate-800">Teacher Resource 3</h3>
-                <p class="text-xs font-bold text-slate-500 mt-0.5">Classroom Tool Placeholder</p>
-              </div>
-
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Reserved slot for an upcoming interactive teaching aid, worksheet builder, or classroom demonstration tool.
-              </p>
-
-              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-1.5 text-xs font-medium text-slate-600">
-                <div class="font-extrabold uppercase tracking-wider text-slate-500 text-[11px] mb-1">In the Pipeline</div>
-                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span><span>Interactive classroom visualiser or generator</span></div>
-                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span><span>Full-screen smartboard friendly layout</span></div>
-                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span><span>One-click answer &amp; working display</span></div>
-              </div>
-            </div>
-
-            <div class="pt-6 mt-6 border-t border-slate-100">
-              <div class="w-full py-3 px-4 rounded-xl bg-slate-100 text-slate-500 font-bold text-sm text-center border border-slate-200 cursor-not-allowed select-none">
-                Coming Soon
-              </div>
-            </div>
-          </div>
-
-          <!-- CARD 4: Placeholder Tool 4 -->
-          <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border-2 border-dashed border-slate-300 flex flex-col justify-between relative overflow-hidden">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center font-extrabold text-2xl border border-slate-200">
-                  📊
-                </div>
-                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-xs uppercase tracking-wider">
-                  🚧 Placeholder
-                </span>
-              </div>
-
-              <div>
-                <h3 class="text-xl font-extrabold text-slate-800">Teacher Resource 4</h3>
-                <p class="text-xs font-bold text-slate-500 mt-0.5">Classroom Tool Placeholder</p>
-              </div>
-
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Reserved slot for an upcoming assessment utility, revision builder, or classroom activity generator.
-              </p>
-
-              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-1.5 text-xs font-medium text-slate-600">
-                <div class="font-extrabold uppercase tracking-wider text-slate-500 text-[11px] mb-1">In the Pipeline</div>
-                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span><span>Customisable classroom activity &amp; timer</span></div>
-                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span><span>Aligned with BGE &amp; Senior pathways</span></div>
-                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span><span>Printable &amp; projection-ready formats</span></div>
-              </div>
-            </div>
-
-            <div class="pt-6 mt-6 border-t border-slate-100">
-              <div class="w-full py-3 px-4 rounded-xl bg-slate-100 text-slate-500 font-bold text-sm text-center border border-slate-200 cursor-not-allowed select-none">
-                Coming Soon
-              </div>
-            </div>
-          </div>
-
+            <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-crimson-dark hover:bg-black/30 border border-gold/50 shadow-sm transition shrink-0">
+                <span>← Back to Student Portal</span>
+            </a>
         </div>
-      </section>
+    </header>
 
-    </div>
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
 
-  </main>
+        <!-- Hero Banner -->
+        <section class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-crimson shadow-sm p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-2.5 max-w-3xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wider">
+                    Staff Hub
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                    Interactive tools built for maths classrooms.
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Launch ready-to-use starters, assessment feedback presenters, and planning utilities. Everything runs locally in your browser with zero pupil data uploaded.
+                </p>
+            </div>
+        </section>
 
-  <footer id="phsPortalFooter" class="app-footer no-print">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div id="portalFooterSlot" class="text-slate-600">
-        Mathematics Self-Study &amp; Revision Portal
-      </div>
-      <div class="flex items-center gap-3">
-        <a href="index.html"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-crimson font-bold text-xs shadow-2xs border border-slate-300 transition">
-          <span>🏠</span>
-          <span>Student Portal</span>
-        </a>
-      </div>
-    </div>
-  </footer>
+        <!-- Tools Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-  <script src="portal-shared.js?v=1.1" data-version="v1.3"></script>
+            <!-- CARD 1: Quick-Fire-5 Builder -->
+            <a href="quick-fire-5.html" class="portal-card group bg-white rounded-2xl p-6 sm:p-7 shadow-sm border-2 border-slate-200 border-l-4 border-l-crimson flex flex-col justify-between relative overflow-hidden">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-2xl shadow-sm border-2 border-crimson group-hover:scale-105 transition">
+                            ⚡
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs uppercase tracking-wider">
+                            ● Live Now
+                        </span>
+                    </div>
 
-  <script>
-    // =========================================================================
-    // TEACHER ACCESS GATE (SHA-256 hash check + sessionStorage persistence)
-    // Default password below is: PHSmaths2026
-    // To change it, replace STAFF_PASSWORD_HASH with the SHA-256 hex digest of your chosen password.
-    // =========================================================================
-    const STAFF_SESSION_KEY = 'maths_teacher_unlocked_v1';
-    const STAFF_PASSWORD_HASH = '67bd94cbd4b41fa6b2fff0f861c41bca3cdd664ab6f9de71b257b973286a537e';
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-crimson transition">Quick-Fire-5 Builder</h3>
+                        <p class="text-xs font-bold text-crimson mt-0.5">5-a-Day Starter Generator</p>
+                    </div>
 
-    async function sha256Hex(text) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(text);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(hashBuffer))
-        .map(b => b.toString(16).padStart(2, '0'))
-        .join('');
-    }
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Build, customise, and project 5-question retrieval starters tailored to your BGE or Senior Phase classes in seconds.
+                    </p>
+                </div>
 
-    function setUnlockedState(unlocked) {
-      const gate = document.getElementById('teacherAuthGate');
-      const content = document.getElementById('teacherResourcesContent');
-      const main = document.getElementById('mainContainer');
-      const lockBtn = document.getElementById('headerLockBtn');
-      if (unlocked) {
-        gate.classList.add('hidden');
-        content.classList.remove('hidden');
-        main.classList.remove('justify-center');
-        lockBtn.classList.remove('hidden');
-      } else {
-        content.classList.add('hidden');
-        gate.classList.remove('hidden');
-        main.classList.add('justify-center');
-        lockBtn.classList.add('hidden');
-      }
-    }
+                <div class="pt-6 mt-6 border-t border-slate-100">
+                    <div class="w-full py-3 px-4 rounded-xl bg-crimson group-hover:bg-crimson-dark text-white font-bold text-sm text-center shadow-sm transition flex items-center justify-center gap-2">
+                        <span>Launch Quick-Fire-5</span>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+            </a>
 
-    async function handleTeacherLogin(evt) {
-      evt.preventDefault();
-      const input = document.getElementById('teacherPasswordInput');
-      const errorBox = document.getElementById('loginErrorMsg');
-      const authCard = document.getElementById('authCard');
-      const entered = (input.value || '').trim();
+            <!-- CARD 2: 5M46Q Builder -->
+            <a href="5m46qbuild3r.html" class="portal-card group bg-white rounded-2xl p-6 sm:p-7 shadow-sm border-2 border-slate-200 border-l-4 border-l-crimson flex flex-col justify-between relative overflow-hidden">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-2xl shadow-sm border-2 border-crimson group-hover:scale-105 transition">
+                            📝
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs uppercase tracking-wider">
+                            ● Live Now
+                        </span>
+                    </div>
 
-      const enteredHash = await sha256Hex(entered);
-      if (enteredHash === STAFF_PASSWORD_HASH) {
-        errorBox.classList.add('hidden');
-        input.value = '';
-        sessionStorage.setItem(STAFF_SESSION_KEY, 'true');
-        setUnlockedState(true);
-      } else {
-        errorBox.classList.remove('hidden');
-        authCard.classList.remove('animate-shake');
-        void authCard.offsetWidth;
-        authCard.classList.add('animate-shake');
-        input.focus();
-        input.select();
-      }
-    }
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-crimson transition">5M46Q Builder</h3>
+                        <p class="text-xs font-bold text-crimson mt-0.5">Assessment &amp; Question Builder</p>
+                    </div>
 
-    function lockTeacherPortal() {
-      sessionStorage.removeItem(STAFF_SESSION_KEY);
-      setUnlockedState(false);
-    }
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Create, organise, and export custom 5M46Q maths assessments and classroom question sets quickly.
+                    </p>
+                </div>
 
-    function togglePasswordVisibility() {
-      const input = document.getElementById('teacherPasswordInput');
-      const btn = document.getElementById('togglePwdBtn');
-      if (input.type === 'password') {
-        input.type = 'text';
-        btn.textContent = 'Hide';
-      } else {
-        input.type = 'password';
-        btn.textContent = 'Show';
-      }
-    }
+                <div class="pt-6 mt-6 border-t border-slate-100">
+                    <div class="w-full py-3 px-4 rounded-xl bg-crimson group-hover:bg-crimson-dark text-white font-bold text-sm text-center shadow-sm transition flex items-center justify-center gap-2">
+                        <span>Launch 5M46Q Builder</span>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+            </a>
 
-    window.addEventListener('DOMContentLoaded', function() {
-      if (sessionStorage.getItem(STAFF_SESSION_KEY) === 'true') {
-        setUnlockedState(true);
-      }
+            <!-- CARD 3: Individual Results Viewer -->
+            <a href="r3sult-viewer.html" class="portal-card group bg-white rounded-2xl p-6 sm:p-7 shadow-sm border-2 border-slate-200 border-l-4 border-l-crimson flex flex-col justify-between relative overflow-hidden">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gold text-crimson-dark flex items-center justify-center font-extrabold text-2xl shadow-sm border-2 border-crimson group-hover:scale-105 transition">
+                            📊
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs uppercase tracking-wider">
+                            ● Live Now
+                        </span>
+                    </div>
 
-      // Merge shared footer text if portal-shared.js injects one
-      var footers = document.querySelectorAll('footer.app-footer');
-      if (footers.length > 1) {
-        var sharedFooter = footers[footers.length - 1];
-        var slot = document.getElementById('portalFooterSlot');
-        if (sharedFooter && sharedFooter.id !== 'phsPortalFooter' && slot) {
-          slot.innerHTML = sharedFooter.innerHTML;
-          sharedFooter.remove();
-        }
-      }
-    });
-  </script>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-crimson transition">Individual Results Viewer</h3>
+                        <p class="text-xs font-bold text-crimson mt-0.5">Privacy-First Pupil Feedback Presenter</p>
+                    </div>
 
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Paste from Excel or Google Sheets (or upload a spreadsheet) to share assessment results privately, one pupil at a time, with zero uploads.
+                    </p>
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-slate-100">
+                    <div class="w-full py-3 px-4 rounded-xl bg-crimson group-hover:bg-crimson-dark text-white font-bold text-sm text-center shadow-sm transition flex items-center justify-center gap-2">
+                        <span>Launch Results Viewer</span>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- CARD 4: Placeholder Tool 4 -->
+            <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border-2 border-dashed border-slate-300 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-200 text-slate-500 flex items-center justify-center font-extrabold text-xl">
+                            ⏱️
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 font-extrabold text-xs uppercase tracking-wider">
+                            Coming Soon
+                        </span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-500">Placeholder Tool 4</h3>
+                        <p class="text-xs font-bold text-slate-400 mt-0.5">Planned</p>
+                    </div>
+
+                    <p class="text-sm text-slate-500 leading-relaxed">
+                        Available slot for a future classroom timer, seating randomiser, or assessment helper.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="phsPortalFooter" class="mt-auto grid grid-cols-1 sm:grid-cols-3 items-center gap-3 w-full px-6 py-3.5 bg-white border-t-2 border-gold text-sm text-slate-600">
+        <div class="hidden sm:block"></div>
+        <div class="text-center font-semibold tracking-wide whitespace-nowrap">PHS | acamapps 2026 | v1.3</div>
+        <div class="flex items-center justify-center sm:justify-end gap-2">
+            <a href="teacher-resources.html" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+                Teacher Resources
+            </a>
+            <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-crimson text-white hover:opacity-90 transition">
+                Student Portal
+            </a>
+        </div>
+    </footer>
+
+    <script src="portal-shared.js?v=1.1" data-version="v1.3"></script>
 </body>
 </html>

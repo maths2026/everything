@@ -541,7 +541,7 @@
                     'Mark': '29 / 50',
                     'Percentage': '58%',
                     'Grade': 'C',
-                    'Rank': '12 of 22',
+                    'Rank': '12th of 22',
                     'Class Average': '61%'
                 },
                 quartile: {
@@ -727,6 +727,13 @@
                 return /teacher comment|comment|feedback/i.test(header);
             }
 
+            function findMarkOutOfPair(headers) {
+                const outOfCol = headers.find((h) => /\b(out\s*of|max(\s*mark)?|total(\s*mark)?|marks?\s*available)\b/i.test(h)) || null;
+                if (!outOfCol) return { markCol: null, outOfCol: null };
+                const markCol = headers.find((h) => h !== outOfCol && /\b(mark|marks|score)\b/i.test(h) && !/out\s*of|max|total/i.test(h)) || null;
+                return { markCol, outOfCol };
+            }
+
             function parseNumericValue(raw) {
                 if (raw === null || raw === undefined) return NaN;
                 const cleaned = String(raw).replace(/[%£$,\s]/g, '');
@@ -820,6 +827,63 @@
             function isNumericDisplay(val) {
                 if (!val || val === '—') return false;
                 return /^[-+]?[\d.,]+(\s*%|\/\d+)?$/.test(String(val).trim());
+            }
+
+            // Format numeric rank as ordinal position out of class total (e.g. "4th of 20")
+            function formatOrdinal(n) {
+                const mod100 = n % 100;
+                if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+                switch (n % 10) {
+                    case 1: return `${n}st`;
+                    case 2: return `${n}nd`;
+                    case 3: return `${n}rd`;
+                    default: return `${n}th`;
+                }
+            }
+
+            function formatRankDisplay(rawVal, total) {
+                const num = parseNumericValue(rawVal);
+                if (!Number.isFinite(num)) return String(rawVal || '—');
+                const intRank = Math.round(num);
+                return total > 0 ? `${formatOrdinal(intRank)} of ${total}` : formatOrdinal(intRank);
+            }
+
+            // Middle-of-the-road sample value generator for Example Mode
+            function getExampleValueForHeader(header, activeNameCol) {
+                if (header === activeNameCol) return 'Harry Potter';
+
+                // Use built-in Harry Potter value if directly matched
+                if (Object.prototype.hasOwnProperty.call(EXAMPLE_STUDENT.row, header)) {
+                    return EXAMPLE_STUDENT.row[header];
+                }
+
+                const h = header.toLowerCase();
+                if (/percent|%/.test(h)) return '58%';
+                if (/grade|band/.test(h)) return 'C';
+                if (/average|mean|avg/.test(h)) return '61%';
+                if (/\brank\b/.test(h)) return '12th of 22';
+                if (/out\s*of|max|total/.test(h)) return '50';
+                if (/\b(mark|marks|score)\b/.test(h)) return '29';
+                if (/target|expected|predicted/.test(h)) return 'C';
+                if (/effort|attitude|behaviour|behavior/.test(h)) return 'Good';
+                if (/attendance/.test(h)) return '94%';
+
+                // Fallback: pick a realistic middle-of-the-road value from the loaded class
+                if (state.rows.length > 0) {
+                    const vals = state.rows
+                        .map((r) => r[header])
+                        .filter((v) => v !== undefined && v !== null && String(v).trim() !== '');
+                    if (vals.length > 0) {
+                        const nums = vals.map(parseNumericValue).filter(Number.isFinite).sort((a, b) => a - b);
+                        if (nums.length >= vals.length * 0.7) {
+                            const median = nums[Math.floor(nums.length / 2)];
+                            return String(Number.isInteger(median) ? median : median.toFixed(1));
+                        }
+                        return String(vals[Math.floor(vals.length / 2)]);
+                    }
+                }
+
+                return '—';
             }
 
             // ==================== PERSISTENCE ====================
@@ -1324,14 +1388,16 @@
 
             function renderColumnToggles() {
                 if (!els.columnTogglesContainer) return;
-                const activeHeaders = state.exampleMode ? EXAMPLE_STUDENT.headers : state.headers;
-                const activeNameCol = state.exampleMode ? EXAMPLE_STUDENT.nameColumn : state.nameColumn;
+                const useDatasetFields = state.headers.length > 0;
+                const activeHeaders = useDatasetFields ? state.headers : EXAMPLE_STUDENT.headers;
+                const activeNameCol = useDatasetFields ? state.nameColumn : EXAMPLE_STUDENT.nameColumn;
+                const { outOfCol } = findMarkOutOfPair(activeHeaders);
                 const hiddenMap = getActiveHiddenMap();
                 const showQuartileToggle = state.exampleMode || !!state.quartileColumn;
 
                 els.columnTogglesContainer.innerHTML = '';
 
-                const fieldsToToggle = activeHeaders.filter((h) => !isCommentColumn(h));
+                const fieldsToToggle = activeHeaders.filter((h) => !isCommentColumn(h) && h !== outOfCol);
                 if (showQuartileToggle && !fieldsToToggle.includes(QUARTILE_FIELD)) {
                     fieldsToToggle.push(QUARTILE_FIELD);
                 }
@@ -1372,8 +1438,9 @@
 
             function renderCurrentStudent(animate = true) {
                 if (!state.exampleMode && !state.rows.length) return;
-                const activeHeaders = state.exampleMode ? EXAMPLE_STUDENT.headers : state.headers;
-                const activeNameCol = state.exampleMode ? EXAMPLE_STUDENT.nameColumn : state.nameColumn;
+                const useDatasetFields = state.headers.length > 0;
+                const activeHeaders = useDatasetFields ? state.headers : EXAMPLE_STUDENT.headers;
+                const activeNameCol = useDatasetFields ? state.nameColumn : EXAMPLE_STUDENT.nameColumn;
                 const student = state.exampleMode ? EXAMPLE_STUDENT.row : state.rows[state.currentIndex];
                 const hiddenMap = getActiveHiddenMap();
                 const studentQuartile = state.exampleMode
@@ -1402,17 +1469,34 @@
                         els.studentCardHeader.classList.add('hidden');
                     } else {
                         els.studentCardHeader.classList.remove('hidden');
-                        els.studentNameDisplay.textContent = student[activeNameCol] || 'Unnamed Pupil';
+                        els.studentNameDisplay.textContent = state.exampleMode
+                            ? 'Harry Potter'
+                            : (student[activeNameCol] || 'Unnamed Pupil');
                     }
 
                     els.studentMetricsGrid.innerHTML = '';
                     let visibleCount = 0;
 
                     // Build list of all candidate card keys (columns + Quartile)
-                    const candidateKeys = activeHeaders.filter((h) => h !== activeNameCol && !isCommentColumn(h));
+                    const { markCol, outOfCol } = findMarkOutOfPair(activeHeaders);
+                    const candidateKeys = activeHeaders.filter((h) => h !== activeNameCol && !isCommentColumn(h) && h !== outOfCol);
                     const canShowQuartile = studentQuartile && (state.exampleMode || state.quartileColumn);
                     if (canShowQuartile && !candidateKeys.includes(QUARTILE_FIELD)) {
                         candidateKeys.push(QUARTILE_FIELD);
+                    }
+
+                    // Default position: place Rank immediately after Quartile
+                    if (canShowQuartile) {
+                        const rankKeys = candidateKeys.filter((k) => isRankColumn(k));
+                        if (rankKeys.length) {
+                            const nonRankKeys = candidateKeys.filter((k) => !isRankColumn(k));
+                            const qIdx = nonRankKeys.indexOf(QUARTILE_FIELD);
+                            if (qIdx !== -1) {
+                                nonRankKeys.splice(qIdx + 1, 0, ...rankKeys);
+                                candidateKeys.length = 0;
+                                candidateKeys.push(...nonRankKeys);
+                            }
+                        }
                     }
 
                     // Merge saved card order with current candidate keys
@@ -1434,7 +1518,7 @@
                                 <div class="flex items-center justify-between gap-2 mb-1.5">
                                     <p class="text-xs font-extrabold uppercase tracking-wider opacity-85 flex items-center gap-1.5">
                                         <span class="opacity-45 select-none" aria-hidden="true">⋮⋮</span>
-                                        Class Quartile
+                                        POSITION IN CLASS
                                     </p>
                                     <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold ${studentQuartile.pillClass}">${escapeHtml(studentQuartile.short)}</span>
                                 </div>
@@ -1447,7 +1531,22 @@
                         }
 
                         visibleCount++;
-                        const value = student[key] !== undefined && student[key] !== '' ? student[key] : '—';
+                        const isRank = isRankColumn(key);
+                        let rawValue = state.exampleMode
+                            ? getExampleValueForHeader(key, activeNameCol)
+                            : (student[key] !== undefined && student[key] !== '' ? student[key] : '—');
+                        if (key === markCol && outOfCol) {
+                            const outOfVal = state.exampleMode
+                                ? getExampleValueForHeader(outOfCol, activeNameCol)
+                                : (student[outOfCol] !== undefined && student[outOfCol] !== '' ? student[outOfCol] : '');
+                            if (outOfVal && !String(rawValue).includes('/')) {
+                                rawValue = `${rawValue} / ${outOfVal}`;
+                            }
+                        }
+                        const value = isRank && !state.exampleMode
+                            ? formatRankDisplay(rawValue, state.rows.length)
+                            : rawValue;
+                        const displayHeading = isRank ? 'RANK IN CLASS' : key;
                         const monoClass = isNumericDisplay(value) ? 'font-mono' : '';
                         const isAverage = /class\s*average|average/i.test(key);
                         const card = document.createElement('div');
@@ -1457,7 +1556,7 @@
                         card.innerHTML = `
                             <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
                                 <span class="opacity-45 select-none" aria-hidden="true">⋮⋮</span>
-                                ${escapeHtml(key)}
+                                ${escapeHtml(displayHeading)}
                             </p>
                             <p class="${monoClass} text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight break-words">${escapeHtml(value)}</p>
                         `;
@@ -1548,6 +1647,10 @@
             if (els.exampleBtn) {
                 els.exampleBtn.addEventListener('click', () => {
                     state.exampleMode = !state.exampleMode;
+                    if (state.exampleMode && state.headers.length > 0) {
+                        state.exampleHiddenCols = { ...state.hiddenColumns };
+                        state.exampleCardOrder = Array.isArray(state.cardOrder) ? [...state.cardOrder] : [];
+                    }
                     renderPresenterView(true);
                 });
             }
@@ -1705,9 +1808,11 @@
                 renderCurrentStudent(false);
             });
             els.btnHideAllCols.addEventListener('click', () => {
+                const activeHeaders = state.headers.length > 0 ? state.headers : EXAMPLE_STUDENT.headers;
+                const activeNameCol = state.headers.length > 0 ? state.nameColumn : EXAMPLE_STUDENT.nameColumn;
                 if (state.exampleMode) {
-                    EXAMPLE_STUDENT.headers.forEach((h) => {
-                        if (h !== EXAMPLE_STUDENT.nameColumn) state.exampleHiddenCols[h] = true;
+                    activeHeaders.forEach((h) => {
+                        if (h !== activeNameCol) state.exampleHiddenCols[h] = true;
                     });
                     state.exampleHiddenCols[QUARTILE_FIELD] = true;
                 } else {

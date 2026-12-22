@@ -27,7 +27,7 @@
   // 3. Create footer with original two-line structure
   const footer = document.createElement('footer');
   footer.className = 'app-footer';
-  footer.innerHTML = `<div>PHS | acamapps 2026 | ${pageVersion}</div>`;
+  footer.innerHTML = `<div>PHS | acamapps 2026`;
 
   // 4. Restore original Total Portal Views pill badge on index page only
   const path = window.location.pathname;

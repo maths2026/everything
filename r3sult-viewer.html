@@ -1594,8 +1594,7 @@
 
                 const matches = state.rows
                     .map((row, idx) => ({ idx, name: String(row[state.nameColumn] || `Pupil ${idx + 1}`) }))
-                    .filter((item) => !q || item.name.toLowerCase().includes(q))
-                    .slice(0, 12);
+                    .filter((item) => !q || item.name.toLowerCase().includes(q));
 
                 els.searchResultsDropdown.innerHTML = '';
                 if (!matches.length) {
